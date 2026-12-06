@@ -1,0 +1,27 @@
+# Agent B: JEPA (Joint-Embedding Predictive Architecture)
+# Parameter-matched within <10% of Agent A (3 encoder layers + 1 predictor layer ~ 4 transformer layers)
+agent:
+  type: "jepa"
+  context_len: 16                # K=16 timesteps
+  patch_size: 3                  # 9x9 -> 3x3 = 9 patches
+  d_model: 128
+  n_heads: 4
+  n_layers: 3                    # Context encoder f_theta layers
+  predictor_layers: 1            # Action-conditioned predictor g_phi layers
+  ffn_mult: 4
+  predictor_ffn_mult: 2
+  dropout: 0.0
+  # JEPA-specific settings
+  pred_horizon: 4                # H=4 future steps predicted in latent space
+  pred_context_steps: 4          # Recent latent steps fed into predictor
+  ema_momentum_start: 0.996      # Cosine EMA momentum schedule start
+  ema_momentum_end: 1.0          # Cosine EMA momentum schedule end
+  jepa_loss_weight: 1.0          # lambda in L = L_ppo + lambda * L_jepa
+  jepa_loss_type: "smooth_l1"    # "smooth_l1" or "mse"
+  use_spatial_masking: true      # I-JEPA / V-JEPA spatial block masking over 3x3 patches
+  spatial_loss_weight: 0.5       # Weight of spatial masked-patch loss inside L_jepa
+  vicreg_var_weight: 0.1         # Collapse prevention safety net (variance floor)
+  vicreg_cov_weight: 0.01        # Optional mild decorrelation safety net
+  vicreg_std_target: 0.5         # Target per-dim std (feasible post-LayerNorm)
+  stop_rl_grad_to_encoder: false # Ablation: freeze encoder/predictor from RL gradients
+  jepa_batch_size: 256           # Sequences per PPO minibatch for JEPA loss

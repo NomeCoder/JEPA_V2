@@ -1,0 +1,10 @@
+# Agent A: Pure Transformer (no CNN, no RNN/LSTM)
+agent:
+  type: "transformer"
+  context_len: 16                # K=16 timesteps (16 * 10 = 160 tokens)
+  patch_size: 3                  # 9x9 -> 3x3 = 9 patches
+  d_model: 128
+  n_heads: 4
+  n_layers: 4
+  ffn_mult: 4
+  dropout: 0.0

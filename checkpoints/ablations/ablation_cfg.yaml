@@ -1,0 +1,102 @@
+agent:
+  context_len: 8
+  d_model: 48
+  dropout: 0.0
+  ema_momentum_end: 1.0
+  ema_momentum_start: 0.996
+  ffn_mult: 3
+  jepa_batch_size: 64
+  jepa_encoder_layers: 3
+  jepa_loss_type: smooth_l1
+  jepa_loss_weight: 1.0
+  n_heads: 4
+  n_layers: 4
+  patch_size: 3
+  pred_context_steps: 4
+  pred_horizon: 4
+  predictor_ffn_mult: 2
+  predictor_layers: 1
+  spatial_loss_weight: 0.5
+  stop_rl_grad_to_encoder: false
+  use_spatial_masking: true
+  vicreg_cov_weight: 0.01
+  vicreg_std_target: 0.5
+  vicreg_var_weight: 0.1
+curriculum:
+  enabled: true
+  min_updates_per_stage: 3
+  stages:
+  - advance_success_threshold: 0.75
+    max_steps: 120
+    maze_size: 7
+    name: stage0_7x7_no_enemies
+    num_enemies: 0
+    num_guns: 1
+  - advance_success_threshold: 0.55
+    max_steps: 250
+    maze_size: 11
+    name: stage1_11x11_no_enemies
+    num_enemies: 0
+    num_guns: 1
+  - advance_success_threshold: 0.35
+    max_steps: 250
+    maze_size: 11
+    name: stage2_11x11_1_enemy
+    num_enemies: 1
+    num_guns: 2
+  - advance_success_threshold: 1.01
+    max_steps: 400
+    maze_size: 21
+    name: stage3_21x21_3_enemies
+    num_enemies: 3
+    num_guns: 2
+  window_episodes: 64
+device: auto
+env:
+  bullet_range: 8
+  bullets_per_gun: 2
+  enemy_detection_range: 8
+  enemy_speed: 0.5
+  gun_visible_radius: 2
+  include_bullet_trace: true
+  initial_facing: 3
+  loop_wall_removal_prob: 0.1
+  max_steps: 400
+  maze_size: 21
+  min_enemy_spawn_dist: null
+  min_gun_dist_from_start: 4
+  num_enemies: 3
+  num_guns: 2
+  obs_window: 9
+  rewards:
+    death: -5.0
+    enemy_kill: 2.0
+    exit: 10.0
+    gun_pickup: 1.0
+    pvp_kill: 2.0
+    shaping: false
+    shaping_coef: 0.5
+    step: -0.01
+  turn_on_wall_bump: true
+output_dir: checkpoints/exp
+ppo:
+  checkpoint_interval_updates: 12
+  clip_coef: 0.2
+  ent_coef: 0.015
+  eval_episodes: 16
+  eval_interval_updates: 6
+  gae_lambda: 0.95
+  gamma: 0.99
+  learning_rate: 0.0005
+  log_interval_updates: 2
+  lr_schedule: cosine
+  max_grad_norm: 0.5
+  min_lr: 5.0e-05
+  minibatch_size: 512
+  normalize_advantages: true
+  num_envs: 64
+  rollout_steps: 64
+  total_timesteps: 49152
+  update_epochs: 2
+  vf_coef: 0.5
+seed: 0

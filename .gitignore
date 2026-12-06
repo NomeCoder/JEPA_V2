@@ -1,0 +1,27 @@
+# Exclude IEEE research paper, reference PDFs, and local prompt notes from GitHub
+ieee_paper/
+papers/
+*.pdf
+antigravity_prompt_*.md
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Temporary training logs and smoke checkpoints
+checkpoints/smoke/
+**/tb/
+events.out.tfevents.*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796571845.404534   12900 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796571852.566011   12900 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[TRANSFORMER | seed=0] device=cpu | trainable_params=103,559 (total=103,559) | updates=12 (49,152 steps) | stage=stage0_7x7_no_enemies
+upd   1/12 | step    4096 |  44.8s (   91 sps) | st=0 | tr_sr=1.00 ret=+9.60 | ev_sr=0.00 ev_ret=-5.43
+upd   2/12 | step    8192 |  73.6s (  111 sps) | st=0 | tr_sr=0.23 ret=+1.39 | ev_sr=0.00 ev_ret=-5.43
+upd   4/12 | step   16384 | 130.5s (  126 sps) | st=0 | tr_sr=0.70 ret=+6.34 | ev_sr=0.00 ev_ret=-5.43
+[TRANSFORMER | seed=0] Update 5: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   6/12 | step   24576 | 196.7s (  125 sps) | st=1 | tr_sr=1.00 ret=+9.51 | ev_sr=0.00 ev_ret=-5.51
+upd   8/12 | step   32768 | 240.3s (  136 sps) | st=1 | tr_sr=1.00 ret=+9.16 | ev_sr=0.00 ev_ret=-5.51
+upd  10/12 | step   40960 | 283.2s (  145 sps) | st=1 | tr_sr=0.23 ret=+0.32 | ev_sr=0.00 ev_ret=-5.51
+upd  12/12 | step   49152 | 339.0s (  145 sps) | st=1 | tr_sr=0.50 ret=+3.44 | ev_sr=0.00 ev_ret=-5.03
+Training complete. Latest checkpoint saved to: checkpoints\ablations\transformer_k32\latest.pt

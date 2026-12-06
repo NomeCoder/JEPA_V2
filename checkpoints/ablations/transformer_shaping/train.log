@@ -1,0 +1,13 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572211.719081   37704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796572218.480981   37704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[TRANSFORMER | seed=0] device=cpu | trainable_params=103,559 (total=103,559) | updates=12 (49,152 steps) | stage=full_target
+upd   1/12 | step    4096 |  12.0s (  340 sps) | st=0 | tr_sr=0.00 ret=-5.16 | ev_sr=0.00 ev_ret=-4.29
+upd   2/12 | step    8192 |  19.3s (  425 sps) | st=0 | tr_sr=0.00 ret=-5.26 | ev_sr=0.00 ev_ret=-4.29
+upd   4/12 | step   16384 |  34.4s (  476 sps) | st=0 | tr_sr=0.00 ret=-5.36 | ev_sr=0.00 ev_ret=-4.29
+upd   6/12 | step   24576 |  54.0s (  455 sps) | st=0 | tr_sr=0.00 ret=-5.50 | ev_sr=0.00 ev_ret=-4.03
+upd   8/12 | step   32768 |  71.0s (  461 sps) | st=0 | tr_sr=0.00 ret=-3.21 | ev_sr=0.00 ev_ret=-4.03
+upd  10/12 | step   40960 |  86.3s (  475 sps) | st=0 | tr_sr=0.00 ret=-3.67 | ev_sr=0.00 ev_ret=-4.03
+upd  12/12 | step   49152 | 106.4s (  462 sps) | st=0 | tr_sr=0.00 ret=-4.00 | ev_sr=0.00 ev_ret=-3.82
+Training complete. Latest checkpoint saved to: checkpoints\ablations\transformer_shaping\latest.pt

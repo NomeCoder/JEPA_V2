@@ -1,0 +1,17 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796568862.726422   43052 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796568869.705813   43052 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[JEPA | seed=1] device=cpu | trainable_params=109,560 (total=184,456) | updates=36 (294,912 steps) | stage=stage0_7x7_no_enemies
+upd   1/36 | step    8192 | 102.7s (   80 sps) | st=0 | tr_sr=0.27 ret=+1.65 | ev_sr=0.00 ev_ret=-5.08 | jepa=0.390 std=[0.17,0.33]
+upd   2/36 | step   16384 | 198.6s (   83 sps) | st=0 | tr_sr=0.45 ret=+3.69 | ev_sr=0.00 ev_ret=-5.08 | jepa=0.105 std=[0.31,0.47]
+[JEPA | seed=1] Update 3: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   4/36 | step   32768 | 390.2s (   84 sps) | st=1 | tr_sr=1.00 ret=+9.05 | ev_sr=0.00 ev_ret=-5.08 | jepa=0.108 std=[0.32,0.49]
+upd   6/36 | step   49152 | 596.6s (   82 sps) | st=1 | tr_sr=0.41 ret=+2.22 | ev_sr=0.00 ev_ret=-5.50 | jepa=0.104 std=[0.39,0.56]
+[JEPA | seed=1] Update 7: Advancing curriculum -> stage2_11x11_1_enemy (11x11, 1 enemies)
+upd   8/36 | step   65536 | 788.1s (   83 sps) | st=2 | tr_sr=0.16 ret=-3.08 | ev_sr=0.00 ev_ret=-5.50 | jepa=0.091 std=[0.30,0.45]
+upd  10/36 | step   81920 | 982.3s (   83 sps) | st=2 | tr_sr=0.11 ret=-3.55 | ev_sr=0.00 ev_ret=-5.50 | jepa=0.104 std=[0.37,0.53]
+upd  12/36 | step   98304 | 1187.1s (   83 sps) | st=2 | tr_sr=0.09 ret=-3.70 | ev_sr=0.04 ev_ret=-4.93 | jepa=0.103 std=[0.37,0.52]
+upd  14/36 | step  114688 | 1378.6s (   83 sps) | st=2 | tr_sr=0.03 ret=-4.48 | ev_sr=0.04 ev_ret=-4.93 | jepa=0.104 std=[0.36,0.52]
+upd  16/36 | step  131072 | 1570.0s (   83 sps) | st=2 | tr_sr=0.03 ret=-4.55 | ev_sr=0.04 ev_ret=-4.93 | jepa=0.102 std=[0.37,0.51]
+upd  18/36 | step  147456 | 1769.9s (   83 sps) | st=2 | tr_sr=0.11 ret=-3.78 | ev_sr=0.00 ev_ret=-6.10 | jepa=0.095 std=[0.41,0.54]

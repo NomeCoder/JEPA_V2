@@ -1,0 +1,21 @@
+# Shared PPO hyperparameters (identical for Agent A and Agent B)
+ppo:
+  num_envs: 64
+  rollout_steps: 128             # Steps per env per update (64 * 128 = 8192 steps/update)
+  total_timesteps: 500000
+  learning_rate: 3.0e-4
+  lr_schedule: "cosine"          # "constant" or "cosine"
+  min_lr: 3.0e-5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.02
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 4
+  minibatch_size: 512
+  normalize_advantages: true
+  eval_interval_updates: 10
+  eval_episodes: 32
+  checkpoint_interval_updates: 20
+  log_interval_updates: 1

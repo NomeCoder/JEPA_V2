@@ -1,0 +1,101 @@
+# Quick ~1-minute end-to-end smoke test configuration (works cleanly on CPU)
+seed: 0
+output_dir: "checkpoints/smoke"
+device: "auto"
+
+env:
+  maze_size: 21
+  loop_wall_removal_prob: 0.10
+  num_enemies: 3
+  enemy_detection_range: 8
+  enemy_speed: 0.5
+  min_enemy_spawn_dist: null
+  num_guns: 2
+  bullets_per_gun: 2
+  gun_visible_radius: 2
+  min_gun_dist_from_start: 4
+  bullet_range: 8
+  obs_window: 9
+  include_bullet_trace: true
+  max_steps: 400
+  initial_facing: 3
+  turn_on_wall_bump: true
+  rewards:
+    exit: 10.0
+    death: -5.0
+    gun_pickup: 1.0
+    enemy_kill: 2.0
+    pvp_kill: 2.0
+    step: -0.01
+    shaping: false
+    shaping_coef: 0.5
+
+curriculum:
+  enabled: true
+  window_episodes: 32
+  min_updates_per_stage: 2
+  stages:
+    - name: "stage0_11x11_no_enemies"
+      maze_size: 11
+      num_enemies: 0
+      num_guns: 1
+      max_steps: 150
+      advance_success_threshold: 0.65
+    - name: "stage1_11x11_1_enemy"
+      maze_size: 11
+      num_enemies: 1
+      num_guns: 2
+      max_steps: 200
+      advance_success_threshold: 0.50
+    - name: "stage2_21x21_3_enemies"
+      maze_size: 21
+      num_enemies: 3
+      num_guns: 2
+      max_steps: 400
+      advance_success_threshold: 1.01
+
+ppo:
+  num_envs: 64
+  rollout_steps: 32
+  total_timesteps: 16384
+  learning_rate: 5.0e-4
+  lr_schedule: "cosine"
+  min_lr: 5.0e-5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.02
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 2
+  minibatch_size: 512
+  normalize_advantages: true
+  eval_interval_updates: 4
+  eval_episodes: 16
+  checkpoint_interval_updates: 4
+  log_interval_updates: 1
+
+agent:
+  context_len: 8
+  patch_size: 3
+  d_model: 48
+  n_heads: 4
+  n_layers: 4              # Transformer uses 4; JEPA overrides to 3 + 1 predictor
+  jepa_encoder_layers: 3
+  predictor_layers: 1
+  ffn_mult: 3
+  predictor_ffn_mult: 2
+  dropout: 0.0
+  pred_horizon: 4
+  pred_context_steps: 4
+  ema_momentum_start: 0.996
+  ema_momentum_end: 1.0
+  jepa_loss_weight: 1.0
+  jepa_loss_type: "smooth_l1"
+  use_spatial_masking: true
+  spatial_loss_weight: 0.5
+  vicreg_var_weight: 0.1
+  vicreg_cov_weight: 0.01
+  vicreg_std_target: 0.5
+  stop_rl_grad_to_encoder: false
+  jepa_batch_size: 128
