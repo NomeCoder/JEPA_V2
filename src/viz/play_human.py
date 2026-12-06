@@ -32,12 +32,18 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42, help="Initial maze seed")
     parser.add_argument("--size", type=int, default=21, help="Odd maze size (default 21)")
     parser.add_argument("--enemies", type=int, default=3, help="Number of enemies")
-    parser.add_argument("--guns", type=int, default=2, help="Number of hidden guns")
+    parser.add_argument("--guns", type=int, default=6, help="Number of hidden guns")
+    parser.add_argument("--max_steps", type=int, default=800, help="Steps before episode timeout")
     parser.add_argument("--cell_size", type=int, default=28, help="Tile pixel size")
     parser.add_argument("--fog", action="store_true", help="Start with fog-of-war enabled")
     args = parser.parse_args()
 
-    cfg = EnvConfig(maze_size=args.size, num_enemies=args.enemies, num_guns=args.guns)
+    cfg = EnvConfig(
+        maze_size=args.size,
+        num_enemies=args.enemies,
+        num_guns=args.guns,
+        max_steps=args.max_steps,
+    )
     env = MazeSurvivalEnv(cfg)
     seed = args.seed
     env.reset(seed=seed)

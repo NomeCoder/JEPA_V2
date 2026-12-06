@@ -45,14 +45,14 @@ class EnvConfig:
     enemy_detection_range: int = 8
     enemy_speed: float = 0.5
     min_enemy_spawn_dist: Optional[int] = None
-    num_guns: int = 2
+    num_guns: int = 6
     bullets_per_gun: int = 2
     gun_visible_radius: int = 2
     min_gun_dist_from_start: int = 4
     bullet_range: int = 8
     obs_window: int = 9
     include_bullet_trace: bool = True
-    max_steps: int = 400
+    max_steps: int = 800
     initial_facing: int = ACTION_RIGHT
     turn_on_wall_bump: bool = True
     shared_map: bool = False

@@ -1,27 +1,19 @@
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796544315.117909   21336 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796576895.945801   82256 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796544321.698867   21336 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-[TRANSFORMER | seed=1] device=cpu | trainable_params=103,559 (total=103,559) | updates=36 (294,912 steps) | stage=stage0_7x7_no_enemies
-upd   1/36 | step    8192 |  61.7s (  133 sps) | st=0 | tr_sr=0.25 ret=+1.50 | ev_sr=0.00 ev_ret=-5.57
-upd   2/36 | step   16384 | 105.8s (  155 sps) | st=0 | tr_sr=0.58 ret=+5.04 | ev_sr=0.00 ev_ret=-5.57
+I0000 00:00:1796576905.402018   82256 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[TRANSFORMER | seed=1] device=cpu | trainable_params=103,559 (total=103,559) | updates=20 (163,840 steps) | stage=stage0_7x7_no_enemies
+upd   1/20 | step    8192 |  48.1s (  170 sps) | st=0 | tr_sr=1.00 ret=+9.38 | ev_sr=0.00 ev_ret=-6.79
+upd   2/20 | step   16384 |  80.3s (  204 sps) | st=0 | tr_sr=0.52 ret=+4.09 | ev_sr=0.00 ev_ret=-6.79
 [TRANSFORMER | seed=1] Update 3: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
-upd   4/36 | step   32768 | 193.3s (  170 sps) | st=1 | tr_sr=1.00 ret=+9.21 | ev_sr=0.00 ev_ret=-5.57
-upd   6/36 | step   49152 | 298.7s (  165 sps) | st=1 | tr_sr=0.31 ret=+1.23 | ev_sr=0.04 ev_ret=-5.27
-upd   8/36 | step   65536 | 385.6s (  170 sps) | st=1 | tr_sr=0.39 ret=+2.18 | ev_sr=0.04 ev_ret=-5.27
-upd  10/36 | step   81920 | 473.9s (  173 sps) | st=1 | tr_sr=0.50 ret=+3.19 | ev_sr=0.04 ev_ret=-5.27
-[TRANSFORMER | seed=1] Update 11: Advancing curriculum -> stage2_11x11_1_enemy (11x11, 1 enemies)
-upd  12/36 | step   98304 | 580.1s (  169 sps) | st=2 | tr_sr=0.11 ret=-3.73 | ev_sr=0.04 ev_ret=-5.18
-upd  14/36 | step  114688 | 667.7s (  172 sps) | st=2 | tr_sr=0.11 ret=-3.64 | ev_sr=0.04 ev_ret=-5.18
-upd  16/36 | step  131072 | 756.4s (  173 sps) | st=2 | tr_sr=0.08 ret=-3.95 | ev_sr=0.04 ev_ret=-5.18
-upd  18/36 | step  147456 | 863.7s (  171 sps) | st=2 | tr_sr=0.09 ret=-3.66 | ev_sr=0.04 ev_ret=-5.15
-upd  20/36 | step  163840 | 948.4s (  173 sps) | st=2 | tr_sr=0.09 ret=-3.81 | ev_sr=0.04 ev_ret=-5.15
-upd  22/36 | step  180224 | 1032.6s (  175 sps) | st=2 | tr_sr=0.09 ret=-3.73 | ev_sr=0.04 ev_ret=-5.15
-upd  24/36 | step  196608 | 1135.8s (  173 sps) | st=2 | tr_sr=0.08 ret=-3.94 | ev_sr=0.00 ev_ret=-5.75
-upd  26/36 | step  212992 | 1220.8s (  174 sps) | st=2 | tr_sr=0.08 ret=-3.88 | ev_sr=0.00 ev_ret=-5.75
-upd  28/36 | step  229376 | 1309.2s (  175 sps) | st=2 | tr_sr=0.12 ret=-3.49 | ev_sr=0.00 ev_ret=-5.75
-upd  30/36 | step  245760 | 1415.3s (  174 sps) | st=2 | tr_sr=0.11 ret=-3.86 | ev_sr=0.00 ev_ret=-6.06
-upd  32/36 | step  262144 | 1503.4s (  174 sps) | st=2 | tr_sr=0.06 ret=-4.35 | ev_sr=0.00 ev_ret=-6.06
-upd  34/36 | step  278528 | 1589.6s (  175 sps) | st=2 | tr_sr=0.06 ret=-4.11 | ev_sr=0.00 ev_ret=-6.06
-upd  36/36 | step  294912 | 1694.8s (  174 sps) | st=2 | tr_sr=0.02 ret=-4.92 | ev_sr=0.00 ev_ret=-5.69
+upd   4/20 | step   32768 | 147.8s (  222 sps) | st=1 | tr_sr=1.00 ret=+9.20 | ev_sr=0.00 ev_ret=-6.79
+upd   6/20 | step   49152 | 228.6s (  215 sps) | st=1 | tr_sr=1.00 ret=+9.00 | ev_sr=0.00 ev_ret=-6.58
+upd   8/20 | step   65536 | 296.5s (  221 sps) | st=1 | tr_sr=0.39 ret=+1.01 | ev_sr=0.00 ev_ret=-6.58
+[TRANSFORMER | seed=1] Update 9: Advancing curriculum -> stage2_11x11_1_enemy (11x11, 1 enemies)
+upd  10/20 | step   81920 | 377.4s (  217 sps) | st=2 | tr_sr=0.11 ret=-3.63 | ev_sr=0.00 ev_ret=-6.69
+upd  12/20 | step   98304 | 445.7s (  221 sps) | st=2 | tr_sr=0.12 ret=-3.90 | ev_sr=0.00 ev_ret=-6.69
+upd  14/20 | step  114688 | 515.1s (  223 sps) | st=2 | tr_sr=0.12 ret=-3.70 | ev_sr=0.00 ev_ret=-6.69
+upd  16/20 | step  131072 | 600.2s (  218 sps) | st=2 | tr_sr=0.14 ret=-3.63 | ev_sr=0.00 ev_ret=-6.89
+upd  18/20 | step  147456 | 669.5s (  220 sps) | st=2 | tr_sr=0.08 ret=-4.29 | ev_sr=0.00 ev_ret=-6.89
+upd  20/20 | step  163840 | 750.1s (  218 sps) | st=2 | tr_sr=0.09 ret=-4.32 | ev_sr=0.04 ev_ret=-5.88
 Training complete. Latest checkpoint saved to: checkpoints\exp\transformer_seed1\latest.pt

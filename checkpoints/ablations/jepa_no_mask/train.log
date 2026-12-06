@@ -1,14 +1,14 @@
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796571845.410225   29200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796581583.403770   28216 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796571852.565345   29200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796581590.445498   28216 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 [JEPA | seed=0] device=cpu | trainable_params=109,560 (total=184,456) | updates=12 (49,152 steps) | stage=stage0_7x7_no_enemies
-upd   1/12 | step    4096 |  16.4s (  250 sps) | st=0 | tr_sr=1.00 ret=+9.69 | ev_sr=0.00 ev_ret=-5.37 | jepa=0.475 std=[0.13,0.32]
-upd   2/12 | step    8192 |  30.3s (  271 sps) | st=0 | tr_sr=0.28 ret=+1.86 | ev_sr=0.00 ev_ret=-5.37 | jepa=0.289 std=[0.15,0.36]
-[JEPA | seed=0] Update 4: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
-upd   4/12 | step   16384 |  55.0s (  298 sps) | st=1 | tr_sr=0.00 ret=+0.00 | ev_sr=0.00 ev_ret=-5.37 | jepa=0.097 std=[0.21,0.42]
-upd   6/12 | step   24576 |  86.8s (  283 sps) | st=1 | tr_sr=1.00 ret=+9.43 | ev_sr=0.00 ev_ret=-5.60 | jepa=0.079 std=[0.27,0.46]
-upd   8/12 | step   32768 | 113.7s (  288 sps) | st=1 | tr_sr=0.28 ret=+0.85 | ev_sr=0.00 ev_ret=-5.60 | jepa=0.066 std=[0.31,0.48]
-upd  10/12 | step   40960 | 140.6s (  291 sps) | st=1 | tr_sr=0.12 ret=-0.96 | ev_sr=0.00 ev_ret=-5.60 | jepa=0.055 std=[0.37,0.50]
-upd  12/12 | step   49152 | 172.2s (  285 sps) | st=1 | tr_sr=0.22 ret=+0.09 | ev_sr=0.00 ev_ret=-5.70 | jepa=0.060 std=[0.42,0.54]
+upd   1/12 | step    4096 |  26.0s (  158 sps) | st=0 | tr_sr=1.00 ret=+9.89 | ev_sr=0.00 ev_ret=-7.27 | jepa=0.476 std=[0.12,0.32]
+upd   2/12 | step    8192 |  39.7s (  206 sps) | st=0 | tr_sr=1.00 ret=+9.48 | ev_sr=0.00 ev_ret=-7.27 | jepa=0.299 std=[0.13,0.35]
+upd   4/12 | step   16384 |  65.1s (  252 sps) | st=0 | tr_sr=0.92 ret=+8.74 | ev_sr=0.00 ev_ret=-7.27 | jepa=0.108 std=[0.20,0.39]
+[JEPA | seed=0] Update 5: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   6/12 | step   24576 | 103.0s (  239 sps) | st=1 | tr_sr=1.00 ret=+9.52 | ev_sr=0.00 ev_ret=-6.60 | jepa=0.082 std=[0.24,0.40]
+upd   8/12 | step   32768 | 132.3s (  248 sps) | st=1 | tr_sr=1.00 ret=+9.53 | ev_sr=0.00 ev_ret=-6.60 | jepa=0.059 std=[0.26,0.46]
+upd  10/12 | step   40960 | 161.4s (  254 sps) | st=1 | tr_sr=1.00 ret=+8.93 | ev_sr=0.00 ev_ret=-6.60 | jepa=0.054 std=[0.34,0.50]
+upd  12/12 | step   49152 | 200.0s (  246 sps) | st=1 | tr_sr=0.34 ret=+0.35 | ev_sr=0.00 ev_ret=-6.90 | jepa=0.060 std=[0.35,0.52]
 Training complete. Latest checkpoint saved to: checkpoints\ablations\jepa_no_mask\latest.pt

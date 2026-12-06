@@ -49,7 +49,7 @@ def _summarize_episodes(records: List[Dict[str, Any]], wall_time: float) -> Dict
         "gun_pickup_rates": {
             "0": gun_counts.get(0, 0) / n,
             "1": gun_counts.get(1, 0) / n,
-            "2": gun_counts.get(2, 0) / n,
+            "2": sum(v for k, v in gun_counts.items() if k >= 2) / n,
         },
         "mean_steps_to_exit": float(win_steps.mean()) if len(win_steps) > 0 else float("nan"),
         "std_steps_to_exit": float(win_steps.std()) if len(win_steps) > 0 else float("nan"),

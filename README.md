@@ -142,17 +142,19 @@ tensorboard --logdir checkpoints/
 
 Full tables, plots, stress tests, ablations, and diagnostic probes are in [results/summary.md](results/summary.md) (regenerable in one command via `python -m src.eval.run_suite --regenerate_only`).
 
-### Headline Findings (3 Seeds, Matched Trainable Parameters Within 5.5%, Matched ~30 Min Wall-Clock Compute)
+### Headline Findings (3 Seeds, Matched Trainable Parameters Within 5.5%, Exact 163,840-Step Parity, 6 Guns / 800 Max Steps)
 
-| Benchmark | Random | Pure Transformer (295k steps) | JEPA (156k steps) | BFS Oracle |
+| Benchmark | Random | Pure Transformer (163k steps) | JEPA (163k steps) | BFS Oracle |
 |---|---:|---:|---:|---:|
-| **`11x11` Unseen (0 Enemies) — Success** | 4.0% | 55.0% +/- 1.6% | **55.3% +/- 2.6%** | 100.0% |
-| **`11x11` Unseen (1 Enemy) — Success** | 0.0% | **11.3% +/- 1.7%** | 10.0% +/- 0.8% | 70.0% |
-| **`21x21` Unseen (3 Enemies, 500 seeds) — Success** | 0.0% | 0.9% +/- 0.2% | 0.9% +/- 0.2% | 74.0% |
-| **`21x21` Unseen (3 Enemies, 500 seeds) — Return** | -5.45 | -5.46 +/- 0.06 | **-5.39 +/- 0.03** | +5.53 |
-| **Latent Effective Rank (Collapse Check)** | — | 7.5 +/- 2.1 | **10.8 +/- 0.8** (std min 0.341) | — |
+| **`11x11` Unseen (0 Enemies, 3g / 400s) — Success** | 10.0% | **60.3% +/- 5.7%** | 55.7% +/- 0.5% | 100.0% |
+| **`11x11` Unseen (1 Enemy, 4g / 450s) — Success** | 1.0% | **11.3% +/- 0.5%** | 9.0% +/- 2.2% | 73.0% |
+| **`21x21` Unseen (3 Enemies, 6g / 800s, 500 seeds) — Success** | 0.0% | **1.9% +/- 0.2%** | 1.5% +/- 0.4% | 76.2% |
+| **`21x21` Unseen (3 Enemies, 6g / 800s, 500 seeds) — Return** | -7.22 | **-6.49 +/- 0.04** | -6.59 +/- 0.02 | +5.95 |
+| **`21x21` Ablation: JEPA Frozen Encoder (49k steps)** | — | — | **3.5% (`-6.25` return)** | — |
+| **Linear Probes: Ammo Acc / Enemy Visible Acc** | — | 99.7% / 83.3% | **100.0% / 85.2%** | — |
+| **Latent Effective Rank (Collapse Check)** | — | 5.9 +/- 1.2 | **9.6 +/- 0.8** (std min 0.328) | — |
 
-Key plots and replay saved in `results/`:
+Key plots and replays saved in `results/`:
 - [results/summary.md](results/summary.md)
 - [results/learning_curves.png](results/learning_curves.png)
 - [results/eval_comparison.png](results/eval_comparison.png)
@@ -160,3 +162,4 @@ Key plots and replay saved in `results/`:
 - [results/ablations.png](results/ablations.png)
 - [results/jepa_diagnostics.png](results/jepa_diagnostics.png)
 - [results/side_by_side_replay.gif](results/side_by_side_replay.gif)
+- [results/jepa_win_21x21.gif](results/jepa_win_21x21.gif) (seed `100054`, `policy_seed=4`: JEPA wins in 759 steps / `+2.41` vs Transformer death at 130 steps / `-6.30`)

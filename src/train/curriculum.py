@@ -55,8 +55,8 @@ class CurriculumManager:
                     name="full_target",
                     maze_size=int(ecfg.get("maze_size", 21)),
                     num_enemies=int(ecfg.get("num_enemies", 3)),
-                    num_guns=int(ecfg.get("num_guns", 2)),
-                    max_steps=int(ecfg.get("max_steps", 400)),
+                    num_guns=int(ecfg.get("num_guns", 6)),
+                    max_steps=int(ecfg.get("max_steps", 800)),
                     advance_success_threshold=1.01,
                 )
             ]

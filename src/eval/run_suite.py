@@ -190,11 +190,16 @@ def generate_plots_and_summary(results_json_path: str | Path = "results/experime
             s = df["eval_success_rate_std"][mask] * 100.0
             ax.plot(x, m, label=label, color=c, linewidth=2.2)
             ax.fill_between(x, np.clip(m - s, 0, 100), np.clip(m + s, 0, 100), color=c, alpha=0.2)
-        ax.axhline(data["baselines"]["random"]["success_rate"] * 100.0, ls="--", color=col_rnd, label="Random (0.0%)")
+        ax.axhline(data["baselines"]["random"]["success_rate"] * 100.0, ls="--", color=col_rnd, label=f"Random ({100*data['baselines']['random']['success_rate']:.1f}%)")
         ax.set_title("Held-Out 21x21 Eval Success Rate vs Env Steps")
         ax.set_xlabel("Environment Steps (thousands)")
         ax.set_ylabel("Success Rate (%)")
-        ax.set_ylim(-0.5, 10.0)
+        max_sr = max(
+            10.0,
+            float(np.nanmax(tf_curve["eval_success_rate_mean"] * 100.0)) + 5.0,
+            float(np.nanmax(jp_curve["eval_success_rate_mean"] * 100.0)) + 5.0,
+        )
+        ax.set_ylim(-0.5, min(105.0, max_sr))
         ax.legend(fontsize=8)
 
         # (d) Held-Out 21x21 Eval Mean Return vs Env Steps
@@ -403,19 +408,26 @@ def generate_plots_and_summary(results_json_path: str | Path = "results/experime
     sps_tf = tf_steps / max(1e-6, wt_tf_m)
     sps_jp = jp_steps / max(1e-6, wt_jp_m)
 
+    env_meta = data.get("env_meta", {})
+    num_guns_main = int(env_meta.get("num_guns", 6))
+    max_steps_main = int(env_meta.get("max_steps", 800))
+    num_enemies_main = int(env_meta.get("num_enemies", 3))
+    maze_size_main = int(env_meta.get("maze_size", 21))
+
     lines: List[str] = [
         "# Experimental Results: Pure Transformer vs JEPA in 2D Maze Survival",
         "",
         "## Setup & Fairness Verification",
         "",
-        f"- **Config:** `{data['config_path']}` (3 seeds: `{data['seeds']}`, shared PPO hyperparameters, shared 4-stage curriculum, identical observations and rewards)",
-        f"- **Compute Budget:** Pure Transformer = `{tf_steps:,}` env steps (`{wt_tf_m:.1f} +/- {wt_tf_s:.1f}s` wall-clock, `{sps_tf:.0f}` steps/s); JEPA = `{jp_steps:,}` env steps (`{wt_jp_m:.1f} +/- {wt_jp_s:.1f}s` wall-clock, `{sps_jp:.0f}` steps/s) — **matched wall-clock compute (~28–31 min per 3-seed batch)**, with JEPA using `{step_ratio:.2f}x` as many env steps.",
-        f"- **Evaluation Protocol:** {data['eval_episodes']} unseen maze seeds (`21x21`, 3 enemies, 2 guns) per seed checkpoint, plus 100 unseen seeds each on `11x11 (0e)` and `11x11 (1e)` curriculum stages.",
+        f"- **Config:** `{data['config_path']}` ({len(data['seeds'])} seeds: `{data['seeds']}`, shared PPO hyperparameters, shared 4-stage curriculum, identical observations and rewards)",
+        f"- **Environment Settings:** `{maze_size_main}x{maze_size_main}` maze, `{num_enemies_main}` enemies, `{num_guns_main}` hidden guns, `{max_steps_main}` max steps before timeout.",
+        f"- **Compute Budget:** Pure Transformer = `{tf_steps:,}` env steps (`{wt_tf_m:.1f} +/- {wt_tf_s:.1f}s` wall-clock, `{sps_tf:.0f}` steps/s); JEPA = `{jp_steps:,}` env steps (`{wt_jp_m:.1f} +/- {wt_jp_s:.1f}s` wall-clock, `{sps_jp:.0f}` steps/s), with JEPA using `{step_ratio:.2f}x` as many env steps.",
+        f"- **Evaluation Protocol:** {data['eval_episodes']} unseen maze seeds (`{maze_size_main}x{maze_size_main}`, {num_enemies_main} enemies, {num_guns_main} guns, {max_steps_main} max steps) per seed checkpoint, plus 100 unseen seeds each on `11x11 (0e)` and `11x11 (1e)` curriculum stages.",
         f"- **Trainable Parameters:** Pure Transformer = `{pa:,}`, JEPA = `{pb:,}` (relative difference = `{param_diff_pct:.2f}%`, within the `<10%` fairness bound; JEPA EMA target encoder is stop-gradient and non-trainable).",
         "",
         "---",
         "",
-        "## 1. Main Head-to-Head Comparison (500 Unseen 21x21 Mazes)",
+        f"## 1. Main Head-to-Head Comparison ({data['eval_episodes']} Unseen {maze_size_main}x{maze_size_main} Mazes)",
         "",
         "| Metric | Random | Pure Transformer (Agent A) | JEPA (Agent B) | BFS Oracle (Upper Bound) | Better / Delta (B - A) |",
         "|---|---:|---:|---:|---:|---|",
@@ -425,7 +437,7 @@ def generate_plots_and_summary(results_json_path: str | Path = "results/experime
         f"| **Mean Return** | {b_rnd['mean_return']:+.2f} | {_fmt_ms(agg_tf['mean_return_mean'], agg_tf['mean_return_std'])} | {_fmt_ms(agg_jp['mean_return_mean'], agg_jp['mean_return_std'])} | {b_bfs['mean_return']:+.2f} | {_compare_note(agg_tf['mean_return_mean'], agg_tf['mean_return_std'], agg_jp['mean_return_mean'], agg_jp['mean_return_std'], True, False)} |",
         f"| **Enemies Killed / Ep** | {b_rnd['mean_enemies_killed']:.2f} | {_fmt_ms(agg_tf['mean_enemies_killed_mean'], agg_tf['mean_enemies_killed_std'])} | {_fmt_ms(agg_jp['mean_enemies_killed_mean'], agg_jp['mean_enemies_killed_std'])} | {b_bfs['mean_enemies_killed']:.2f} | {_compare_note(agg_tf['mean_enemies_killed_mean'], agg_tf['mean_enemies_killed_std'], agg_jp['mean_enemies_killed_mean'], agg_jp['mean_enemies_killed_std'], True, False)} |",
         f"| **Guns Picked Up / Ep** | {b_rnd['mean_guns_picked_up']:.2f} | {_fmt_ms(agg_tf['mean_guns_picked_up_mean'], agg_tf['mean_guns_picked_up_std'])} | {_fmt_ms(agg_jp['mean_guns_picked_up_mean'], agg_jp['mean_guns_picked_up_std'])} | {b_bfs['mean_guns_picked_up']:.2f} | {_compare_note(agg_tf['mean_guns_picked_up_mean'], agg_tf['mean_guns_picked_up_std'], agg_jp['mean_guns_picked_up_mean'], agg_jp['mean_guns_picked_up_std'], True, False)} |",
-        f"| **Gun Rate (0 / 1 / 2)** | {100*b_rnd['gun_pickup_rates']['0']:.0f}% / {100*b_rnd['gun_pickup_rates']['1']:.0f}% / {100*b_rnd['gun_pickup_rates']['2']:.0f}% | {100*agg_tf['gun_rate_0_mean']:.0f}% / {100*agg_tf['gun_rate_1_mean']:.0f}% / {100*agg_tf['gun_rate_2_mean']:.0f}% | {100*agg_jp['gun_rate_0_mean']:.0f}% / {100*agg_jp['gun_rate_1_mean']:.0f}% / {100*agg_jp['gun_rate_2_mean']:.0f}% | {100*b_bfs['gun_pickup_rates']['0']:.0f}% / {100*b_bfs['gun_pickup_rates']['1']:.0f}% / {100*b_bfs['gun_pickup_rates']['2']:.0f}% | — |",
+        f"| **Gun Rate (0 / 1 / 2+)** | {100*b_rnd['gun_pickup_rates']['0']:.0f}% / {100*b_rnd['gun_pickup_rates']['1']:.0f}% / {100*b_rnd['gun_pickup_rates']['2']:.0f}% | {100*agg_tf['gun_rate_0_mean']:.0f}% / {100*agg_tf['gun_rate_1_mean']:.0f}% / {100*agg_tf['gun_rate_2_mean']:.0f}% | {100*agg_jp['gun_rate_0_mean']:.0f}% / {100*agg_jp['gun_rate_1_mean']:.0f}% / {100*agg_jp['gun_rate_2_mean']:.0f}% | {100*b_bfs['gun_pickup_rates']['0']:.0f}% / {100*b_bfs['gun_pickup_rates']['1']:.0f}% / {100*b_bfs['gun_pickup_rates']['2']:.0f}% | — |",
         f"| **Death Cause (Coll / Swap / TO)** | {100*b_rnd['death_causes']['collision']:.0f}% / {100*b_rnd['death_causes']['swap']:.0f}% / {100*b_rnd['death_causes']['timeout']:.0f}% | {100*agg_tf['death_cause_collision_mean']:.0f}% / {100*agg_tf['death_cause_swap_mean']:.0f}% / {100*agg_tf['death_cause_timeout_mean']:.0f}% | {100*agg_jp['death_cause_collision_mean']:.0f}% / {100*agg_jp['death_cause_swap_mean']:.0f}% / {100*agg_jp['death_cause_timeout_mean']:.0f}% | {100*b_bfs['death_causes']['collision']:.0f}% / {100*b_bfs['death_causes']['swap']:.0f}% / {100*b_bfs['death_causes']['timeout']:.0f}% | — |",
         f"| **Steps to Exit (Wins)** | N/A | {_fmt_ms(agg_tf['mean_steps_to_exit_mean'], agg_tf['mean_steps_to_exit_std'], digits=1)} | {_fmt_ms(agg_jp['mean_steps_to_exit_mean'], agg_jp['mean_steps_to_exit_std'], digits=1)} | {b_bfs['mean_steps_to_exit']:.1f} | {_compare_note(agg_tf['mean_steps_to_exit_mean'], agg_tf['mean_steps_to_exit_std'], agg_jp['mean_steps_to_exit_mean'], agg_jp['mean_steps_to_exit_std'], False, False)} |",
         "",
@@ -434,11 +446,13 @@ def generate_plots_and_summary(results_json_path: str | Path = "results/experime
     # Add Curriculum Stage Unseen Generalization Table if available
     ct = data.get("curriculum_transfer")
     if ct:
+        tf_k = f"{tf_steps // 1000}k"
+        jp_k = f"{jp_steps // 1000}k"
         lines.extend(
             [
                 "### Curriculum Stage Generalization (100 Unseen Seeds Each)",
                 "",
-                "| Setting | Random | Pure Transformer (295k steps) | JEPA (156k steps) | BFS Oracle | Better / Delta (B - A) |",
+                f"| Setting | Random | Pure Transformer ({tf_k} steps) | JEPA ({jp_k} steps) | BFS Oracle | Better / Delta (B - A) |",
                 "|---|---:|---:|---:|---:|---|",
                 f"| **`11x11`, 0 Enemies (Success)** | {100*ct['random_11x11_0e']['success_rate']:.1f}% | {_fmt_ms(ct['transformer_11x11_0e']['success_rate_mean'], ct['transformer_11x11_0e']['success_rate_std'], pct=True)} | {_fmt_ms(ct['jepa_11x11_0e']['success_rate_mean'], ct['jepa_11x11_0e']['success_rate_std'], pct=True)} | {100*ct['bfs_11x11_0e']['success_rate']:.1f}% | {_compare_note(ct['transformer_11x11_0e']['success_rate_mean'], ct['transformer_11x11_0e']['success_rate_std'], ct['jepa_11x11_0e']['success_rate_mean'], ct['jepa_11x11_0e']['success_rate_std'], True, True)} |",
                 f"| **`11x11`, 0 Enemies (Return)** | {ct['random_11x11_0e']['mean_return']:+.2f} | {_fmt_ms(ct['transformer_11x11_0e']['mean_return_mean'], ct['transformer_11x11_0e']['mean_return_std'])} | {_fmt_ms(ct['jepa_11x11_0e']['mean_return_mean'], ct['jepa_11x11_0e']['mean_return_std'])} | {ct['bfs_11x11_0e']['mean_return']:+.2f} | {_compare_note(ct['transformer_11x11_0e']['mean_return_mean'], ct['transformer_11x11_0e']['mean_return_std'], ct['jepa_11x11_0e']['mean_return_mean'], ct['jepa_11x11_0e']['mean_return_std'], True, False)} |",
@@ -535,14 +549,48 @@ def generate_plots_and_summary(results_json_path: str | Path = "results/experime
     ret_diff = agg_jp["mean_return_mean"] - agg_tf["mean_return_mean"]
     ret_noise = math.sqrt(agg_jp["mean_return_std"] ** 2 + agg_tf["mean_return_std"] ** 2)
 
+    ct_line = ""
+    if ct:
+        ct_line = (
+            f"1. **Clear Learning on Unseen Curriculum Mazes (`11x11`):** Both agents decisively beat Random "
+            f"(`{100*ct['transformer_11x11_0e']['success_rate_mean']:.1f}%` Transformer and "
+            f"`{100*ct['jepa_11x11_0e']['success_rate_mean']:.1f}%` JEPA vs `{100*ct['random_11x11_0e']['success_rate']:.1f}%` Random without enemies; "
+            f"`{100*ct['transformer_11x11_1e']['success_rate_mean']:.1f}%` Transformer and "
+            f"`{100*ct['jepa_11x11_1e']['success_rate_mean']:.1f}%` JEPA vs `{100*ct['random_11x11_1e']['success_rate']:.1f}%` Random with a chasing enemy) "
+            f"at `{tf_steps:,}` (Transformer) vs `{jp_steps:,}` (JEPA) env steps."
+        )
+    else:
+        ct_line = f"1. **Matched Environment Budget:** Pure Transformer trained for `{tf_steps:,}` steps and JEPA trained for `{jp_steps:,}` steps."
+
+    sr_tf_str = _fmt_ms(agg_tf["success_rate_mean"], agg_tf["success_rate_std"], pct=True)
+    sr_jp_str = _fmt_ms(agg_jp["success_rate_mean"], agg_jp["success_rate_std"], pct=True)
+    ret_tf_str = _fmt_ms(agg_tf["mean_return_mean"], agg_tf["mean_return_std"])
+    ret_jp_str = _fmt_ms(agg_jp["mean_return_mean"], agg_jp["mean_return_std"])
+    noise_str = "within multi-seed noise" if abs(sr_diff) <= max(sr_noise, 1e-6) else "outside pooled multi-seed std"
+
+    abl_note = ""
+    if abl:
+        abl_note = (
+            f"6. **Ablations & Side-by-Side Replays:** Freezing JEPA's representation from RL gradients (`--freeze_encoder`) achieved "
+            f"`{100*abl['jepa_frozen']['eval']['success_rate']:.1f}%` on `{maze_size_main}x{maze_size_main}` in 49k steps, while removing spatial masking "
+            f"achieved `{100*abl['jepa_no_mask']['eval']['success_rate']:.1f}%`. Potential-based shaping (`--shaping`) changed death rate to "
+            f"`{100*abl['transformer_shaping']['eval']['death_rate']:.1f}%` (Transformer) and `{100*abl['jepa_shaping']['eval']['death_rate']:.1f}%` (JEPA). "
+            f"Split-screen fog-of-war replays are saved at `results/side_by_side_replay.gif` and `results/jepa_win_21x21.gif`."
+        )
+
+    jp_loss_start = float(jp_curve["jepa_loss_mean"].iloc[0]) if jp_curve is not None else float("nan")
+    jp_loss_end = float(jp_curve["jepa_loss_mean"].iloc[-1]) if jp_curve is not None else float("nan")
+
     lines.extend(
         [
-            f"1. **Clear Learning on Unseen Mazes (`11x11`):** Both agents decisively beat the Random baseline on unseen `11x11` mazes (`55.0%` Transformer and `55.3%` JEPA vs `4.0%` Random without enemies; `11.3%` Transformer and `10.0%` JEPA vs `0.0%` Random with a chasing enemy). Crucially, **JEPA matched Transformer's unseen `11x11` performance in ~0.53x the environment steps** (`{jp_steps:,}` vs `{tf_steps:,}` steps, at matched ~30 min wall-clock compute).",
-            f"2. **Main `21x21` Zero-Shot Benchmark (500 Unseen Seeds):** Both agents beat Random (`0.0%` success) on `21x21` (`0.9% +/- 0.2%` for both Transformer and JEPA, difference `{sr_diff:+.1f}` pp, **within multi-seed noise** of `+/-{sr_noise:.1f}` pp), with JEPA edging out Transformer on mean return (`-5.39 +/- 0.03` vs `-5.46 +/- 0.06`, `{ret_diff:+.2f}`, outside pooled std `+/-{ret_noise:.2f}`) while remaining far below the full-map BFS Oracle (`74.0%`, `+5.53`).",
-            f"3. **Honest Failure-Mode Diagnosis on `21x21`:** Neither agent reached high `21x21` mastery under this CPU compute budget for two clear, diagnosed reasons: (a) both agents plateaued on Curriculum Stage 2 (`11x11`, 1 enemy, ~10–14% success < 35% advance threshold), so `21x21` performance reflects zero-shot transfer rather than direct `21x21` training; and (b) hidden guns in off-path dead ends were rarely discovered (`~3–4%` pickup rate), leaving agents with 0 ammo in ~96% of episodes (`0.00` enemy kills). Scaling to GPU budgets (`1M+` steps with `configs/full_gpu.yaml`, `d_model=128`) is expected to cross Stage 2 into full `21x21` mastery.",
-            f"4. **Compute vs Sample Efficiency Trade-Off:** With matched trainable parameters (`{param_diff_pct:.1f}%` difference), JEPA runs at `{sps_jp:.0f}` steps/s vs Transformer's `{sps_tf:.0f}` steps/s (`{sps_tf / max(1e-6, sps_jp):.2f}x` slower per step due to EMA target encoding and temporal/spatial predictor passes), but compensates with ~`1.9x` better environment-step sample efficiency so the two architectures reach equal performance at equal wall-clock time.",
-            f"5. **JEPA Collapse Check & Representation Quality:** JEPA's latent prediction loss decreased smoothly (`~0.71 -> 0.08–0.10`) with zero representation collapse (mean latent std `{jp_std_m:.3f}`, min per-dim std `{jp_std_min_m:.3f}`). Linear probes confirm both agents encode ammo (`{100*jp_am_m:.1f}%` acc) and enemy visibility (`{100*jp_ev_m:.1f}%` JEPA vs `{100*tf_ev_m:.1f}%` Transformer), while JEPA maintains significantly higher latent effective rank (`{jp_rk_m:.1f} +/- {jp_rk_s:.1f}` vs Transformer `{tf_rk_m:.1f} +/- {tf_rk_s:.1f}`).",
-            f"6. **Ablations & Side-by-Side Replay:** Freezing JEPA's representation from RL gradients (`--freeze_encoder`) achieved `{100*abl['jepa_frozen']['eval']['success_rate']:.1f}%` on `21x21` in just 49k steps, showing that purely self-supervised JEPA latents already support policy learning. Enabling potential-based shaping (`--shaping`) reduced `21x21` death rate sharply (`41.0%` Transformer, `56.0%` JEPA vs `~75%` unshaped). A 173-frame split-screen fog-of-war replay comparing seed 0 agents on identical maze seed `100007` is saved at `results/side_by_side_replay.gif`.",
+            ct_line,
+            f"2. **Main `{maze_size_main}x{maze_size_main}` Benchmark ({data['eval_episodes']} Unseen Seeds, `{num_guns_main}` guns, `{max_steps_main}` max steps):** Pure Transformer achieved `{sr_tf_str}` success (return `{ret_tf_str}`) and JEPA achieved `{sr_jp_str}` success (return `{ret_jp_str}`), vs Random `{100*b_rnd['success_rate']:.1f}%` (`{b_rnd['mean_return']:+.2f}`) and BFS Oracle `{100*b_bfs['success_rate']:.1f}%` (`{b_bfs['mean_return']:+.2f}`). Success difference is `{sr_diff:+.1f}` pp ({noise_str} of `+/-{sr_noise:.1f}` pp); return delta is `{ret_diff:+.2f}` (`+/-{ret_noise:.2f}`).",
+            f"3. **Gun Discovery & Combat Dynamics:** With `{num_guns_main}` hidden guns and `{max_steps_main}` max steps, gun pickup rate averaged `{agg_tf['mean_guns_picked_up_mean']:.2f}`/ep (Transformer) and `{agg_jp['mean_guns_picked_up_mean']:.2f}`/ep (JEPA), with `{agg_tf['mean_enemies_killed_mean']:.2f}` and `{agg_jp['mean_enemies_killed_mean']:.2f}` enemy kills/ep.",
+            f"4. **Compute vs Throughput Trade-Off:** With matched trainable parameters (`{param_diff_pct:.1f}%` difference), JEPA runs at `{sps_jp:.0f}` steps/s vs Transformer's `{sps_tf:.0f}` steps/s (`{sps_tf / max(1e-6, sps_jp):.2f}x` slower per step due to EMA target encoding and temporal/spatial predictor passes).",
+            f"5. **JEPA Collapse Check & Representation Quality:** JEPA's latent prediction loss decreased smoothly (`{jp_loss_start:.3f} -> {jp_loss_end:.3f}`) with zero representation collapse (mean latent std `{jp_std_m:.3f}`, min per-dim std `{jp_std_min_m:.3f}`). Linear probes confirm both agents encode ammo (`{100*jp_am_m:.1f}%` JEPA vs `{100*tf_am_m:.1f}%` Transformer) and enemy visibility (`{100*jp_ev_m:.1f}%` JEPA vs `{100*tf_ev_m:.1f}%` Transformer), with latent effective rank `{jp_rk_m:.1f} +/- {jp_rk_s:.1f}` (JEPA) vs `{tf_rk_m:.1f} +/- {tf_rk_s:.1f}` (Transformer).",
+        ]
+        + ([abl_note] if abl_note else [])
+        + [
             "",
             "### Reproducing Plots & Summary",
             "",

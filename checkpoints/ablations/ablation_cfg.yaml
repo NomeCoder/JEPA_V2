@@ -27,29 +27,29 @@ curriculum:
   min_updates_per_stage: 3
   stages:
   - advance_success_threshold: 0.75
-    max_steps: 120
+    max_steps: 200
     maze_size: 7
     name: stage0_7x7_no_enemies
     num_enemies: 0
-    num_guns: 1
+    num_guns: 2
   - advance_success_threshold: 0.55
-    max_steps: 250
+    max_steps: 400
     maze_size: 11
     name: stage1_11x11_no_enemies
     num_enemies: 0
-    num_guns: 1
+    num_guns: 3
   - advance_success_threshold: 0.35
-    max_steps: 250
+    max_steps: 450
     maze_size: 11
     name: stage2_11x11_1_enemy
     num_enemies: 1
-    num_guns: 2
+    num_guns: 4
   - advance_success_threshold: 1.01
-    max_steps: 400
+    max_steps: 800
     maze_size: 21
     name: stage3_21x21_3_enemies
     num_enemies: 3
-    num_guns: 2
+    num_guns: 6
   window_episodes: 64
 device: auto
 env:
@@ -61,12 +61,12 @@ env:
   include_bullet_trace: true
   initial_facing: 3
   loop_wall_removal_prob: 0.1
-  max_steps: 400
+  max_steps: 800
   maze_size: 21
   min_enemy_spawn_dist: null
   min_gun_dist_from_start: 4
   num_enemies: 3
-  num_guns: 2
+  num_guns: 6
   obs_window: 9
   rewards:
     death: -5.0
@@ -80,7 +80,7 @@ env:
   turn_on_wall_bump: true
 output_dir: checkpoints/exp
 ppo:
-  checkpoint_interval_updates: 12
+  checkpoint_interval_updates: 10
   clip_coef: 0.2
   ent_coef: 0.015
   eval_episodes: 16

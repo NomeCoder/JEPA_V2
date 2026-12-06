@@ -17,30 +17,30 @@ STRESS_CONFIGS: Dict[str, Dict[str, Any]] = {
     "maze_31x31": {
         "maze_size": 31,
         "num_enemies": 3,
-        "num_guns": 2,
+        "num_guns": 8,
         "enemy_speed": 0.5,
-        "max_steps": 600,
+        "max_steps": 1200,
     },
     "enemy_speed_2x": {
         "maze_size": 21,
         "num_enemies": 3,
-        "num_guns": 2,
+        "num_guns": 6,
         "enemy_speed": 1.0,
-        "max_steps": 400,
+        "max_steps": 800,
     },
     "enemies_4": {
         "maze_size": 21,
         "num_enemies": 4,
-        "num_guns": 2,
+        "num_guns": 6,
         "enemy_speed": 0.5,
-        "max_steps": 400,
+        "max_steps": 800,
     },
     "no_guns": {
         "maze_size": 21,
         "num_enemies": 3,
         "num_guns": 0,
         "enemy_speed": 0.5,
-        "max_steps": 400,
+        "max_steps": 800,
     },
 }
 

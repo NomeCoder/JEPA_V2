@@ -11,14 +11,14 @@ env:
   enemy_detection_range: 8
   enemy_speed: 0.5
   min_enemy_spawn_dist: null
-  num_guns: 2
+  num_guns: 6
   bullets_per_gun: 2
   gun_visible_radius: 2
   min_gun_dist_from_start: 4
   bullet_range: 8
   obs_window: 9
   include_bullet_trace: true
-  max_steps: 400
+  max_steps: 800
   initial_facing: 3
   turn_on_wall_bump: true
   rewards:
@@ -39,32 +39,32 @@ curriculum:
     - name: "stage0_7x7_no_enemies"
       maze_size: 7
       num_enemies: 0
-      num_guns: 1
-      max_steps: 120
+      num_guns: 2
+      max_steps: 200
       advance_success_threshold: 0.75
     - name: "stage1_11x11_no_enemies"
       maze_size: 11
       num_enemies: 0
-      num_guns: 1
-      max_steps: 250
+      num_guns: 3
+      max_steps: 400
       advance_success_threshold: 0.55
     - name: "stage2_11x11_1_enemy"
       maze_size: 11
       num_enemies: 1
-      num_guns: 2
-      max_steps: 250
+      num_guns: 4
+      max_steps: 450
       advance_success_threshold: 0.35
     - name: "stage3_21x21_3_enemies"
       maze_size: 21
       num_enemies: 3
-      num_guns: 2
-      max_steps: 400
+      num_guns: 6
+      max_steps: 800
       advance_success_threshold: 1.01
 
 ppo:
   num_envs: 64
   rollout_steps: 128
-  total_timesteps: 294912        # 36 updates x 8192 steps/update
+  total_timesteps: 163840        # 20 updates x 8192 steps/update (exact step parity for Transformer & JEPA)
   learning_rate: 5.0e-4
   lr_schedule: "cosine"
   min_lr: 5.0e-5
@@ -74,12 +74,12 @@ ppo:
   ent_coef: 0.015
   vf_coef: 0.5
   max_grad_norm: 0.5
-  update_epochs: 3
+  update_epochs: 2
   minibatch_size: 512
   normalize_advantages: true
-  eval_interval_updates: 6
+  eval_interval_updates: 5
   eval_episodes: 24
-  checkpoint_interval_updates: 12
+  checkpoint_interval_updates: 10
   log_interval_updates: 2
 
 agent:

@@ -80,7 +80,8 @@ def run_side_by_side(
     seed: int = 42,
     maze_size: int = 21,
     num_enemies: int = 3,
-    num_guns: int = 2,
+    num_guns: int = 6,
+    max_steps: int = 800,
     fog_of_war: bool = False,
     record_path: Optional[str] = None,
     fps: int = 8,
@@ -96,6 +97,7 @@ def run_side_by_side(
         maze_size=maze_size,
         num_enemies=num_enemies,
         num_guns=num_guns,
+        max_steps=max_steps,
         shared_map=shared_map,
     )
 
@@ -224,7 +226,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42, help="Identical maze seed for both agents")
     parser.add_argument("--size", type=int, default=21, help="Maze size")
     parser.add_argument("--enemies", type=int, default=3, help="Number of enemies")
-    parser.add_argument("--guns", type=int, default=2, help="Number of guns")
+    parser.add_argument("--guns", type=int, default=6, help="Number of guns")
+    parser.add_argument("--max_steps", type=int, default=800, help="Steps before episode timeout")
     parser.add_argument("--fog", action="store_true", help="Enable fog-of-war showing 9x9 observation window")
     parser.add_argument("--record", type=str, default=None, help="Output .gif or .mp4 path")
     parser.add_argument("--fps", type=int, default=8, help="Playback / recording FPS")
@@ -242,6 +245,7 @@ def main() -> None:
         maze_size=args.size,
         num_enemies=args.enemies,
         num_guns=args.guns,
+        max_steps=args.max_steps,
         fog_of_war=args.fog,
         record_path=args.record,
         fps=args.fps,
