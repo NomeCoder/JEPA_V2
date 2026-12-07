@@ -5,13 +5,17 @@ from __future__ import annotations
 import csv
 import math
 import os
+import pickle
 import random
+import subprocess
+import sys
 import time
 from collections import deque
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Deque, Dict, List, Optional, Tuple, Union
 
+import gymnasium as gym
 import numpy as np
 import torch
 import torch.nn as nn
@@ -20,9 +24,40 @@ from torch.utils.tensorboard import SummaryWriter
 from src.agents.factory import ObsHistoryBuffer, build_agent
 from src.agents.jepa_agent import JEPAAgent
 from src.agents.transformer_agent import PureTransformerAgent
-from src.env.game_env import EnvConfig, MazeSurvivalEnv
+from src.env.game_env import ACTION_SHOOT, EnvConfig, MazeSurvivalEnv
 from src.env.vec_env import VecMazeEnv
 from src.train.curriculum import CurriculumManager
+
+
+def _get_git_commit() -> str:
+    try:
+        out = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL)
+        return out.decode("utf-8").strip()
+    except Exception:
+        return "unknown"
+
+
+def _package_versions() -> Dict[str, str]:
+    return {
+        "python": sys.version.split()[0],
+        "torch": torch.__version__,
+        "numpy": np.__version__,
+        "gymnasium": gym.__version__,
+    }
+
+
+def _compute_effective_rank(z: torch.Tensor) -> float:
+    x = z.detach().float().reshape(-1, z.shape[-1])
+    if x.shape[0] < 2:
+        return float("nan")
+    xc = x - x.mean(dim=0, keepdim=True)
+    svals = torch.linalg.svdvals(xc)
+    s2 = svals * svals
+    denom = float(s2.sum().item())
+    if denom <= 1e-12:
+        return 1.0
+    p = (s2 / denom).clamp(min=1e-12)
+    return float(torch.exp(-(p * torch.log(p)).sum()).item())
 
 
 def set_global_seeds(seed: int) -> None:
@@ -289,30 +324,30 @@ def train_ppo(
     global_step = 0
     best_eval_sr = -1.0
     start_wall_offset = 0.0
+    resumed_ckpt: Optional[Dict[str, Any]] = None
 
     if resume_path is not None:
-        ckpt = torch.load(Path(resume_path), map_location=device, weights_only=False)
-        model.load_state_dict(ckpt["model_state_dict"])
-        if "optimizer_state_dict" in ckpt:
-            optimizer.load_state_dict(ckpt["optimizer_state_dict"])
-        if "curriculum_state" in ckpt:
-            curriculum.load_state_dict(ckpt["curriculum_state"])
+        resumed_ckpt = torch.load(Path(resume_path), map_location=device, weights_only=False)
+        model.load_state_dict(resumed_ckpt["model_state_dict"])
+        if "optimizer_state_dict" in resumed_ckpt:
+            optimizer.load_state_dict(resumed_ckpt["optimizer_state_dict"])
+        if "curriculum_state" in resumed_ckpt:
+            curriculum.load_state_dict(resumed_ckpt["curriculum_state"])
             for k, v in curriculum.current_stage.to_env_kwargs().items():
                 setattr(train_env_cfg, k, v)
-        start_update = int(ckpt.get("update", 0))
-        global_step = int(ckpt.get("global_step", 0))
-        best_eval_sr = float(ckpt.get("best_eval_sr", -1.0))
-        start_wall_offset = float(ckpt.get("wall_time_sec", 0.0))
+        start_update = int(resumed_ckpt.get("update", 0))
+        global_step = int(resumed_ckpt.get("global_step", 0))
+        best_eval_sr = float(resumed_ckpt.get("best_eval_sr", -1.0))
+        start_wall_offset = float(resumed_ckpt.get("wall_time_sec", 0.0))
 
+    git_commit = _get_git_commit()
+    pkg_versions = _package_versions()
     print(
-        f"[{agent_type.upper()} | seed={seed}] device={device} | "
+        f"[{agent_type.upper()} | seed={seed}] device={device} | git={git_commit} | "
         f"trainable_params={pcounts['trainable']:,} (total={pcounts['total']:,}) | "
         f"updates={num_updates} ({num_updates * batch_size:,} steps) | "
         f"stage={curriculum.current_stage.name}"
     )
-
-    vec_env = VecMazeEnv(num_envs=num_envs, config=train_env_cfg, seed=seed * 1000 + 17)
-    obs_g, obs_s = vec_env.reset()
 
     k_ctx = model.context_len
     prefix_len = k_ctx - 1
@@ -323,9 +358,6 @@ def train_ppo(
         obs_window=full_env_cfg.obs_window,
         scalar_dim=full_env_cfg.scalar_dim,
     )
-    history_buf.push(obs_g, obs_s)
-
-    # Prefix tape stores the (K-1) steps prior to each rollout so every step has exact history
     prefix_grids = np.zeros(
         (prefix_len, num_envs, full_env_cfg.obs_channels, full_env_cfg.obs_window, full_env_cfg.obs_window),
         dtype=np.float32,
@@ -334,6 +366,61 @@ def train_ppo(
     prefix_ep_ids = np.full((prefix_len, num_envs), -1, dtype=np.int64)
     cur_ep_ids = np.arange(num_envs, dtype=np.int64)
     next_ep_id = num_envs
+
+    recent_returns: Deque[float] = deque(maxlen=64)
+    recent_steps: Deque[int] = deque(maxlen=64)
+    recent_kills: Deque[int] = deque(maxlen=64)
+    recent_guns: Deque[int] = deque(maxlen=64)
+    recent_wins: Deque[float] = deque(maxlen=64)
+    recent_deaths: Deque[float] = deque(maxlen=64)
+    recent_timeouts: Deque[float] = deque(maxlen=64)
+
+    last_eval: Dict[str, float] = {
+        "eval_success_rate": float("nan"),
+        "eval_death_rate": float("nan"),
+        "eval_timeout_rate": float("nan"),
+        "eval_mean_return": float("nan"),
+        "eval_mean_kills": float("nan"),
+        "eval_mean_guns": float("nan"),
+        "eval_win_steps": float("nan"),
+    }
+
+    if resumed_ckpt is not None and "vec_env_pickle" in resumed_ckpt:
+        vec_env = pickle.loads(resumed_ckpt["vec_env_pickle"])
+        obs_g = resumed_ckpt["obs_g"].copy()
+        obs_s = resumed_ckpt["obs_s"].copy()
+        hb = resumed_ckpt["history_buf_state"]
+        history_buf.grids = hb["grids"].copy()
+        history_buf.scalars = hb["scalars"].copy()
+        history_buf.valid = hb["valid"].copy()
+        ps = resumed_ckpt["prefix_state"]
+        prefix_grids = ps["prefix_grids"].copy()
+        prefix_scalars = ps["prefix_scalars"].copy()
+        prefix_ep_ids = ps["prefix_ep_ids"].copy()
+        cur_ep_ids = ps["cur_ep_ids"].copy()
+        next_ep_id = int(ps["next_ep_id"])
+        rq = resumed_ckpt.get("recent_queues", {})
+        recent_returns = deque(rq.get("returns", []), maxlen=64)
+        recent_steps = deque(rq.get("steps", []), maxlen=64)
+        recent_kills = deque(rq.get("kills", []), maxlen=64)
+        recent_guns = deque(rq.get("guns", []), maxlen=64)
+        recent_wins = deque(rq.get("wins", []), maxlen=64)
+        recent_deaths = deque(rq.get("deaths", []), maxlen=64)
+        recent_timeouts = deque(rq.get("timeouts", []), maxlen=64)
+        if "last_eval" in resumed_ckpt:
+            last_eval = dict(resumed_ckpt["last_eval"])
+        # Restore exact RNG states last so subsequent steps match uninterrupted execution
+        rs = resumed_ckpt.get("rng_state")
+        if rs is not None:
+            random.setstate(rs["python"])
+            np.random.set_state(rs["numpy"])
+            torch.set_rng_state(rs["torch_cpu"])
+            if torch.cuda.is_available() and rs.get("torch_cuda") is not None:
+                torch.cuda.set_rng_state_all(rs["torch_cuda"])
+    else:
+        vec_env = VecMazeEnv(num_envs=num_envs, config=train_env_cfg, seed=seed * 1000 + 17)
+        obs_g, obs_s = vec_env.reset()
+        history_buf.push(obs_g, obs_s)
 
     csv_fields = [
         "update",
@@ -344,10 +431,13 @@ def train_ppo(
         "stage_name",
         "lr",
         "train_success_rate",
+        "train_death_rate",
+        "train_timeout_rate",
         "train_mean_return",
         "train_mean_steps",
         "train_mean_kills",
         "train_mean_guns",
+        "train_shoot_freq",
         "policy_loss",
         "value_loss",
         "entropy",
@@ -358,6 +448,7 @@ def train_ppo(
         "latent_std_mean",
         "latent_std_min",
         "latent_std_max",
+        "latent_effective_rank",
         "ema_tau",
         "eval_success_rate",
         "eval_death_rate",
@@ -374,22 +465,9 @@ def train_ppo(
     if write_header:
         csv_writer.writeheader()
 
-    recent_returns: Deque[float] = deque(maxlen=64)
-    recent_steps: Deque[int] = deque(maxlen=64)
-    recent_kills: Deque[int] = deque(maxlen=64)
-    recent_guns: Deque[int] = deque(maxlen=64)
-    recent_wins: Deque[float] = deque(maxlen=64)
-
     t0 = time.perf_counter()
-    last_eval: Dict[str, float] = {
-        "eval_success_rate": float("nan"),
-        "eval_death_rate": float("nan"),
-        "eval_timeout_rate": float("nan"),
-        "eval_mean_return": float("nan"),
-        "eval_mean_kills": float("nan"),
-        "eval_mean_guns": float("nan"),
-        "eval_win_steps": float("nan"),
-    }
+    checkpoint_updates = set(int(u) for u in ppo_cfg.get("checkpoint_updates", []))
+    save_latest_every_update = bool(ppo_cfg.get("save_latest_every_update", False))
 
     # Rollout storage arrays
     r_grids = np.zeros(
@@ -404,24 +482,56 @@ def train_ppo(
     r_dones = np.zeros((rollout_steps, num_envs), dtype=bool)
     r_values = np.zeros((rollout_steps, num_envs), dtype=np.float32)
 
-    def _save_ckpt(filename: str, upd: int) -> Path:
+    def _save_ckpt(filename: str, upd: int, include_resume_state: bool = False) -> Path:
         path = out_dir / filename
-        torch.save(
-            {
-                "agent_type": agent_type,
-                "config": cfg,
-                "seed": seed,
-                "update": upd,
-                "global_step": global_step,
-                "wall_time_sec": start_wall_offset + (time.perf_counter() - t0),
-                "best_eval_sr": best_eval_sr,
-                "parameter_counts": pcounts,
-                "curriculum_state": curriculum.state_dict(),
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": optimizer.state_dict(),
-            },
-            path,
-        )
+        payload: Dict[str, Any] = {
+            "agent_type": agent_type,
+            "config": cfg,
+            "seed": seed,
+            "git_commit": git_commit,
+            "package_versions": pkg_versions,
+            "update": upd,
+            "global_step": global_step,
+            "wall_time_sec": start_wall_offset + (time.perf_counter() - t0),
+            "best_eval_sr": best_eval_sr,
+            "parameter_counts": pcounts,
+            "curriculum_state": curriculum.state_dict(),
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+        }
+        if include_resume_state:
+            payload["vec_env_pickle"] = pickle.dumps(vec_env)
+            payload["obs_g"] = obs_g.copy()
+            payload["obs_s"] = obs_s.copy()
+            payload["history_buf_state"] = {
+                "grids": history_buf.grids.copy(),
+                "scalars": history_buf.scalars.copy(),
+                "valid": history_buf.valid.copy(),
+            }
+            payload["prefix_state"] = {
+                "prefix_grids": prefix_grids.copy(),
+                "prefix_scalars": prefix_scalars.copy(),
+                "prefix_ep_ids": prefix_ep_ids.copy(),
+                "cur_ep_ids": cur_ep_ids.copy(),
+                "next_ep_id": next_ep_id,
+            }
+            payload["recent_queues"] = {
+                "returns": list(recent_returns),
+                "steps": list(recent_steps),
+                "kills": list(recent_kills),
+                "guns": list(recent_guns),
+                "wins": list(recent_wins),
+                "deaths": list(recent_deaths),
+                "timeouts": list(recent_timeouts),
+            }
+            payload["last_eval"] = dict(last_eval)
+            payload["rng_state"] = {
+                "python": random.getstate(),
+                "numpy": np.random.get_state(),
+                "torch_cpu": torch.get_rng_state(),
+                "torch_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+            }
+        torch.save(payload, path)
         return path
 
     try:
@@ -460,8 +570,12 @@ def train_ppo(
                     if dones[i]:
                         inf = infos[i]
                         won = inf["final_outcome"] == "win"
+                        died = inf["final_outcome"] == "death"
+                        timed_out = inf["final_outcome"] == "timeout"
                         curriculum.record_episode(won)
                         recent_wins.append(1.0 if won else 0.0)
+                        recent_deaths.append(1.0 if died else 0.0)
+                        recent_timeouts.append(1.0 if timed_out else 0.0)
                         recent_returns.append(float(inf["final_return"]))
                         recent_steps.append(int(inf["final_steps"]))
                         recent_kills.append(int(inf["final_enemies_killed"]))
@@ -697,10 +811,31 @@ def train_ppo(
                 cur_ep_ids = np.arange(next_ep_id, next_ep_id + num_envs, dtype=np.int64)
                 next_ep_id += num_envs
                 recent_wins.clear()
+                recent_deaths.clear()
+                recent_timeouts.clear()
                 recent_returns.clear()
 
-            # 4. Periodic held-out evaluation on the FULL 21x21 target environment
+            # Compute per-update latent effective rank & std diagnostics on a small sample from latest rollout
+            with torch.no_grad():
+                model.eval()
+                diag_n = min(64, num_chunks)
+                diag_g = torch.from_numpy(all_c_grids[:diag_n]).to(device)
+                diag_s = torch.from_numpy(all_c_scalars[:diag_n]).to(device)
+                diag_v = torch.from_numpy(all_c_eps[:diag_n] == all_c_eps[:diag_n, -1:]).to(device)
+                z_diag = model.get_latent(diag_g, diag_s, valid_steps=diag_v)
+                latent_eff_rank = _compute_effective_rank(z_diag)
+                if not is_jepa:
+                    d_std = z_diag.std(dim=0, unbiased=False)
+                    jepa_metrics_accum["latent_std_mean"].append(float(d_std.mean().item()))
+                    jepa_metrics_accum["latent_std_min"].append(float(d_std.min().item()))
+                    jepa_metrics_accum["latent_std_max"].append(float(d_std.max().item()))
+
+            # 4. Periodic held-out evaluation on the target environment (isolate RNG so eval doesn't disturb training RNG!)
             if update == 1 or (update % eval_interval == 0) or update == num_updates:
+                py_rng = random.getstate()
+                np_rng = np.random.get_state()
+                th_rng = torch.get_rng_state()
+                cu_rng = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
                 last_eval = quick_eval_agent(
                     model=model,
                     env_cfg=full_env_cfg,
@@ -708,24 +843,34 @@ def train_ppo(
                     seed_offset=900_000,
                     device=device,
                 )
+                random.setstate(py_rng)
+                np.random.set_state(np_rng)
+                torch.set_rng_state(th_rng)
+                if cu_rng is not None:
+                    torch.cuda.set_rng_state_all(cu_rng)
                 if last_eval["eval_success_rate"] >= best_eval_sr:
                     best_eval_sr = last_eval["eval_success_rate"]
-                    _save_ckpt("best.pt", update)
+                    _save_ckpt("best.pt", update, include_resume_state=False)
 
-            if update == 6 and num_updates > 6:
-                _save_ckpt("ckpt_49k.pt", update)
+            if update == 6 and num_updates > 6 and not checkpoint_updates:
+                _save_ckpt("ckpt_49k.pt", update, include_resume_state=False)
+            if update in checkpoint_updates:
+                _save_ckpt(f"ckpt_upd{update}.pt", update, include_resume_state=False)
 
-            if (update % ckpt_interval == 0) or update == num_updates:
-                _save_ckpt("latest.pt", update)
+            if save_latest_every_update or (update % ckpt_interval == 0) or update == num_updates:
+                _save_ckpt("latest.pt", update, include_resume_state=True)
 
             # 5. Logging (TensorBoard + CSV + stdout)
             wall_time = start_wall_offset + (time.perf_counter() - t0)
             fps = global_step / max(1e-6, wall_time)
             train_sr = float(np.mean(recent_wins)) if recent_wins else 0.0
+            train_dr = float(np.mean(recent_deaths)) if recent_deaths else 0.0
+            train_tr = float(np.mean(recent_timeouts)) if recent_timeouts else 0.0
             train_ret = float(np.mean(recent_returns)) if recent_returns else 0.0
             train_steps = float(np.mean(recent_steps)) if recent_steps else 0.0
             train_kills = float(np.mean(recent_kills)) if recent_kills else 0.0
             train_guns = float(np.mean(recent_guns)) if recent_guns else 0.0
+            train_shoot_freq = float(np.mean(r_actions == ACTION_SHOOT))
 
             row: Dict[str, Any] = {
                 "update": update,
@@ -736,10 +881,13 @@ def train_ppo(
                 "stage_name": curriculum.current_stage.name,
                 "lr": cur_lr,
                 "train_success_rate": train_sr,
+                "train_death_rate": train_dr,
+                "train_timeout_rate": train_tr,
                 "train_mean_return": train_ret,
                 "train_mean_steps": train_steps,
                 "train_mean_kills": train_kills,
                 "train_mean_guns": train_guns,
+                "train_shoot_freq": train_shoot_freq,
                 "policy_loss": float(np.mean(pg_losses)),
                 "value_loss": float(np.mean(vf_losses)),
                 "entropy": float(np.mean(ent_vals)),
@@ -750,6 +898,7 @@ def train_ppo(
                 "latent_std_mean": float(np.mean(jepa_metrics_accum["latent_std_mean"])) if jepa_metrics_accum["latent_std_mean"] else float("nan"),
                 "latent_std_min": float(np.mean(jepa_metrics_accum["latent_std_min"])) if jepa_metrics_accum["latent_std_min"] else float("nan"),
                 "latent_std_max": float(np.mean(jepa_metrics_accum["latent_std_max"])) if jepa_metrics_accum["latent_std_max"] else float("nan"),
+                "latent_effective_rank": latent_eff_rank,
                 "ema_tau": last_tau,
                 "trainable_params": pcounts["trainable"],
                 **last_eval,

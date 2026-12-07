@@ -1,0 +1,111 @@
+# Target 11x11 / 1 Enemy Pre-Registered Study Config (Option B upgrades)
+# Final stage IS the target task (11x11, 1 enemy, 4 guns, T_max=450).
+# Note: On 11x11 (interior 9x9), the 9x9 egocentric window covers most of the maze,
+# so this target is mildly partially observable.
+# Option B (approved prior to preregistration):
+#   - include_visited_channel: true  (7th egocentric grid channel: tiles visited this episode)
+#   - enemy_detection_range: 5       (creates genuine patrol vs chase dynamics on 11x11)
+#   - gun_visible_radius: 4          (guns visible anywhere inside the 9x9 egocentric window)
+seed: 0
+output_dir: "checkpoints/target_11x11_1e"
+device: "auto"
+
+env:
+  maze_size: 11
+  loop_wall_removal_prob: 0.10
+  num_enemies: 1
+  enemy_detection_range: 5
+  enemy_speed: 0.5
+  min_enemy_spawn_dist: null
+  num_guns: 4
+  bullets_per_gun: 2
+  gun_visible_radius: 4
+  min_gun_dist_from_start: 4
+  bullet_range: 8
+  obs_window: 9
+  include_bullet_trace: true
+  include_visited_channel: true
+  max_steps: 450
+  initial_facing: 3
+  turn_on_wall_bump: true
+  rewards:
+    exit: 10.0
+    death: -5.0
+    gun_pickup: 1.0
+    enemy_kill: 2.0
+    pvp_kill: 2.0
+    step: -0.01
+    shaping: false
+    shaping_coef: 0.5
+
+curriculum:
+  enabled: true
+  window_episodes: 64
+  min_updates_per_stage: 3
+  stages:
+    - name: "stage0_7x7_no_enemies"
+      maze_size: 7
+      num_enemies: 0
+      num_guns: 2
+      max_steps: 200
+      advance_success_threshold: 0.75
+    - name: "stage1_11x11_no_enemies"
+      maze_size: 11
+      num_enemies: 0
+      num_guns: 3
+      max_steps: 400
+      advance_success_threshold: 0.55
+    - name: "stage2_11x11_1_enemy_target"
+      maze_size: 11
+      num_enemies: 1
+      num_guns: 4
+      max_steps: 450
+      advance_success_threshold: 1.01
+
+ppo:
+  num_envs: 64
+  rollout_steps: 128
+  total_timesteps: 1015808       # 124 updates x 8,192 steps/update (cosine LR over full 124 updates)
+  learning_rate: 5.0e-4
+  lr_schedule: "cosine"
+  min_lr: 5.0e-5
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  ent_coef: 0.015
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 2
+  minibatch_size: 512
+  normalize_advantages: true
+  eval_interval_updates: 10
+  eval_episodes: 32
+  checkpoint_interval_updates: 10
+  checkpoint_updates: [20, 62, 124]
+  save_latest_every_update: true
+  log_interval_updates: 2
+
+agent:
+  context_len: 16
+  patch_size: 3
+  d_model: 48
+  n_heads: 4
+  n_layers: 4
+  jepa_encoder_layers: 3
+  predictor_layers: 1
+  ffn_mult: 3
+  predictor_ffn_mult: 2
+  dropout: 0.0
+  pred_horizon: 4
+  pred_context_steps: 4
+  ema_momentum_start: 0.996
+  ema_momentum_end: 1.0
+  jepa_loss_weight: 1.0
+  jepa_loss_type: "smooth_l1"
+  use_spatial_masking: true
+  spatial_loss_weight: 0.5
+  vicreg_var_weight: 0.1
+  vicreg_cov_weight: 0.01
+  vicreg_std_target: 0.5
+  stop_rl_grad_to_encoder: false
+  jepa_batch_size: 64

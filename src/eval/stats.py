@@ -18,6 +18,7 @@ import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+from scipy.stats import fisher_exact, permutation_test as scipy_permutation_test
 import torch
 
 from src.agents.factory import ObsHistoryBuffer, load_checkpoint
@@ -90,27 +91,93 @@ def paired_bootstrap_ci(
 
 
 def exact_permutation_test(vals_a: Sequence[float], vals_b: Sequence[float]) -> Dict[str, float]:
-    """Exact two-sided permutation test for difference in means across independent seeds (n<=10)."""
+    """Exact two-sided permutation test for difference in means across independent seeds.
+
+    Uses SciPy's vectorized exact permutation test so n=10 per arm (184,756 permutations)
+    runs quickly without Monte Carlo approximation.
+    """
     a = np.asarray(vals_a, dtype=np.float64)
     b = np.asarray(vals_b, dtype=np.float64)
     na, nb = len(a), len(b)
-    pooled = np.concatenate([a, b])
-    obs = abs(float(b.mean() - a.mean()))
-    total = 0
-    extreme = 0
-    for comb in itertools.combinations(range(na + nb), na):
-        mask = np.zeros(na + nb, dtype=bool)
-        mask[list(comb)] = True
-        diff = abs(float(pooled[~mask].mean() - pooled[mask].mean()))
-        if diff >= obs - 1e-12:
-            extreme += 1
-        total += 1
+    n_comb = math.comb(na + nb, na)
+    res = scipy_permutation_test(
+        (b, a),
+        statistic=lambda x, y, axis: np.mean(x, axis=axis) - np.mean(y, axis=axis),
+        permutation_type="independent",
+        vectorized=True,
+        n_resamples=np.inf,
+        alternative="two-sided",
+    )
     return {
         "mean_a": float(a.mean()),
         "mean_b": float(b.mean()),
         "diff_b_minus_a": float(b.mean() - a.mean()),
-        "p_value": float(extreme / max(1, total)),
-        "num_permutations": int(total),
+        "p_value": float(res.pvalue),
+        "num_permutations": int(n_comb),
+    }
+
+
+def bootstrap_seed_ci(vals: Sequence[float], n_boot: int = 10000, seed: int = 0) -> Dict[str, float]:
+    """Nonparametric bootstrap 95% CI over independent training seeds."""
+    arr = np.asarray(vals, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+    means = arr[idx].mean(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return {"mean": float(arr.mean()), "std": float(arr.std(ddof=1)) if len(arr) > 1 else 0.0, "ci_lo": float(lo), "ci_hi": float(hi)}
+
+
+def bootstrap_seed_diff_ci(
+    vals_a: Sequence[float],
+    vals_b: Sequence[float],
+    n_boot: int = 10000,
+    seed: int = 0,
+) -> Dict[str, float]:
+    """Independent two-sample bootstrap 95% CI over seeds for mean(B) - mean(A)."""
+    a = np.asarray(vals_a, dtype=np.float64)
+    b = np.asarray(vals_b, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    ia = rng.integers(0, len(a), size=(n_boot, len(a)))
+    ib = rng.integers(0, len(b), size=(n_boot, len(b)))
+    diffs = b[ib].mean(axis=1) - a[ia].mean(axis=1)
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    return {"diff_mean": float(b.mean() - a.mean()), "ci_lo": float(lo), "ci_hi": float(hi)}
+
+
+def cliffs_delta(vals_a: Sequence[float], vals_b: Sequence[float]) -> float:
+    """Cliff's delta effect size in [-1, 1] for B relative to A (positive => B tends larger than A)."""
+    a = np.asarray(vals_a, dtype=np.float64)
+    b = np.asarray(vals_b, dtype=np.float64)
+    diff = b[:, None] - a[None, :]
+    gt = int(np.sum(diff > 0))
+    lt = int(np.sum(diff < 0))
+    return float((gt - lt) / max(1, len(a) * len(b)))
+
+
+def holm_correction(p_values: Sequence[float]) -> List[float]:
+    """Holm-Bonferroni step-down adjusted p-values (preserving input order)."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = np.argsort(p_values)
+    adjusted = np.zeros(m, dtype=np.float64)
+    running_max = 0.0
+    for rank, idx in enumerate(order):
+        val = float(p_values[int(idx)]) * float(m - rank)
+        running_max = max(running_max, val)
+        adjusted[int(idx)] = min(1.0, running_max)
+    return [float(x) for x in adjusted]
+
+
+def fisher_exact_collapse(collapsed_a: int, total_a: int, collapsed_b: int, total_b: int) -> Dict[str, float]:
+    """Two-sided Fisher's exact test comparing seed collapse fractions between two arms."""
+    table = [[collapsed_a, total_a - collapsed_a], [collapsed_b, total_b - collapsed_b]]
+    odds, p_val = fisher_exact(table, alternative="two-sided")
+    return {
+        "rate_a": collapsed_a / max(1, total_a),
+        "rate_b": collapsed_b / max(1, total_b),
+        "odds_ratio": float(odds),
+        "p_value": float(p_val),
     }
 
 

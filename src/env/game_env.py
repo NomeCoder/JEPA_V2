@@ -52,6 +52,7 @@ class EnvConfig:
     bullet_range: int = 8
     obs_window: int = 9
     include_bullet_trace: bool = True
+    include_visited_channel: bool = False
     max_steps: int = 800
     initial_facing: int = ACTION_RIGHT
     turn_on_wall_bump: bool = True
@@ -62,8 +63,8 @@ class EnvConfig:
 
     @property
     def obs_channels(self) -> int:
-        # wall, floor, enemy, gun, exit [, bullet_trace]
-        return 6 if self.include_bullet_trace else 5
+        # wall, floor, enemy, gun, exit [, bullet_trace] [, visited]
+        return 5 + int(self.include_bullet_trace) + int(self.include_visited_channel)
 
     @property
     def scalar_dim(self) -> int:
@@ -133,6 +134,7 @@ def _build_egocentric_obs(
     step_count: int,
     cfg: EnvConfig,
     other_agent_pos: Optional[Tuple[int, int]] = None,
+    visited: Optional[np.ndarray] = None,
 ) -> Dict[str, np.ndarray]:
     """Construct partial-observability egocentric (C, 9, 9) grid + (12,) scalars."""
     win = cfg.obs_window
@@ -197,6 +199,11 @@ def _build_egocentric_obs(
             if -half <= dr <= half and -half <= dc <= half:
                 obs_grid[5, dr + half, dc + half] = 1.0
 
+    # Optional final channel: tiles visited by the agent in the current episode
+    if cfg.include_visited_channel and visited is not None:
+        vis_ch = 5 + int(cfg.include_bullet_trace)
+        obs_grid[vis_ch, wr0:wr1, wc0:wc1] = visited[r0:r1, c0:c1].astype(np.float32)
+
     # Scalars (12 floats): ammo_norm(1), facing_oh(4), prev_action_oh(6), steps_rem_norm(1)
     scalars = np.zeros(cfg.scalar_dim, dtype=np.float32)
     max_ammo = max(1, cfg.num_guns * cfg.bullets_per_gun)
@@ -260,6 +267,7 @@ class MazeSurvivalEnv(gym.Env):
         self._enemy_rng: np.random.Generator = np.random.default_rng(0)
         self._exit_dist_map: np.ndarray = np.zeros((1, 1), dtype=np.int32)
         self._max_exit_dist: float = 1.0
+        self.visited: np.ndarray = np.zeros((self.cfg.maze_size, self.cfg.maze_size), dtype=np.bool_)
 
     def reset(
         self,
@@ -311,6 +319,8 @@ class MazeSurvivalEnv(gym.Env):
         self._max_exit_dist = float(max(1, max_d))
 
         self.agent_pos = self.start_pos
+        self.visited = np.zeros((size, size), dtype=np.bool_)
+        self.visited[self.agent_pos] = True
         self.facing = self.cfg.initial_facing
         self.prev_action = -1
         self.ammo = 0
@@ -353,6 +363,7 @@ class MazeSurvivalEnv(gym.Env):
                 self.facing = action
             if 0 <= nr < self.cfg.maze_size and 0 <= nc < self.cfg.maze_size and self.grid[nr, nc] == FLOOR:
                 self.agent_pos = (nr, nc)
+                self.visited[self.agent_pos] = True
                 self.facing = action
         elif action == ACTION_SHOOT:
             if self.ammo > 0:
@@ -468,6 +479,7 @@ class MazeSurvivalEnv(gym.Env):
             prev_action=self.prev_action,
             step_count=self.step_count,
             cfg=self.cfg,
+            visited=self.visited,
         )
 
     def _get_info(self) -> Dict[str, Any]:
