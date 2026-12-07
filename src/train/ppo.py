@@ -414,9 +414,9 @@ def train_ppo(
         if rs is not None:
             random.setstate(rs["python"])
             np.random.set_state(rs["numpy"])
-            torch.set_rng_state(rs["torch_cpu"])
+            torch.set_rng_state(rs["torch_cpu"].cpu())
             if torch.cuda.is_available() and rs.get("torch_cuda") is not None:
-                torch.cuda.set_rng_state_all(rs["torch_cuda"])
+                torch.cuda.set_rng_state_all([s.cpu() for s in rs["torch_cuda"]])
     else:
         vec_env = VecMazeEnv(num_envs=num_envs, config=train_env_cfg, seed=seed * 1000 + 17)
         obs_g, obs_s = vec_env.reset()
@@ -531,7 +531,9 @@ def train_ppo(
                 "torch_cpu": torch.get_rng_state(),
                 "torch_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
             }
-        torch.save(payload, path)
+        tmp_path = path.with_suffix(path.suffix + ".tmp")
+        torch.save(payload, tmp_path)
+        tmp_path.replace(path)
         return path
 
     try:

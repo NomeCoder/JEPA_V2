@@ -100,6 +100,14 @@ def exact_permutation_test(vals_a: Sequence[float], vals_b: Sequence[float]) -> 
     b = np.asarray(vals_b, dtype=np.float64)
     na, nb = len(a), len(b)
     n_comb = math.comb(na + nb, na)
+    if na < 2 or nb < 2:
+        return {
+            "mean_a": float(a.mean()) if na else float("nan"),
+            "mean_b": float(b.mean()) if nb else float("nan"),
+            "diff_b_minus_a": float(b.mean() - a.mean()) if (na and nb) else float("nan"),
+            "p_value": 1.0,
+            "num_permutations": int(n_comb),
+        }
     res = scipy_permutation_test(
         (b, a),
         statistic=lambda x, y, axis: np.mean(x, axis=axis) - np.mean(y, axis=axis),

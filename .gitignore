@@ -18,6 +18,9 @@ build/
 
 # Temporary training logs and smoke checkpoints
 checkpoints/smoke/
+checkpoints/target_11x11_1e_pilot/
+checkpoints/target_11x11_1e/**/*.pt
+checkpoints/target_11x11_1e/**/*.pt.tmp
 **/tb/
 events.out.tfevents.*
 
