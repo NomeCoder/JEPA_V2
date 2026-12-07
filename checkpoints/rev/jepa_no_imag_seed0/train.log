@@ -1,0 +1,11 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796589514.771870   78588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796589521.694407   78588 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[JEPA | seed=0] device=cpu | trainable_params=104,952 (total=179,848) | updates=6 (49,152 steps) | stage=stage0_7x7_no_enemies
+upd   1/6 | step    8192 |  97.0s (   84 sps) | st=0 | tr_sr=1.00 ret=+9.40 | ev_sr=0.00 ev_ret=-7.35 | jepa=0.495 std=[0.15,0.30]
+upd   2/6 | step   16384 | 180.0s (   91 sps) | st=0 | tr_sr=0.44 ret=+3.27 | ev_sr=0.00 ev_ret=-7.35 | jepa=0.166 std=[0.24,0.39]
+[JEPA | seed=0] Update 3: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   4/6 | step   32768 | 346.0s (   95 sps) | st=1 | tr_sr=1.00 ret=+9.09 | ev_sr=0.00 ev_ret=-7.35 | jepa=0.109 std=[0.31,0.47]
+upd   6/6 | step   49152 | 522.4s (   94 sps) | st=1 | tr_sr=1.00 ret=+8.62 | ev_sr=0.04 ev_ret=-5.99 | jepa=0.096 std=[0.35,0.49]
+Training complete. Latest checkpoint saved to: checkpoints\rev\jepa_no_imag_seed0\latest.pt

@@ -1,0 +1,19 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796584039.283148   66264 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796584046.603169   66264 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[TRANSFORMER | seed=4] device=cpu | trainable_params=103,559 (total=103,559) | updates=20 (163,840 steps) | stage=stage0_7x7_no_enemies
+upd   1/20 | step    8192 |  66.8s (  123 sps) | st=0 | tr_sr=1.00 ret=+9.53 | ev_sr=0.00 ev_ret=-6.84
+upd   2/20 | step   16384 | 110.6s (  148 sps) | st=0 | tr_sr=0.61 ret=+5.01 | ev_sr=0.00 ev_ret=-6.84
+[TRANSFORMER | seed=4] Update 3: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   4/20 | step   32768 | 199.5s (  164 sps) | st=1 | tr_sr=1.00 ret=+9.23 | ev_sr=0.00 ev_ret=-6.84
+upd   6/20 | step   49152 | 308.9s (  159 sps) | st=1 | tr_sr=1.00 ret=+8.76 | ev_sr=0.04 ev_ret=-6.25
+upd   8/20 | step   65536 | 398.2s (  165 sps) | st=1 | tr_sr=0.55 ret=+3.19 | ev_sr=0.04 ev_ret=-6.25
+[TRANSFORMER | seed=4] Update 9: Advancing curriculum -> stage2_11x11_1_enemy (11x11, 1 enemies)
+upd  10/20 | step   81920 | 505.7s (  162 sps) | st=2 | tr_sr=0.05 ret=-4.69 | ev_sr=0.00 ev_ret=-6.78
+upd  12/20 | step   98304 | 591.7s (  166 sps) | st=2 | tr_sr=0.12 ret=-4.00 | ev_sr=0.00 ev_ret=-6.78
+upd  14/20 | step  114688 | 679.4s (  169 sps) | st=2 | tr_sr=0.02 ret=-5.31 | ev_sr=0.00 ev_ret=-6.78
+upd  16/20 | step  131072 | 793.0s (  165 sps) | st=2 | tr_sr=0.03 ret=-5.37 | ev_sr=0.00 ev_ret=-7.09
+upd  18/20 | step  147456 | 881.6s (  167 sps) | st=2 | tr_sr=0.00 ret=-5.66 | ev_sr=0.00 ev_ret=-7.09
+upd  20/20 | step  163840 | 997.7s (  164 sps) | st=2 | tr_sr=0.02 ret=-5.44 | ev_sr=0.00 ev_ret=-7.37
+Training complete. Latest checkpoint saved to: checkpoints\exp\transformer_seed4\latest.pt

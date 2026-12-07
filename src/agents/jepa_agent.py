@@ -294,6 +294,8 @@ class JEPAAgent(nn.Module):
         vicreg_cov_weight: float = 0.01,
         vicreg_std_target: float = 0.5,
         stop_rl_grad_to_encoder: bool = False,
+        use_imagination: bool = True,
+        use_ema: bool = True,
     ) -> None:
         super().__init__()
         self.context_len = context_len
@@ -310,6 +312,8 @@ class JEPAAgent(nn.Module):
         self.vicreg_cov_weight = vicreg_cov_weight
         self.vicreg_std_target = vicreg_std_target
         self.stop_rl_grad_to_encoder = stop_rl_grad_to_encoder
+        self.use_imagination = use_imagination
+        self.use_ema = use_ema
 
         # Online context encoder f_theta
         self.context_encoder = JEPAContextEncoder(
@@ -346,9 +350,9 @@ class JEPAAgent(nn.Module):
             dropout=dropout,
         )
 
-        # Policy heads read concat(z_t, imagination_summary) -> dim 2 * d_model
+        # Policy heads read concat(z_t, imagination_summary) (2*d_model) or z_t only (d_model)
         self.heads = ActorCriticHeads(
-            in_dim=2 * d_model,
+            in_dim=(2 * d_model) if self.use_imagination else d_model,
             num_actions=num_actions,
             hidden_dim=d_model,
         )
@@ -366,7 +370,11 @@ class JEPAAgent(nn.Module):
 
     @torch.no_grad()
     def update_target_encoder(self, progress: float) -> float:
-        """EMA update of target encoder f_theta_bar with cosine momentum schedule."""
+        """EMA update of target encoder f_theta_bar (or hard copy when use_ema=False)."""
+        if not self.use_ema:
+            for p_ctx, p_tgt in zip(self.context_encoder.parameters(), self.target_encoder.parameters()):
+                p_tgt.data.copy_(p_ctx.data)
+            return 0.0
         p = max(0.0, min(1.0, float(progress)))
         # Cosine schedule from ema_momentum_start -> ema_momentum_end
         tau = self.ema_momentum_end - 0.5 * (self.ema_momentum_end - self.ema_momentum_start) * (
@@ -392,17 +400,31 @@ class JEPAAgent(nn.Module):
         scalars: torch.Tensor,
         valid_steps: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Compute concat([z_t, imagination_summary]) and raw z_t."""
+        """Compute concat([z_t, imagination_summary]) (or z_t if use_imagination=False)."""
+        if self.stop_rl_grad_to_encoder:
+            with torch.no_grad():
+                summary_seq, _ = self.context_encoder(grids, scalars, valid_steps=valid_steps)
+                z_t = summary_seq[:, -1, :]
+                if self.use_imagination:
+                    kc = min(self.pred_context_steps, summary_seq.shape[1])
+                    z_ctx = summary_seq[:, -kc:, :]
+                    ctx_valid = valid_steps[:, -kc:] if valid_steps is not None else None
+                    imag_summary, _ = self.predictor.imagine_actions(z_ctx, ctx_valid=ctx_valid)
+                    feat = torch.cat([z_t, imag_summary], dim=-1)
+                else:
+                    feat = z_t
+            return feat.detach(), z_t.detach()
+
         summary_seq, _ = self.context_encoder(grids, scalars, valid_steps=valid_steps)
         z_t = summary_seq[:, -1, :]
-        kc = min(self.pred_context_steps, summary_seq.shape[1])
-        z_ctx = summary_seq[:, -kc:, :]
-        ctx_valid = valid_steps[:, -kc:] if valid_steps is not None else None
-        imag_summary, _ = self.predictor.imagine_actions(z_ctx, ctx_valid=ctx_valid)
-
-        feat = torch.cat([z_t, imag_summary], dim=-1)
-        if self.stop_rl_grad_to_encoder:
-            feat = feat.detach()
+        if self.use_imagination:
+            kc = min(self.pred_context_steps, summary_seq.shape[1])
+            z_ctx = summary_seq[:, -kc:, :]
+            ctx_valid = valid_steps[:, -kc:] if valid_steps is not None else None
+            imag_summary, _ = self.predictor.imagine_actions(z_ctx, ctx_valid=ctx_valid)
+            feat = torch.cat([z_t, imag_summary], dim=-1)
+        else:
+            feat = z_t
         return feat, z_t
 
     def forward(
@@ -448,28 +470,31 @@ class JEPAAgent(nn.Module):
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Causal chunk evaluation: encode (B, T, ...) once, imagine for steps [eval_start:T], return PPO outputs."""
         b, t = grids.shape[:2]
-        summary_seq, _ = self.context_encoder(grids, scalars, episode_ids=episode_ids)  # (B, T, D)
-        s = t - eval_start
-        kc = min(self.pred_context_steps, eval_start + 1)
+        grad_ctx = torch.no_grad() if self.stop_rl_grad_to_encoder else torch.enable_grad()
+        with grad_ctx:
+            summary_seq, _ = self.context_encoder(grids, scalars, episode_ids=episode_ids)  # (B, T, D)
+            z_eval = summary_seq[:, eval_start:, :]
+            if self.use_imagination:
+                s = t - eval_start
+                kc = min(self.pred_context_steps, eval_start + 1)
+                z_ctx_list = []
+                v_ctx_list = []
+                for idx in range(eval_start, t):
+                    st = idx - kc + 1
+                    z_slice = summary_seq[:, st : idx + 1, :]  # (B, kc, D)
+                    cur_ep = episode_ids[:, idx : idx + 1]
+                    v_slice = (episode_ids[:, st : idx + 1] == cur_ep) & (episode_ids[:, st : idx + 1] >= 0)
+                    z_ctx_list.append(z_slice)
+                    v_ctx_list.append(v_slice)
 
-        # Build batched (B*S, kc, D) latent context windows for each evaluated step
-        z_ctx_list = []
-        v_ctx_list = []
-        for idx in range(eval_start, t):
-            st = idx - kc + 1
-            z_slice = summary_seq[:, st : idx + 1, :]  # (B, kc, D)
-            cur_ep = episode_ids[:, idx : idx + 1]
-            v_slice = (episode_ids[:, st : idx + 1] == cur_ep) & (episode_ids[:, st : idx + 1] >= 0)
-            z_ctx_list.append(z_slice)
-            v_ctx_list.append(v_slice)
+                z_ctx_all = torch.stack(z_ctx_list, dim=1).reshape(b * s, kc, self.d_model)
+                v_ctx_all = torch.stack(v_ctx_list, dim=1).reshape(b * s, kc)
+                imag_all, _ = self.predictor.imagine_actions(z_ctx_all, ctx_valid=v_ctx_all)
+                imag_seq = imag_all.reshape(b, s, self.d_model)
+                feat = torch.cat([z_eval, imag_seq], dim=-1)
+            else:
+                feat = z_eval
 
-        z_ctx_all = torch.stack(z_ctx_list, dim=1).reshape(b * s, kc, self.d_model)
-        v_ctx_all = torch.stack(v_ctx_list, dim=1).reshape(b * s, kc)
-        imag_all, _ = self.predictor.imagine_actions(z_ctx_all, ctx_valid=v_ctx_all)
-        imag_seq = imag_all.reshape(b, s, self.d_model)
-
-        z_eval = summary_seq[:, eval_start:, :]
-        feat = torch.cat([z_eval, imag_seq], dim=-1)
         if self.stop_rl_grad_to_encoder:
             feat = feat.detach()
         logits, value = self.heads(feat)

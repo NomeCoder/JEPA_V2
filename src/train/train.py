@@ -43,8 +43,25 @@ def main() -> None:
     parser.add_argument("--no_spatial_masking", action="store_true", help="Ablation: disable JEPA spatial masking")
     parser.add_argument(
         "--freeze_encoder",
+        "--detach_encoder",
+        dest="freeze_encoder",
         action="store_true",
-        help="Ablation: stop RL gradients from flowing into JEPA encoder & predictor",
+        help="Ablation: stop PPO gradients from flowing into JEPA encoder & predictor (PPO-detached)",
+    )
+    parser.add_argument(
+        "--vicreg_only",
+        action="store_true",
+        help="Control: add VICReg variance+covariance regularizer to Pure Transformer (no prediction)",
+    )
+    parser.add_argument(
+        "--no_imagination",
+        action="store_true",
+        help="Ablation: disable JEPA counterfactual imagination (heads read z_t only)",
+    )
+    parser.add_argument(
+        "--no_ema",
+        action="store_true",
+        help="Ablation: disable EMA momentum (hard-copy shared encoder with stop-grad)",
     )
     parser.add_argument("--context_len", type=int, default=None, help="Override context window K (e.g., 32)")
     args = parser.parse_args()
@@ -63,6 +80,12 @@ def main() -> None:
         cfg.setdefault("agent", {})["use_spatial_masking"] = False
     if args.freeze_encoder:
         cfg.setdefault("agent", {})["stop_rl_grad_to_encoder"] = True
+    if args.vicreg_only:
+        cfg.setdefault("agent", {})["use_vicreg_aux"] = True
+    if args.no_imagination:
+        cfg.setdefault("agent", {})["use_imagination"] = False
+    if args.no_ema:
+        cfg.setdefault("agent", {})["use_ema"] = False
     if args.context_len is not None:
         cfg.setdefault("agent", {})["context_len"] = int(args.context_len)
 

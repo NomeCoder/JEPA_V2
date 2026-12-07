@@ -1,0 +1,5118 @@
+{
+  "train_meta": {
+    "transformer": [
+      {
+        "seed": 0,
+        "steps_final": 163840,
+        "wall_time_sec": 748.546,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 1,
+        "steps_final": 163840,
+        "wall_time_sec": 750.127,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 2,
+        "steps_final": 163840,
+        "wall_time_sec": 749.679,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 3,
+        "steps_final": 163840,
+        "wall_time_sec": 998.348,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 4,
+        "steps_final": 163840,
+        "wall_time_sec": 997.676,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      }
+    ],
+    "transformer_vicreg": [
+      {
+        "seed": 0,
+        "steps_final": 163840,
+        "wall_time_sec": 999.696,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 1,
+        "steps_final": 163840,
+        "wall_time_sec": 990.99,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 2,
+        "steps_final": 163840,
+        "wall_time_sec": 830.604,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 3,
+        "steps_final": 163840,
+        "wall_time_sec": 825.771,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      },
+      {
+        "seed": 4,
+        "steps_final": 163840,
+        "wall_time_sec": 835.713,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": null,
+        "jepa_loss_end": null
+      }
+    ],
+    "jepa_joint": [
+      {
+        "seed": 0,
+        "steps_final": 163840,
+        "wall_time_sec": 1362.484,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": 0.5076947584748268,
+        "jepa_loss_end": 0.080107312882319
+      },
+      {
+        "seed": 1,
+        "steps_final": 163840,
+        "wall_time_sec": 1360.156,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": 0.4982272526249289,
+        "jepa_loss_end": 0.0845147739164531
+      },
+      {
+        "seed": 2,
+        "steps_final": 163840,
+        "wall_time_sec": 1362.447,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": 0.4700708016753196,
+        "jepa_loss_end": 0.0859656403772533
+      },
+      {
+        "seed": 3,
+        "steps_final": 163840,
+        "wall_time_sec": 1671.091,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": 0.4447695831768214,
+        "jepa_loss_end": 0.0813946495763957
+      },
+      {
+        "seed": 4,
+        "steps_final": 163840,
+        "wall_time_sec": 1671.566,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": 0.4956031069159508,
+        "jepa_loss_end": 0.0894847300369292
+      }
+    ],
+    "jepa_detached": [
+      {
+        "seed": 0,
+        "steps_final": 163840,
+        "wall_time_sec": 1505.671,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": 0.4620608044788241,
+        "jepa_loss_end": 0.052853456349112
+      },
+      {
+        "seed": 1,
+        "steps_final": 163840,
+        "wall_time_sec": 1499.415,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 8,
+        "jepa_loss_start": 0.4545232523232698,
+        "jepa_loss_end": 0.0573110436089336
+      },
+      {
+        "seed": 2,
+        "steps_final": 163840,
+        "wall_time_sec": 1270.8,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": 0.449417547788471,
+        "jepa_loss_end": 0.0538970937486738
+      },
+      {
+        "seed": 3,
+        "steps_final": 163840,
+        "wall_time_sec": 1280.464,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": 0.4065739684738219,
+        "jepa_loss_end": 0.0463338022818788
+      },
+      {
+        "seed": 4,
+        "steps_final": 163840,
+        "wall_time_sec": 1270.982,
+        "stage_at_49k": 1,
+        "stage_at_164k": 2,
+        "first_stage1_upd": 3,
+        "first_stage2_upd": 9,
+        "jepa_loss_start": 0.4608960598707199,
+        "jepa_loss_end": 0.0442869920516386
+      }
+    ]
+  },
+  "benchmarks": {
+    "stage1_11x11_0e": {
+      "random": {
+        "num_episodes": 100,
+        "success_rate": 0.1,
+        "death_rate": 0.0,
+        "timeout_rate": 0.9,
+        "death_causes": {
+          "collision": 0.0,
+          "swap": 0.0,
+          "timeout": 0.9
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.47,
+        "gun_pickup_rates": {
+          "0": 0.68,
+          "1": 0.21,
+          "2": 0.11
+        },
+        "mean_steps_to_exit": 287.6,
+        "std_steps_to_exit": 61.69959481228382,
+        "mean_steps_all": 388.76,
+        "mean_return": -2.417599999999968,
+        "std_return": 3.4653450390978286,
+        "eval_wall_time_sec": 1.607
+      },
+      "bfs": {
+        "num_episodes": 100,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.0,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.0,
+        "gun_pickup_rates": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 20.98,
+        "std_steps_to_exit": 6.526836906189704,
+        "mean_steps_all": 20.98,
+        "mean_return": 9.7902,
+        "std_return": 0.06526836906189704,
+        "eval_wall_time_sec": 0.492
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 160,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 340,
+        "success_rate": 0.32,
+        "success_ci95": [
+          0.28061775068949024,
+          0.3621270118766686
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ],
+        "timeout_rate": 0.68,
+        "timeout_ci95": [
+          0.6378729881233315,
+          0.7193822493105099
+        ],
+        "per_seed_success": [
+          0.55,
+          0.54,
+          0.28,
+          0.11,
+          0.12
+        ],
+        "seed_sr_mean": 0.32,
+        "seed_sr_std": 0.21621748310439656,
+        "per_seed_return": [
+          3.101600000000017,
+          3.050700000000017,
+          -0.3026999999999734,
+          -2.4021999999999664,
+          -2.313399999999967
+        ],
+        "mean_return": 0.22680000000002576,
+        "seed_ret_std": 2.7332907611521966,
+        "mean_guns": 0.354,
+        "mean_kills": 0.0,
+        "mean_win_steps": 189.75,
+        "gun_rate_0": 0.714,
+        "gun_rate_1": 0.228,
+        "gun_rate_2plus": 0.058,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 292,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 208,
+        "success_rate": 0.584,
+        "success_ci95": [
+          0.5403165775956056,
+          0.6264025332068537
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ],
+        "timeout_rate": 0.416,
+        "timeout_ci95": [
+          0.3735974667931464,
+          0.4596834224043944
+        ],
+        "per_seed_success": [
+          0.6,
+          0.61,
+          0.54,
+          0.64,
+          0.53
+        ],
+        "seed_sr_mean": 0.584,
+        "seed_sr_std": 0.047222875812470366,
+        "per_seed_return": [
+          3.7163000000000155,
+          3.831200000000016,
+          2.667200000000022,
+          4.265600000000015,
+          2.904700000000016
+        ],
+        "mean_return": 3.4770000000000167,
+        "seed_ret_std": 0.6685647724790749,
+        "mean_guns": 0.314,
+        "mean_kills": 0.0,
+        "mean_win_steps": 173.45890410958904,
+        "gun_rate_0": 0.748,
+        "gun_rate_1": 0.202,
+        "gun_rate_2plus": 0.05,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 288,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 212,
+        "success_rate": 0.576,
+        "success_ci95": [
+          0.532265218043708,
+          0.618575882206136
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ],
+        "timeout_rate": 0.424,
+        "timeout_ci95": [
+          0.381424117793864,
+          0.46773478195629203
+        ],
+        "per_seed_success": [
+          0.62,
+          0.56,
+          0.41,
+          0.65,
+          0.64
+        ],
+        "seed_sr_mean": 0.5760000000000001,
+        "seed_sr_std": 0.09914635646356353,
+        "per_seed_return": [
+          4.030200000000015,
+          3.270000000000016,
+          1.206200000000024,
+          4.324400000000016,
+          4.167700000000014
+        ],
+        "mean_return": 3.3997000000000166,
+        "seed_ret_std": 1.2913838197840293,
+        "mean_guns": 0.336,
+        "mean_kills": 0.0,
+        "mean_win_steps": 173.66319444444446,
+        "gun_rate_0": 0.734,
+        "gun_rate_1": 0.208,
+        "gun_rate_2plus": 0.058,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 289,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 211,
+        "success_rate": 0.578,
+        "success_ci95": [
+          0.534276977868969,
+          0.6205336250190289
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ],
+        "timeout_rate": 0.422,
+        "timeout_ci95": [
+          0.37946637498097113,
+          0.4657230221310311
+        ],
+        "per_seed_success": [
+          0.58,
+          0.61,
+          0.62,
+          0.57,
+          0.51
+        ],
+        "seed_sr_mean": 0.578,
+        "seed_sr_std": 0.043243496620879306,
+        "per_seed_return": [
+          3.4824000000000153,
+          3.8626000000000165,
+          4.023600000000014,
+          3.4082000000000168,
+          2.7113000000000174
+        ],
+        "mean_return": 3.4976200000000164,
+        "seed_ret_std": 0.5090167207469702,
+        "mean_guns": 0.226,
+        "mean_kills": 0.0,
+        "mean_win_steps": 141.93425605536333,
+        "gun_rate_0": 0.808,
+        "gun_rate_1": 0.158,
+        "gun_rate_2plus": 0.034,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      }
+    },
+    "stage2_11x11_1e": {
+      "random": {
+        "num_episodes": 100,
+        "success_rate": 0.01,
+        "death_rate": 0.81,
+        "timeout_rate": 0.18,
+        "death_causes": {
+          "collision": 0.7,
+          "swap": 0.11,
+          "timeout": 0.18
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.1,
+        "gun_pickup_rates": {
+          "0": 0.9,
+          "1": 0.1,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 399.0,
+        "std_steps_to_exit": 0.0,
+        "mean_steps_all": 161.9,
+        "mean_return": -5.468999999999987,
+        "std_return": 1.6204440749374889,
+        "eval_wall_time_sec": 1.358
+      },
+      "bfs": {
+        "num_episodes": 100,
+        "success_rate": 0.73,
+        "death_rate": 0.27,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.27,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.09,
+        "std_enemies_killed": 0.28618176042508375,
+        "mean_guns_picked_up": 0.25,
+        "gun_pickup_rates": {
+          "0": 0.82,
+          "1": 0.12,
+          "2": 0.06
+        },
+        "mean_steps_to_exit": 26.47945205479452,
+        "std_steps_to_exit": 15.497334803156507,
+        "mean_steps_all": 26.83,
+        "mean_return": 6.1117,
+        "std_return": 6.992436207074041,
+        "eval_wall_time_sec": 0.964
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 29,
+        "pooled_deaths": 392,
+        "pooled_timeouts": 79,
+        "success_rate": 0.058,
+        "success_ci95": [
+          0.0406837291117572,
+          0.08205618785625499
+        ],
+        "death_rate": 0.784,
+        "death_ci95": [
+          0.7458371194720326,
+          0.8178322551458059
+        ],
+        "timeout_rate": 0.158,
+        "timeout_ci95": [
+          0.1286526978644355,
+          0.19256235101126623
+        ],
+        "per_seed_success": [
+          0.11,
+          0.1,
+          0.05,
+          0.01,
+          0.02
+        ],
+        "seed_sr_mean": 0.05800000000000001,
+        "seed_sr_std": 0.045497252664309304,
+        "per_seed_return": [
+          -3.8898999999999937,
+          -4.149099999999995,
+          -4.7354999999999885,
+          -5.320599999999988,
+          -5.332699999999988
+        ],
+        "mean_return": -4.68555999999999,
+        "seed_ret_std": 0.6605725077536876,
+        "mean_guns": 0.1,
+        "mean_kills": 0.004,
+        "mean_win_steps": 156.3793103448276,
+        "gun_rate_0": 0.916,
+        "gun_rate_1": 0.072,
+        "gun_rate_2plus": 0.012,
+        "death_cause_coll": 0.678,
+        "death_cause_swap": 0.106
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 48,
+        "pooled_deaths": 411,
+        "pooled_timeouts": 41,
+        "success_rate": 0.096,
+        "success_ci95": [
+          0.07317350466541904,
+          0.12498696242751521
+        ],
+        "death_rate": 0.822,
+        "death_ci95": [
+          0.7860548114500956,
+          0.8530351132926648
+        ],
+        "timeout_rate": 0.082,
+        "timeout_ci95": [
+          0.06101908946846894,
+          0.10935485915738875
+        ],
+        "per_seed_success": [
+          0.09,
+          0.09,
+          0.07,
+          0.15,
+          0.08
+        ],
+        "seed_sr_mean": 0.096,
+        "seed_sr_std": 0.03130495168499705,
+        "per_seed_return": [
+          -4.079599999999995,
+          -4.240799999999996,
+          -4.617399999999993,
+          -3.2935999999999965,
+          -4.313999999999994
+        ],
+        "mean_return": -4.109079999999994,
+        "seed_ret_std": 0.4958851399265749,
+        "mean_guns": 0.112,
+        "mean_kills": 0.002,
+        "mean_win_steps": 145.47916666666666,
+        "gun_rate_0": 0.912,
+        "gun_rate_1": 0.064,
+        "gun_rate_2plus": 0.024,
+        "death_cause_coll": 0.694,
+        "death_cause_swap": 0.128
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 37,
+        "pooled_deaths": 416,
+        "pooled_timeouts": 47,
+        "success_rate": 0.074,
+        "success_ci95": [
+          0.05416118475101197,
+          0.10033475332223055
+        ],
+        "death_rate": 0.832,
+        "death_ci95": [
+          0.7967256709103735,
+          0.8622117670231558
+        ],
+        "timeout_rate": 0.094,
+        "timeout_ci95": [
+          0.0714264085922213,
+          0.12276455586255913
+        ],
+        "per_seed_success": [
+          0.08,
+          0.06,
+          0.07,
+          0.08,
+          0.08
+        ],
+        "seed_sr_mean": 0.07400000000000001,
+        "seed_sr_std": 0.00894427190999916,
+        "per_seed_return": [
+          -4.274599999999995,
+          -4.543599999999994,
+          -4.702999999999991,
+          -4.287399999999995,
+          -4.327299999999995
+        ],
+        "mean_return": -4.427179999999993,
+        "seed_ret_std": 0.1886964546566772,
+        "mean_guns": 0.116,
+        "mean_kills": 0.0,
+        "mean_win_steps": 163.21621621621622,
+        "gun_rate_0": 0.9,
+        "gun_rate_1": 0.084,
+        "gun_rate_2plus": 0.016,
+        "death_cause_coll": 0.71,
+        "death_cause_swap": 0.122
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 47,
+        "pooled_deaths": 413,
+        "pooled_timeouts": 40,
+        "success_rate": 0.094,
+        "success_ci95": [
+          0.0714264085922213,
+          0.12276455586255913
+        ],
+        "death_rate": 0.826,
+        "death_ci95": [
+          0.7903184021001322,
+          0.8567105279189358
+        ],
+        "timeout_rate": 0.08,
+        "timeout_ci95": [
+          0.0592981294098526,
+          0.1071063165778513
+        ],
+        "per_seed_success": [
+          0.06,
+          0.11,
+          0.12,
+          0.1,
+          0.08
+        ],
+        "seed_sr_mean": 0.094,
+        "seed_sr_std": 0.02408318915758459,
+        "per_seed_return": [
+          -4.544999999999995,
+          -3.601999999999995,
+          -3.6893999999999965,
+          -3.9911999999999943,
+          -4.283699999999995
+        ],
+        "mean_return": -4.022259999999995,
+        "seed_ret_std": 0.3968585869047055,
+        "mean_guns": 0.108,
+        "mean_kills": 0.0,
+        "mean_win_steps": 119.61702127659575,
+        "gun_rate_0": 0.914,
+        "gun_rate_1": 0.068,
+        "gun_rate_2plus": 0.018,
+        "death_cause_coll": 0.696,
+        "death_cause_swap": 0.13
+      }
+    },
+    "inter_15x15_1e": {
+      "random": {
+        "num_episodes": 100,
+        "success_rate": 0.02,
+        "death_rate": 0.54,
+        "timeout_rate": 0.44,
+        "death_causes": {
+          "collision": 0.48,
+          "swap": 0.06,
+          "timeout": 0.44
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.26,
+        "gun_pickup_rates": {
+          "0": 0.8,
+          "1": 0.15,
+          "2": 0.05
+        },
+        "mean_steps_to_exit": 293.5,
+        "std_steps_to_exit": 91.5,
+        "mean_steps_all": 340.01,
+        "mean_return": -5.640099999999964,
+        "std_return": 2.4014839141664015,
+        "eval_wall_time_sec": 2.951
+      },
+      "bfs": {
+        "num_episodes": 100,
+        "success_rate": 0.9,
+        "death_rate": 0.1,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.1,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.05,
+        "std_enemies_killed": 0.21794494717703367,
+        "mean_guns_picked_up": 0.05,
+        "gun_pickup_rates": {
+          "0": 0.95,
+          "1": 0.05,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 36.5,
+        "std_steps_to_exit": 15.710753571289246,
+        "mean_steps_all": 37.01,
+        "mean_return": 8.279900000000001,
+        "std_return": 4.6058281546319115,
+        "eval_wall_time_sec": 2.195
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 29,
+        "pooled_deaths": 299,
+        "pooled_timeouts": 172,
+        "success_rate": 0.058,
+        "success_ci95": [
+          0.0406837291117572,
+          0.08205618785625499
+        ],
+        "death_rate": 0.598,
+        "death_ci95": [
+          0.5544343695956807,
+          0.640071259673855
+        ],
+        "timeout_rate": 0.344,
+        "timeout_ci95": [
+          0.3036929655617379,
+          0.38668582866226636
+        ],
+        "per_seed_success": [
+          0.13,
+          0.09,
+          0.05,
+          0.01,
+          0.01
+        ],
+        "seed_sr_mean": 0.05800000000000001,
+        "seed_sr_std": 0.05215361924162119,
+        "per_seed_return": [
+          -4.269599999999979,
+          -4.604399999999982,
+          -5.356399999999964,
+          -5.904299999999963,
+          -5.93209999999996
+        ],
+        "mean_return": -5.21335999999997,
+        "seed_ret_std": 0.7543144125628156,
+        "mean_guns": 0.118,
+        "mean_kills": 0.0,
+        "mean_win_steps": 285.0,
+        "gun_rate_0": 0.89,
+        "gun_rate_1": 0.102,
+        "gun_rate_2plus": 0.008,
+        "death_cause_coll": 0.51,
+        "death_cause_swap": 0.088
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 60,
+        "pooled_deaths": 340,
+        "pooled_timeouts": 100,
+        "success_rate": 0.12,
+        "success_ci95": [
+          0.09437490012636912,
+          0.1514195986244106
+        ],
+        "death_rate": 0.68,
+        "death_ci95": [
+          0.6378729881233315,
+          0.7193822493105099
+        ],
+        "timeout_rate": 0.2,
+        "timeout_ci95": [
+          0.16728549897175743,
+          0.23728910530517394
+        ],
+        "per_seed_success": [
+          0.1,
+          0.14,
+          0.15,
+          0.12,
+          0.09
+        ],
+        "seed_sr_mean": 0.12,
+        "seed_sr_std": 0.025495097567963927,
+        "per_seed_return": [
+          -4.645299999999984,
+          -4.048599999999982,
+          -4.1235999999999775,
+          -4.445699999999984,
+          -4.686899999999982
+        ],
+        "mean_return": -4.390019999999982,
+        "seed_ret_std": 0.29323757774200926,
+        "mean_guns": 0.102,
+        "mean_kills": 0.0,
+        "mean_win_steps": 227.95,
+        "gun_rate_0": 0.902,
+        "gun_rate_1": 0.094,
+        "gun_rate_2plus": 0.004,
+        "death_cause_coll": 0.596,
+        "death_cause_swap": 0.084
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 66,
+        "pooled_deaths": 334,
+        "pooled_timeouts": 100,
+        "success_rate": 0.132,
+        "success_ci95": [
+          0.10511672384831994,
+          0.1644947907313825
+        ],
+        "death_rate": 0.668,
+        "death_ci95": [
+          0.6255786634624316,
+          0.7078595581424869
+        ],
+        "timeout_rate": 0.2,
+        "timeout_ci95": [
+          0.16728549897175743,
+          0.23728910530517394
+        ],
+        "per_seed_success": [
+          0.14,
+          0.14,
+          0.08,
+          0.17,
+          0.13
+        ],
+        "seed_sr_mean": 0.132,
+        "seed_sr_std": 0.032710854467592254,
+        "per_seed_return": [
+          -4.041999999999982,
+          -4.1167999999999845,
+          -5.0832999999999755,
+          -3.5994999999999813,
+          -4.2982999999999825
+        ],
+        "mean_return": -4.227979999999981,
+        "seed_ret_std": 0.5427830754546399,
+        "mean_guns": 0.108,
+        "mean_kills": 0.0,
+        "mean_win_steps": 237.77272727272728,
+        "gun_rate_0": 0.894,
+        "gun_rate_1": 0.104,
+        "gun_rate_2plus": 0.002,
+        "death_cause_coll": 0.59,
+        "death_cause_swap": 0.078
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 500,
+        "pooled_wins": 63,
+        "pooled_deaths": 337,
+        "pooled_timeouts": 100,
+        "success_rate": 0.126,
+        "success_ci95": [
+          0.09973528894537706,
+          0.15796771771986404
+        ],
+        "death_rate": 0.674,
+        "death_ci95": [
+          0.6317220455546273,
+          0.7136246839647526
+        ],
+        "timeout_rate": 0.2,
+        "timeout_ci95": [
+          0.16728549897175743,
+          0.23728910530517394
+        ],
+        "per_seed_success": [
+          0.11,
+          0.14,
+          0.11,
+          0.14,
+          0.13
+        ],
+        "seed_sr_mean": 0.126,
+        "seed_sr_std": 0.015165750888103107,
+        "per_seed_return": [
+          -4.597999999999982,
+          -4.048399999999981,
+          -4.404499999999978,
+          -4.1602999999999835,
+          -4.167699999999979
+        ],
+        "mean_return": -4.275779999999981,
+        "seed_ret_std": 0.22198713250997218,
+        "mean_guns": 0.09,
+        "mean_kills": 0.0,
+        "mean_win_steps": 216.22222222222223,
+        "gun_rate_0": 0.912,
+        "gun_rate_1": 0.086,
+        "gun_rate_2plus": 0.002,
+        "death_cause_coll": 0.592,
+        "death_cause_swap": 0.082
+      }
+    },
+    "target_21x21_3e_164k": {
+      "random": {
+        "num_episodes": 300,
+        "success_rate": 0.0,
+        "death_rate": 0.77,
+        "timeout_rate": 0.23,
+        "death_causes": {
+          "collision": 0.6766666666666666,
+          "swap": 0.09333333333333334,
+          "timeout": 0.23
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.12,
+        "gun_pickup_rates": {
+          "0": 0.8866666666666667,
+          "1": 0.10666666666666667,
+          "2": 0.006666666666666667
+        },
+        "mean_steps_to_exit": NaN,
+        "std_steps_to_exit": NaN,
+        "mean_steps_all": 352.41333333333336,
+        "mean_return": -7.25413333333329,
+        "std_return": 1.8439602984397745,
+        "eval_wall_time_sec": 10.62
+      },
+      "bfs": {
+        "num_episodes": 300,
+        "success_rate": 0.7733333333333333,
+        "death_rate": 0.22666666666666666,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.22666666666666666,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.05,
+        "std_enemies_killed": 0.2958039891549808,
+        "mean_guns_picked_up": 0.03666666666666667,
+        "gun_pickup_rates": {
+          "0": 0.9633333333333334,
+          "1": 0.03666666666666667,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 65.04741379310344,
+        "std_steps_to_exit": 32.87413814579441,
+        "mean_steps_all": 61.49666666666667,
+        "mean_return": 6.121700000000001,
+        "std_return": 6.333152304342601,
+        "eval_wall_time_sec": 18.88
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 17,
+        "pooled_deaths": 1159,
+        "pooled_timeouts": 324,
+        "success_rate": 0.011333333333333334,
+        "success_ci95": [
+          0.0070879404744169,
+          0.018075256482773812
+        ],
+        "death_rate": 0.7726666666666666,
+        "death_ci95": [
+          0.7507763325924692,
+          0.7931639845214584
+        ],
+        "timeout_rate": 0.216,
+        "timeout_ci95": [
+          0.19591431213651378,
+          0.23753660451254927
+        ],
+        "per_seed_success": [
+          0.02,
+          0.03333333333333333,
+          0.0033333333333333335,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.011333333333333332,
+        "seed_sr_std": 0.014832396974191326,
+        "per_seed_return": [
+          -6.5041999999999724,
+          -6.38486666666664,
+          -7.285533333333287,
+          -7.437199999999954,
+          -7.348766666666612
+        ],
+        "mean_return": -6.992113333333293,
+        "seed_ret_std": 0.5045312112358354,
+        "mean_guns": 0.10533333333333333,
+        "mean_kills": 0.0,
+        "mean_win_steps": 386.8235294117647,
+        "gun_rate_0": 0.906,
+        "gun_rate_1": 0.08333333333333333,
+        "gun_rate_2plus": 0.010666666666666666,
+        "death_cause_coll": 0.67,
+        "death_cause_swap": 0.10266666666666667
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 33,
+        "pooled_deaths": 1249,
+        "pooled_timeouts": 218,
+        "success_rate": 0.022,
+        "success_ci95": [
+          0.01570756221797206,
+          0.030734473550521446
+        ],
+        "death_rate": 0.8326666666666667,
+        "death_ci95": [
+          0.8129320223811173,
+          0.8507017630463886
+        ],
+        "timeout_rate": 0.14533333333333334,
+        "timeout_ci95": [
+          0.12840364953043876,
+          0.16407495999374333
+        ],
+        "per_seed_success": [
+          0.03,
+          0.016666666666666666,
+          0.02,
+          0.023333333333333334,
+          0.02
+        ],
+        "seed_sr_mean": 0.022,
+        "seed_sr_std": 0.005055250296034366,
+        "per_seed_return": [
+          -6.385266666666638,
+          -6.506699999999975,
+          -6.824966666666631,
+          -6.4588666666666406,
+          -6.477999999999972
+        ],
+        "mean_return": -6.530759999999971,
+        "seed_ret_std": 0.17048242235882316,
+        "mean_guns": 0.108,
+        "mean_kills": 0.0,
+        "mean_win_steps": 450.030303030303,
+        "gun_rate_0": 0.9046666666666666,
+        "gun_rate_1": 0.084,
+        "gun_rate_2plus": 0.011333333333333334,
+        "death_cause_coll": 0.7186666666666667,
+        "death_cause_swap": 0.114
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 33,
+        "pooled_deaths": 1244,
+        "pooled_timeouts": 223,
+        "success_rate": 0.022,
+        "success_ci95": [
+          0.01570756221797206,
+          0.030734473550521446
+        ],
+        "death_rate": 0.8293333333333334,
+        "death_ci95": [
+          0.8094589265945933,
+          0.8475252217043805
+        ],
+        "timeout_rate": 0.14866666666666667,
+        "timeout_ci95": [
+          0.13156116054990952,
+          0.16756708610280469
+        ],
+        "per_seed_success": [
+          0.023333333333333334,
+          0.016666666666666666,
+          0.01,
+          0.03,
+          0.03
+        ],
+        "seed_sr_mean": 0.022,
+        "seed_sr_std": 0.00869226987360353,
+        "per_seed_return": [
+          -6.43143333333331,
+          -6.49696666666664,
+          -7.1126999999999585,
+          -6.097066666666641,
+          -6.475299999999972
+        ],
+        "mean_return": -6.522693333333305,
+        "seed_ret_std": 0.3675943086852313,
+        "mean_guns": 0.10866666666666666,
+        "mean_kills": 0.0,
+        "mean_win_steps": 423.1818181818182,
+        "gun_rate_0": 0.902,
+        "gun_rate_1": 0.088,
+        "gun_rate_2plus": 0.01,
+        "death_cause_coll": 0.7153333333333334,
+        "death_cause_swap": 0.114
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 34,
+        "pooled_deaths": 1232,
+        "pooled_timeouts": 234,
+        "success_rate": 0.02266666666666667,
+        "success_ci95": [
+          0.016265302571047073,
+          0.03150666062315286
+        ],
+        "death_rate": 0.8213333333333334,
+        "death_ci95": [
+          0.801134083348094,
+          0.8398909358424027
+        ],
+        "timeout_rate": 0.156,
+        "timeout_ci95": [
+          0.13851847573519255,
+          0.1752389726002923
+        ],
+        "per_seed_success": [
+          0.02666666666666667,
+          0.02666666666666667,
+          0.013333333333333334,
+          0.03,
+          0.016666666666666666
+        ],
+        "seed_sr_mean": 0.022666666666666665,
+        "seed_sr_std": 0.007226494462892933,
+        "per_seed_return": [
+          -6.267699999999974,
+          -6.346566666666638,
+          -6.662033333333303,
+          -6.314366666666638,
+          -6.4395666666666385
+        ],
+        "mean_return": -6.406046666666637,
+        "seed_ret_std": 0.15631351260278775,
+        "mean_guns": 0.08333333333333333,
+        "mean_kills": 0.0006666666666666666,
+        "mean_win_steps": 341.9117647058824,
+        "gun_rate_0": 0.9226666666666666,
+        "gun_rate_1": 0.07133333333333333,
+        "gun_rate_2plus": 0.006,
+        "death_cause_coll": 0.7033333333333334,
+        "death_cause_swap": 0.118
+      }
+    },
+    "target_21x21_3e_49k": {
+      "random": {
+        "num_episodes": 300,
+        "success_rate": 0.0,
+        "death_rate": 0.77,
+        "timeout_rate": 0.23,
+        "death_causes": {
+          "collision": 0.6766666666666666,
+          "swap": 0.09333333333333334,
+          "timeout": 0.23
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.12,
+        "gun_pickup_rates": {
+          "0": 0.8866666666666667,
+          "1": 0.10666666666666667,
+          "2": 0.006666666666666667
+        },
+        "mean_steps_to_exit": NaN,
+        "std_steps_to_exit": NaN,
+        "mean_steps_all": 352.41333333333336,
+        "mean_return": -7.25413333333329,
+        "std_return": 1.8439602984397745,
+        "eval_wall_time_sec": 10.62
+      },
+      "bfs": {
+        "num_episodes": 300,
+        "success_rate": 0.7733333333333333,
+        "death_rate": 0.22666666666666666,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.22666666666666666,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.05,
+        "std_enemies_killed": 0.2958039891549808,
+        "mean_guns_picked_up": 0.03666666666666667,
+        "gun_pickup_rates": {
+          "0": 0.9633333333333334,
+          "1": 0.03666666666666667,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 65.04741379310344,
+        "std_steps_to_exit": 32.87413814579441,
+        "mean_steps_all": 61.49666666666667,
+        "mean_return": 6.121700000000001,
+        "std_return": 6.333152304342601,
+        "eval_wall_time_sec": 18.88
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 33,
+        "pooled_deaths": 1211,
+        "pooled_timeouts": 256,
+        "success_rate": 0.022,
+        "success_ci95": [
+          0.01570756221797206,
+          0.030734473550521446
+        ],
+        "death_rate": 0.8073333333333333,
+        "death_ci95": [
+          0.7865996283045937,
+          0.8264969149460681
+        ],
+        "timeout_rate": 0.17066666666666666,
+        "timeout_ci95": [
+          0.1524747782956195,
+          0.19054107340540666
+        ],
+        "per_seed_success": [
+          0.03,
+          0.023333333333333334,
+          0.006666666666666667,
+          0.02666666666666667,
+          0.023333333333333334
+        ],
+        "seed_sr_mean": 0.022,
+        "seed_sr_std": 0.009006170724070863,
+        "per_seed_return": [
+          -6.31536666666664,
+          -6.448333333333302,
+          -6.667366666666635,
+          -6.375666666666636,
+          -6.386099999999965
+        ],
+        "mean_return": -6.4385666666666355,
+        "seed_ret_std": 0.1363196875811486,
+        "mean_guns": 0.08666666666666667,
+        "mean_kills": 0.0,
+        "mean_win_steps": 375.42424242424244,
+        "gun_rate_0": 0.9186666666666666,
+        "gun_rate_1": 0.076,
+        "gun_rate_2plus": 0.005333333333333333,
+        "death_cause_coll": 0.6893333333333334,
+        "death_cause_swap": 0.118
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 28,
+        "pooled_deaths": 1232,
+        "pooled_timeouts": 240,
+        "success_rate": 0.018666666666666668,
+        "success_ci95": [
+          0.01294606406020905,
+          0.02684633457975234
+        ],
+        "death_rate": 0.8213333333333334,
+        "death_ci95": [
+          0.801134083348094,
+          0.8398909358424027
+        ],
+        "timeout_rate": 0.16,
+        "timeout_ci95": [
+          0.14231938807667077,
+          0.17941762481305262
+        ],
+        "per_seed_success": [
+          0.013333333333333334,
+          0.013333333333333334,
+          0.013333333333333334,
+          0.03,
+          0.023333333333333334
+        ],
+        "seed_sr_mean": 0.018666666666666668,
+        "seed_sr_std": 0.007673909622147558,
+        "per_seed_return": [
+          -6.633966666666634,
+          -6.648399999999967,
+          -6.576599999999972,
+          -6.117799999999975,
+          -6.378999999999973
+        ],
+        "mean_return": -6.471153333333304,
+        "seed_ret_std": 0.22494131284008453,
+        "mean_guns": 0.07133333333333333,
+        "mean_kills": 0.0006666666666666666,
+        "mean_win_steps": 324.39285714285717,
+        "gun_rate_0": 0.9333333333333333,
+        "gun_rate_1": 0.062,
+        "gun_rate_2plus": 0.004666666666666667,
+        "death_cause_coll": 0.7053333333333334,
+        "death_cause_swap": 0.116
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 37,
+        "pooled_deaths": 1232,
+        "pooled_timeouts": 231,
+        "success_rate": 0.024666666666666667,
+        "success_ci95": [
+          0.017948070059721124,
+          0.033813675411598076
+        ],
+        "death_rate": 0.8213333333333334,
+        "death_ci95": [
+          0.801134083348094,
+          0.8398909358424027
+        ],
+        "timeout_rate": 0.154,
+        "timeout_ci95": [
+          0.13661958892296258,
+          0.173148077135403
+        ],
+        "per_seed_success": [
+          0.023333333333333334,
+          0.02666666666666667,
+          0.023333333333333334,
+          0.023333333333333334,
+          0.02666666666666667
+        ],
+        "seed_sr_mean": 0.024666666666666667,
+        "seed_sr_std": 0.0018257418583505541,
+        "per_seed_return": [
+          -6.503566666666636,
+          -6.3225333333333085,
+          -6.282866666666639,
+          -6.41529999999997,
+          -6.259733333333306
+        ],
+        "mean_return": -6.356799999999971,
+        "seed_ret_std": 0.10127312630264151,
+        "mean_guns": 0.068,
+        "mean_kills": 0.0006666666666666666,
+        "mean_win_steps": 358.2432432432432,
+        "gun_rate_0": 0.934,
+        "gun_rate_1": 0.064,
+        "gun_rate_2plus": 0.002,
+        "death_cause_coll": 0.7093333333333334,
+        "death_cause_swap": 0.112
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 1500,
+        "pooled_wins": 30,
+        "pooled_deaths": 1222,
+        "pooled_timeouts": 248,
+        "success_rate": 0.02,
+        "success_ci95": [
+          0.014044885285323426,
+          0.02840736820605081
+        ],
+        "death_rate": 0.8146666666666667,
+        "death_ci95": [
+          0.7942076817126981,
+          0.8335180632207343
+        ],
+        "timeout_rate": 0.16533333333333333,
+        "timeout_ci95": [
+          0.14739359663035867,
+          0.1849828356650161
+        ],
+        "per_seed_success": [
+          0.016666666666666666,
+          0.016666666666666666,
+          0.02666666666666667,
+          0.02,
+          0.02
+        ],
+        "seed_sr_mean": 0.02,
+        "seed_sr_std": 0.0040824829046386315,
+        "per_seed_return": [
+          -6.370733333333304,
+          -6.3688999999999725,
+          -6.196799999999973,
+          -6.515299999999969,
+          -6.449233333333304
+        ],
+        "mean_return": -6.380193333333305,
+        "seed_ret_std": 0.11923766043774216,
+        "mean_guns": 0.08733333333333333,
+        "mean_kills": 0.0013333333333333333,
+        "mean_win_steps": 342.03333333333336,
+        "gun_rate_0": 0.9186666666666666,
+        "gun_rate_1": 0.07533333333333334,
+        "gun_rate_2plus": 0.006,
+        "death_cause_coll": 0.7146666666666667,
+        "death_cause_swap": 0.1
+      }
+    }
+  },
+  "paired_tests": {
+    "stage1_11x11_0e": {
+      "transformer_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 160,
+          "wins_b": 288,
+          "both_win": 117,
+          "only_a": 43,
+          "only_b": 171,
+          "both_lose": 169,
+          "p_value": 2.905799262417315e-19
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 3.172899999999992,
+          "ci_lo": 2.5411129999999935,
+          "ci_hi": 3.8024119999999897,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.32,
+          "mean_b": 0.5760000000000001,
+          "diff_b_minus_a": 0.25600000000000006,
+          "p_value": 0.05555555555555555,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 0.22680000000002556,
+          "mean_b": 3.399700000000017,
+          "diff_b_minus_a": 3.1728999999999914,
+          "p_value": 0.05555555555555555,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 160,
+          "wins_b": 289,
+          "both_win": 133,
+          "only_a": 27,
+          "only_b": 156,
+          "both_lose": 184,
+          "p_value": 2.927627356258149e-23
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 3.2708199999999907,
+          "ci_lo": 2.6722844999999915,
+          "ci_hi": 3.856270499999989,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.32,
+          "mean_b": 0.578,
+          "diff_b_minus_a": 0.25799999999999995,
+          "p_value": 0.03968253968253968,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 0.22680000000002556,
+          "mean_b": 3.4976200000000164,
+          "diff_b_minus_a": 3.2708199999999907,
+          "p_value": 0.031746031746031744,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_transformer_vicreg": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 160,
+          "wins_b": 292,
+          "both_win": 131,
+          "only_a": 29,
+          "only_b": 161,
+          "both_lose": 179,
+          "p_value": 2.234852059582746e-23
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 3.2501999999999907,
+          "ci_lo": 2.680175999999992,
+          "ci_hi": 3.809708499999991,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.32,
+          "mean_b": 0.584,
+          "diff_b_minus_a": 0.26399999999999996,
+          "p_value": 0.047619047619047616,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 0.22680000000002556,
+          "mean_b": 3.4770000000000167,
+          "diff_b_minus_a": 3.250199999999991,
+          "p_value": 0.047619047619047616,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 288,
+          "wins_b": 289,
+          "both_win": 225,
+          "only_a": 63,
+          "only_b": 64,
+          "both_lose": 148,
+          "p_value": 1.0
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.0979199999999991,
+          "ci_lo": -0.44262450000000014,
+          "ci_hi": 0.6199294999999964,
+          "p_value": 0.7212
+        },
+        "seed_perm_success": {
+          "mean_a": 0.5760000000000001,
+          "mean_b": 0.578,
+          "diff_b_minus_a": 0.0019999999999998908,
+          "p_value": 1.0,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 3.399700000000017,
+          "mean_b": 3.4976200000000164,
+          "diff_b_minus_a": 0.09791999999999934,
+          "p_value": 0.9365079365079365,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 292,
+          "wins_b": 288,
+          "both_win": 226,
+          "only_a": 66,
+          "only_b": 62,
+          "both_lose": 146,
+          "p_value": 0.7910074494028905
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.07729999999999973,
+          "ci_lo": -0.6168454999999983,
+          "ci_hi": 0.47022299999999884,
+          "p_value": 0.7876
+        },
+        "seed_perm_success": {
+          "mean_a": 0.584,
+          "mean_b": 0.5760000000000001,
+          "diff_b_minus_a": -0.007999999999999896,
+          "p_value": 0.9523809523809523,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 3.4770000000000167,
+          "mean_b": 3.399700000000017,
+          "diff_b_minus_a": -0.0772999999999997,
+          "p_value": 0.9444444444444444,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 292,
+          "wins_b": 289,
+          "both_win": 232,
+          "only_a": 60,
+          "only_b": 57,
+          "both_lose": 151,
+          "p_value": 0.8534084458955651
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.02061999999999935,
+          "ci_lo": -0.4867369999999986,
+          "ci_hi": 0.5306189999999981,
+          "p_value": 0.9176
+        },
+        "seed_perm_success": {
+          "mean_a": 0.584,
+          "mean_b": 0.578,
+          "diff_b_minus_a": -0.006000000000000005,
+          "p_value": 0.8809523809523809,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": 3.4770000000000167,
+          "mean_b": 3.4976200000000164,
+          "diff_b_minus_a": 0.02061999999999964,
+          "p_value": 0.9682539682539683,
+          "num_permutations": 252
+        }
+      }
+    },
+    "stage2_11x11_1e": {
+      "transformer_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 37,
+          "both_win": 17,
+          "only_a": 12,
+          "only_b": 20,
+          "both_lose": 451,
+          "p_value": 0.21532714972272318
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.258379999999996,
+          "ci_lo": -0.07243850000000318,
+          "ci_hi": 0.5991104999999965,
+          "p_value": 0.1252
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.07400000000000001,
+          "diff_b_minus_a": 0.016,
+          "p_value": 0.5079365079365079,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.685559999999991,
+          "mean_b": -4.427179999999995,
+          "diff_b_minus_a": 0.2583799999999963,
+          "p_value": 0.3968253968253968,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 47,
+          "both_win": 19,
+          "only_a": 10,
+          "only_b": 28,
+          "both_lose": 443,
+          "p_value": 0.0050976432976313
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.6632999999999952,
+          "ci_lo": 0.31155299999999575,
+          "ci_hi": 1.0234199999999947,
+          "p_value": 0.0004
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.094,
+          "diff_b_minus_a": 0.03599999999999999,
+          "p_value": 0.1746031746031746,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.685559999999991,
+          "mean_b": -4.022259999999995,
+          "diff_b_minus_a": 0.663299999999996,
+          "p_value": 0.10317460317460317,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_transformer_vicreg": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 48,
+          "both_win": 20,
+          "only_a": 9,
+          "only_b": 28,
+          "both_lose": 443,
+          "p_value": 0.002563207992352567
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.5764799999999954,
+          "ci_lo": 0.22864299999999604,
+          "ci_hi": 0.9443069999999955,
+          "p_value": 0.0024
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.096,
+          "diff_b_minus_a": 0.03799999999999999,
+          "p_value": 0.18253968253968253,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.685559999999991,
+          "mean_b": -4.109079999999994,
+          "diff_b_minus_a": 0.5764799999999966,
+          "p_value": 0.16666666666666666,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 37,
+          "wins_b": 47,
+          "both_win": 30,
+          "only_a": 7,
+          "only_b": 17,
+          "both_lose": 446,
+          "p_value": 0.06391465663909913
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.40491999999999895,
+          "ci_lo": 0.12301649999999897,
+          "ci_hi": 0.6861624999999985,
+          "p_value": 0.0032
+        },
+        "seed_perm_success": {
+          "mean_a": 0.07400000000000001,
+          "mean_b": 0.094,
+          "diff_b_minus_a": 0.01999999999999999,
+          "p_value": 0.1746031746031746,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.427179999999995,
+          "mean_b": -4.022259999999995,
+          "diff_b_minus_a": 0.4049199999999997,
+          "p_value": 0.07936507936507936,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 48,
+          "wins_b": 37,
+          "both_win": 29,
+          "only_a": 19,
+          "only_b": 8,
+          "both_lose": 444,
+          "p_value": 0.052238985896110875
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.3180999999999994,
+          "ci_lo": -0.6251004999999991,
+          "ci_hi": -0.026705500000000076,
+          "p_value": 0.0356
+        },
+        "seed_perm_success": {
+          "mean_a": 0.096,
+          "mean_b": 0.07400000000000001,
+          "diff_b_minus_a": -0.021999999999999992,
+          "p_value": 0.1746031746031746,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.109079999999994,
+          "mean_b": -4.427179999999995,
+          "diff_b_minus_a": -0.31810000000000027,
+          "p_value": 0.21428571428571427,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 48,
+          "wins_b": 47,
+          "both_win": 30,
+          "only_a": 18,
+          "only_b": 17,
+          "both_lose": 435,
+          "p_value": 1.0
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.08681999999999956,
+          "ci_lo": -0.26120399999999994,
+          "ci_hi": 0.423014,
+          "p_value": 0.6356
+        },
+        "seed_perm_success": {
+          "mean_a": 0.096,
+          "mean_b": 0.094,
+          "diff_b_minus_a": -0.0020000000000000018,
+          "p_value": 1.0,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.109079999999994,
+          "mean_b": -4.022259999999995,
+          "diff_b_minus_a": 0.08681999999999945,
+          "p_value": 0.746031746031746,
+          "num_permutations": 252
+        }
+      }
+    },
+    "inter_15x15_1e": {
+      "transformer_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 66,
+          "both_win": 21,
+          "only_a": 8,
+          "only_b": 45,
+          "both_lose": 426,
+          "p_value": 2.3683513772354273e-07
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.9853799999999889,
+          "ci_lo": 0.5921179999999885,
+          "ci_hi": 1.4016139999999888,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.132,
+          "diff_b_minus_a": 0.074,
+          "p_value": 0.05555555555555555,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -5.21335999999997,
+          "mean_b": -4.227979999999982,
+          "diff_b_minus_a": 0.9853799999999877,
+          "p_value": 0.05555555555555555,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 63,
+          "both_win": 20,
+          "only_a": 9,
+          "only_b": 43,
+          "both_lose": 428,
+          "p_value": 2.037769861296132e-06
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.9375799999999892,
+          "ci_lo": 0.5393209999999906,
+          "ci_hi": 1.3425234999999893,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.126,
+          "diff_b_minus_a": 0.06799999999999999,
+          "p_value": 0.03968253968253968,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -5.21335999999997,
+          "mean_b": -4.2757799999999815,
+          "diff_b_minus_a": 0.9375799999999881,
+          "p_value": 0.031746031746031744,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_transformer_vicreg": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 29,
+          "wins_b": 60,
+          "both_win": 20,
+          "only_a": 9,
+          "only_b": 40,
+          "both_lose": 431,
+          "p_value": 9.263546409954646e-06
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.8233399999999884,
+          "ci_lo": 0.4487234999999894,
+          "ci_hi": 1.2042719999999874,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.05800000000000001,
+          "mean_b": 0.12,
+          "diff_b_minus_a": 0.061999999999999986,
+          "p_value": 0.06349206349206349,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -5.21335999999997,
+          "mean_b": -4.390019999999981,
+          "diff_b_minus_a": 0.8233399999999884,
+          "p_value": 0.07142857142857142,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 66,
+          "wins_b": 63,
+          "both_win": 45,
+          "only_a": 21,
+          "only_b": 18,
+          "both_lose": 416,
+          "p_value": 0.7492586247608435
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.04779999999999982,
+          "ci_lo": -0.4213049999999994,
+          "ci_hi": 0.3084769999999984,
+          "p_value": 0.7964
+        },
+        "seed_perm_success": {
+          "mean_a": 0.132,
+          "mean_b": 0.126,
+          "diff_b_minus_a": -0.006000000000000005,
+          "p_value": 0.8650793650793651,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.227979999999982,
+          "mean_b": -4.2757799999999815,
+          "diff_b_minus_a": -0.04779999999999962,
+          "p_value": 0.8571428571428571,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 60,
+          "wins_b": 66,
+          "both_win": 42,
+          "only_a": 18,
+          "only_b": 24,
+          "both_lose": 416,
+          "p_value": 0.4407990673425942
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.1620400000000006,
+          "ci_lo": -0.2142849999999996,
+          "ci_hi": 0.5461674999999987,
+          "p_value": 0.3732
+        },
+        "seed_perm_success": {
+          "mean_a": 0.12,
+          "mean_b": 0.132,
+          "diff_b_minus_a": 0.01200000000000001,
+          "p_value": 0.6031746031746031,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.390019999999981,
+          "mean_b": -4.227979999999982,
+          "diff_b_minus_a": 0.1620399999999993,
+          "p_value": 0.5714285714285714,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 500,
+          "wins_a": 60,
+          "wins_b": 63,
+          "both_win": 39,
+          "only_a": 21,
+          "only_b": 24,
+          "both_lose": 416,
+          "p_value": 0.7659918242447971
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.1142400000000008,
+          "ci_lo": -0.26464549999999887,
+          "ci_hi": 0.4941224999999997,
+          "p_value": 0.5552
+        },
+        "seed_perm_success": {
+          "mean_a": 0.12,
+          "mean_b": 0.126,
+          "diff_b_minus_a": 0.006000000000000005,
+          "p_value": 0.7619047619047619,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -4.390019999999981,
+          "mean_b": -4.2757799999999815,
+          "diff_b_minus_a": 0.11423999999999968,
+          "p_value": 0.46825396825396826,
+          "num_permutations": 252
+        }
+      }
+    },
+    "target_21x21_3e_49k": {
+      "transformer_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 37,
+          "both_win": 21,
+          "only_a": 12,
+          "only_b": 16,
+          "both_lose": 1451,
+          "p_value": 0.5715881884098002
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.08176666666666439,
+          "ci_lo": -0.04326733333333361,
+          "ci_hi": 0.20224116666666156,
+          "p_value": 0.1796
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.024666666666666667,
+          "diff_b_minus_a": 0.002666666666666668,
+          "p_value": 0.873015873015873,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.4385666666666355,
+          "mean_b": -6.356799999999971,
+          "diff_b_minus_a": 0.0817666666666641,
+          "p_value": 0.3333333333333333,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 30,
+          "both_win": 16,
+          "only_a": 17,
+          "only_b": 14,
+          "both_lose": 1453,
+          "p_value": 0.7201001318171578
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.05837333333333141,
+          "ci_lo": -0.06905716666666788,
+          "ci_hi": 0.18285466666666447,
+          "p_value": 0.364
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.02,
+          "diff_b_minus_a": -0.0019999999999999983,
+          "p_value": 0.7857142857142857,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.4385666666666355,
+          "mean_b": -6.380193333333304,
+          "diff_b_minus_a": 0.05837333333333117,
+          "p_value": 0.5079365079365079,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_transformer_vicreg": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 28,
+          "both_win": 18,
+          "only_a": 15,
+          "only_b": 10,
+          "both_lose": 1457,
+          "p_value": 0.4243562221527102
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.03258666666666815,
+          "ci_lo": -0.15400666666666715,
+          "ci_hi": 0.08222849999999848,
+          "p_value": 0.5852
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.018666666666666668,
+          "diff_b_minus_a": -0.0033333333333333305,
+          "p_value": 0.5952380952380952,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.4385666666666355,
+          "mean_b": -6.471153333333303,
+          "diff_b_minus_a": -0.032586666666667874,
+          "p_value": 0.8650793650793651,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 37,
+          "wins_b": 30,
+          "both_win": 17,
+          "only_a": 20,
+          "only_b": 13,
+          "both_lose": 1450,
+          "p_value": 0.296206368599088
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.02339333333333297,
+          "ci_lo": -0.1528298333333309,
+          "ci_hi": 0.10096433333333292,
+          "p_value": 0.6996
+        },
+        "seed_perm_success": {
+          "mean_a": 0.024666666666666667,
+          "mean_b": 0.02,
+          "diff_b_minus_a": -0.004666666666666666,
+          "p_value": 0.09523809523809523,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.356799999999971,
+          "mean_b": -6.380193333333304,
+          "diff_b_minus_a": -0.023393333333332933,
+          "p_value": 0.753968253968254,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 28,
+          "wins_b": 37,
+          "both_win": 18,
+          "only_a": 10,
+          "only_b": 19,
+          "both_lose": 1453,
+          "p_value": 0.13604594767093534
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.11435333333333252,
+          "ci_lo": -0.00878649999999947,
+          "ci_hi": 0.2394641666666635,
+          "p_value": 0.0692
+        },
+        "seed_perm_success": {
+          "mean_a": 0.018666666666666668,
+          "mean_b": 0.024666666666666667,
+          "diff_b_minus_a": 0.005999999999999998,
+          "p_value": 0.15079365079365079,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.471153333333303,
+          "mean_b": -6.356799999999971,
+          "diff_b_minus_a": 0.11435333333333197,
+          "p_value": 0.3333333333333333,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 28,
+          "wins_b": 30,
+          "both_win": 17,
+          "only_a": 11,
+          "only_b": 13,
+          "both_lose": 1459,
+          "p_value": 0.8388197422027599
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.09095999999999958,
+          "ci_lo": -0.02541383333333386,
+          "ci_hi": 0.20496449999999827,
+          "p_value": 0.126
+        },
+        "seed_perm_success": {
+          "mean_a": 0.018666666666666668,
+          "mean_b": 0.02,
+          "diff_b_minus_a": 0.0013333333333333322,
+          "p_value": 0.873015873015873,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.471153333333303,
+          "mean_b": -6.380193333333304,
+          "diff_b_minus_a": 0.09095999999999904,
+          "p_value": 0.4365079365079365,
+          "num_permutations": 252
+        }
+      }
+    },
+    "target_21x21_3e_164k": {
+      "transformer_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 17,
+          "wins_b": 33,
+          "both_win": 7,
+          "only_a": 10,
+          "only_b": 26,
+          "both_lose": 1457,
+          "p_value": 0.011330984183587129
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.4694199999999887,
+          "ci_lo": 0.33632316666665724,
+          "ci_hi": 0.6082959999999875,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.011333333333333332,
+          "mean_b": 0.022,
+          "diff_b_minus_a": 0.010666666666666666,
+          "p_value": 0.2222222222222222,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.992113333333293,
+          "mean_b": -6.522693333333305,
+          "diff_b_minus_a": 0.46941999999998796,
+          "p_value": 0.10317460317460317,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 17,
+          "wins_b": 34,
+          "both_win": 7,
+          "only_a": 10,
+          "only_b": 27,
+          "both_lose": 1456,
+          "p_value": 0.007632078602910086
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.5860666666666553,
+          "ci_lo": 0.4503923333333227,
+          "ci_hi": 0.7299064999999889,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.011333333333333332,
+          "mean_b": 0.022666666666666665,
+          "diff_b_minus_a": 0.011333333333333332,
+          "p_value": 0.16666666666666666,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.992113333333293,
+          "mean_b": -6.406046666666637,
+          "diff_b_minus_a": 0.5860666666666559,
+          "p_value": 0.06349206349206349,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vs_transformer_vicreg": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 17,
+          "wins_b": 33,
+          "both_win": 8,
+          "only_a": 9,
+          "only_b": 25,
+          "both_lose": 1458,
+          "p_value": 0.009041185490787034
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.46135333333332185,
+          "ci_lo": 0.3286193333333215,
+          "ci_hi": 0.5917359999999843,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.011333333333333332,
+          "mean_b": 0.022,
+          "diff_b_minus_a": 0.010666666666666666,
+          "p_value": 0.1746031746031746,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.992113333333293,
+          "mean_b": -6.530759999999971,
+          "diff_b_minus_a": 0.4613533333333226,
+          "p_value": 0.12698412698412698,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 34,
+          "both_win": 14,
+          "only_a": 19,
+          "only_b": 20,
+          "both_lose": 1447,
+          "p_value": 1.0
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.1166466666666666,
+          "ci_lo": -0.019092333333331712,
+          "ci_hi": 0.24919533333333102,
+          "p_value": 0.0888
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.022666666666666665,
+          "diff_b_minus_a": 0.0006666666666666661,
+          "p_value": 1.0,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.522693333333305,
+          "mean_b": -6.406046666666637,
+          "diff_b_minus_a": 0.1166466666666679,
+          "p_value": 0.6349206349206349,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_joint": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 33,
+          "both_win": 16,
+          "only_a": 17,
+          "only_b": 17,
+          "both_lose": 1450,
+          "p_value": 1.0
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.00806666666666674,
+          "ci_lo": -0.11357766666666619,
+          "ci_hi": 0.13824933333333247,
+          "p_value": 0.9008
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.022,
+          "diff_b_minus_a": 0.0,
+          "p_value": 1.0,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.530759999999971,
+          "mean_b": -6.522693333333305,
+          "diff_b_minus_a": 0.008066666666665334,
+          "p_value": 0.9285714285714286,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg_vs_jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 34,
+          "both_win": 17,
+          "only_a": 16,
+          "only_b": 17,
+          "both_lose": 1450,
+          "p_value": 1.0
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": 0.12471333333333334,
+          "ci_lo": -0.00011133333333212339,
+          "ci_hi": 0.2564439999999998,
+          "p_value": 0.0512
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.022666666666666665,
+          "diff_b_minus_a": 0.0006666666666666661,
+          "p_value": 1.0,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.530759999999971,
+          "mean_b": -6.406046666666637,
+          "diff_b_minus_a": 0.12471333333333323,
+          "p_value": 0.2857142857142857,
+          "num_permutations": 252
+        }
+      }
+    },
+    "49k_vs_164k_within_family": {
+      "transformer": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 33,
+          "wins_b": 17,
+          "both_win": 8,
+          "only_a": 25,
+          "only_b": 9,
+          "both_lose": 1458,
+          "p_value": 0.009041185490787034
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.5535466666666573,
+          "ci_lo": -0.6895566666666569,
+          "ci_hi": -0.41063633333332406,
+          "p_value": 0.0
+        },
+        "seed_perm_success": {
+          "mean_a": 0.022,
+          "mean_b": 0.011333333333333332,
+          "diff_b_minus_a": -0.010666666666666666,
+          "p_value": 0.24603174603174602,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.4385666666666355,
+          "mean_b": -6.992113333333293,
+          "diff_b_minus_a": -0.5535466666666577,
+          "p_value": 0.07142857142857142,
+          "num_permutations": 252
+        }
+      },
+      "transformer_vicreg": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 28,
+          "wins_b": 33,
+          "both_win": 13,
+          "only_a": 15,
+          "only_b": 20,
+          "both_lose": 1452,
+          "p_value": 0.49955983320251124
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.05960666666666723,
+          "ci_lo": -0.1949688333333329,
+          "ci_hi": 0.07266133333333173,
+          "p_value": 0.3592
+        },
+        "seed_perm_success": {
+          "mean_a": 0.018666666666666668,
+          "mean_b": 0.022,
+          "diff_b_minus_a": 0.0033333333333333305,
+          "p_value": 0.5396825396825397,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.471153333333303,
+          "mean_b": -6.530759999999971,
+          "diff_b_minus_a": -0.05960666666666725,
+          "p_value": 0.6507936507936508,
+          "num_permutations": 252
+        }
+      },
+      "jepa_joint": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 37,
+          "wins_b": 33,
+          "both_win": 13,
+          "only_a": 24,
+          "only_b": 20,
+          "both_lose": 1443,
+          "p_value": 0.6515878272089145
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.16589333333333306,
+          "ci_lo": -0.3073621666666669,
+          "ci_hi": -0.02561883333333276,
+          "p_value": 0.0228
+        },
+        "seed_perm_success": {
+          "mean_a": 0.024666666666666667,
+          "mean_b": 0.022,
+          "diff_b_minus_a": -0.002666666666666668,
+          "p_value": 0.6190476190476191,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.356799999999971,
+          "mean_b": -6.522693333333305,
+          "diff_b_minus_a": -0.1658933333333339,
+          "p_value": 0.4523809523809524,
+          "num_permutations": 252
+        }
+      },
+      "jepa_detached": {
+        "mcnemar": {
+          "n": 1500,
+          "wins_a": 30,
+          "wins_b": 34,
+          "both_win": 17,
+          "only_a": 13,
+          "only_b": 17,
+          "both_lose": 1453,
+          "p_value": 0.5846647117286977
+        },
+        "paired_return_bootstrap": {
+          "diff_mean": -0.025853333333333457,
+          "ci_lo": -0.1476745000000008,
+          "ci_hi": 0.09817383333333266,
+          "p_value": 0.7104
+        },
+        "seed_perm_success": {
+          "mean_a": 0.02,
+          "mean_b": 0.022666666666666665,
+          "diff_b_minus_a": 0.0026666666666666644,
+          "p_value": 0.5714285714285714,
+          "num_permutations": 252
+        },
+        "seed_perm_return": {
+          "mean_a": -6.380193333333304,
+          "mean_b": -6.406046666666637,
+          "diff_b_minus_a": -0.02585333333333306,
+          "p_value": 0.7857142857142857,
+          "num_permutations": 252
+        }
+      }
+    }
+  },
+  "deterministic_check": {
+    "transformer": {
+      "num_seeds": 5,
+      "total_episodes": 320,
+      "pooled_wins": 0,
+      "pooled_deaths": 154,
+      "pooled_timeouts": 166,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.011862158831309737
+      ],
+      "death_rate": 0.48125,
+      "death_ci95": [
+        0.4270534951813907,
+        0.5358913357747834
+      ],
+      "timeout_rate": 0.51875,
+      "timeout_ci95": [
+        0.46410866422521657,
+        0.5729465048186093
+      ],
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_sr_mean": 0.0,
+      "seed_sr_std": 0.0,
+      "per_seed_return": [
+        -7.611874999999923,
+        -7.611874999999923,
+        -7.904218749999924,
+        -7.825624999999922,
+        -7.760937499999921
+      ],
+      "mean_return": -7.742906249999922,
+      "seed_ret_std": 0.12993038250107244,
+      "mean_guns": 0.0,
+      "mean_kills": 0.0,
+      "mean_win_steps": NaN,
+      "gun_rate_0": 1.0,
+      "gun_rate_1": 0.0,
+      "gun_rate_2plus": 0.0,
+      "death_cause_coll": 0.48125,
+      "death_cause_swap": 0.0
+    },
+    "transformer_vicreg": {
+      "num_seeds": 5,
+      "total_episodes": 320,
+      "pooled_wins": 0,
+      "pooled_deaths": 179,
+      "pooled_timeouts": 141,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.011862158831309737
+      ],
+      "death_rate": 0.559375,
+      "death_ci95": [
+        0.5045946542795551,
+        0.6127467143592268
+      ],
+      "timeout_rate": 0.440625,
+      "timeout_ci95": [
+        0.3872532856407732,
+        0.4954053457204448
+      ],
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_sr_mean": 0.0,
+      "seed_sr_std": 0.0,
+      "per_seed_return": [
+        -7.611874999999923,
+        -7.405781249999939,
+        -7.72343749999993,
+        -7.297656249999937,
+        -7.301718749999937
+      ],
+      "mean_return": -7.468093749999935,
+      "seed_ret_std": 0.19136738763639768,
+      "mean_guns": 0.0125,
+      "mean_kills": 0.0,
+      "mean_win_steps": NaN,
+      "gun_rate_0": 0.9875,
+      "gun_rate_1": 0.0125,
+      "gun_rate_2plus": 0.0,
+      "death_cause_coll": 0.5375,
+      "death_cause_swap": 0.021875
+    },
+    "jepa_joint": {
+      "num_seeds": 5,
+      "total_episodes": 320,
+      "pooled_wins": 0,
+      "pooled_deaths": 158,
+      "pooled_timeouts": 162,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.011862158831309737
+      ],
+      "death_rate": 0.49375,
+      "death_ci95": [
+        0.43937157345885924,
+        0.5482767035265321
+      ],
+      "timeout_rate": 0.50625,
+      "timeout_ci95": [
+        0.4517232964734679,
+        0.5606284265411408
+      ],
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_sr_mean": 0.0,
+      "seed_sr_std": 0.0,
+      "per_seed_return": [
+        -7.301718749999937,
+        -7.611874999999923,
+        -7.825624999999922,
+        -7.611874999999923,
+        -7.611874999999923
+      ],
+      "mean_return": -7.592593749999926,
+      "seed_ret_std": 0.18710099472359945,
+      "mean_guns": 0.003125,
+      "mean_kills": 0.0,
+      "mean_win_steps": NaN,
+      "gun_rate_0": 0.996875,
+      "gun_rate_1": 0.003125,
+      "gun_rate_2plus": 0.0,
+      "death_cause_coll": 0.4875,
+      "death_cause_swap": 0.00625
+    },
+    "jepa_detached": {
+      "num_seeds": 5,
+      "total_episodes": 320,
+      "pooled_wins": 0,
+      "pooled_deaths": 167,
+      "pooled_timeouts": 153,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.011862158831309737
+      ],
+      "death_rate": 0.521875,
+      "death_ci95": [
+        0.4672102690965187,
+        0.5760207614546113
+      ],
+      "timeout_rate": 0.478125,
+      "timeout_ci95": [
+        0.42397923854538855,
+        0.5327897309034813
+      ],
+      "per_seed_success": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed_sr_mean": 0.0,
+      "seed_sr_std": 0.0,
+      "per_seed_return": [
+        -6.843281249999947,
+        -7.549062499999925,
+        -7.301718749999937,
+        -7.611874999999923,
+        -7.611874999999923
+      ],
+      "mean_return": -7.383562499999931,
+      "seed_ret_std": 0.32796557510968183,
+      "mean_guns": 0.00625,
+      "mean_kills": 0.0,
+      "mean_win_steps": NaN,
+      "gun_rate_0": 0.99375,
+      "gun_rate_1": 0.00625,
+      "gun_rate_2plus": 0.0,
+      "death_cause_coll": 0.509375,
+      "death_cause_swap": 0.0125
+    }
+  },
+  "component_controls_49k": {
+    "jepa_no_imag_s0": {
+      "target_21x21": {
+        "num_seeds": 1,
+        "total_episodes": 300,
+        "pooled_wins": 7,
+        "pooled_deaths": 246,
+        "pooled_timeouts": 47,
+        "success_rate": 0.023333333333333334,
+        "success_ci95": [
+          0.011347660299125234,
+          0.04737197226827532
+        ],
+        "death_rate": 0.82,
+        "death_ci95": [
+          0.7725668011129554,
+          0.859341697303335
+        ],
+        "timeout_rate": 0.15666666666666668,
+        "timeout_ci95": [
+          0.11990681678878562,
+          0.2021080234520693
+        ],
+        "per_seed_success": [
+          0.023333333333333334
+        ],
+        "seed_sr_mean": 0.023333333333333334,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.3820666666666375
+        ],
+        "mean_return": -6.3820666666666375,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.07666666666666666,
+        "mean_kills": 0.0,
+        "mean_win_steps": 314.0,
+        "gun_rate_0": 0.93,
+        "gun_rate_1": 0.06333333333333334,
+        "gun_rate_2plus": 0.006666666666666667,
+        "death_cause_coll": 0.72,
+        "death_cause_swap": 0.1
+      },
+      "stage1_11x11_0e": {
+        "num_seeds": 1,
+        "total_episodes": 100,
+        "pooled_wins": 57,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 43,
+        "success_rate": 0.57,
+        "success_ci95": [
+          0.47215389549212305,
+          0.6626670147588988
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "timeout_rate": 0.43,
+        "timeout_ci95": [
+          0.33733298524110106,
+          0.5278461045078768
+        ],
+        "per_seed_success": [
+          0.57
+        ],
+        "seed_sr_mean": 0.57,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          3.390800000000017
+        ],
+        "mean_return": 3.390800000000017,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.21,
+        "mean_kills": 0.0,
+        "mean_win_steps": 140.21052631578948,
+        "gun_rate_0": 0.83,
+        "gun_rate_1": 0.13,
+        "gun_rate_2plus": 0.04,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      }
+    },
+    "jepa_no_imag_s1": {
+      "target_21x21": {
+        "num_seeds": 1,
+        "total_episodes": 300,
+        "pooled_wins": 10,
+        "pooled_deaths": 243,
+        "pooled_timeouts": 47,
+        "success_rate": 0.03333333333333333,
+        "success_ci95": [
+          0.01820494733885481,
+          0.06026182580405482
+        ],
+        "death_rate": 0.81,
+        "death_ci95": [
+          0.7617962081751881,
+          0.8503651496655933
+        ],
+        "timeout_rate": 0.15666666666666668,
+        "timeout_ci95": [
+          0.11990681678878562,
+          0.2021080234520693
+        ],
+        "per_seed_success": [
+          0.03333333333333333
+        ],
+        "seed_sr_mean": 0.03333333333333333,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.202633333333305
+        ],
+        "mean_return": -6.202633333333305,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.07333333333333333,
+        "mean_kills": 0.0,
+        "mean_win_steps": 430.5,
+        "gun_rate_0": 0.93,
+        "gun_rate_1": 0.06666666666666667,
+        "gun_rate_2plus": 0.0033333333333333335,
+        "death_cause_coll": 0.6733333333333333,
+        "death_cause_swap": 0.13666666666666666
+      },
+      "stage1_11x11_0e": {
+        "num_seeds": 1,
+        "total_episodes": 100,
+        "pooled_wins": 61,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 39,
+        "success_rate": 0.61,
+        "success_ci95": [
+          0.5120301704584073,
+          0.6998312599360558
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "timeout_rate": 0.39,
+        "timeout_ci95": [
+          0.3001687400639441,
+          0.4879698295415926
+        ],
+        "per_seed_success": [
+          0.61
+        ],
+        "seed_sr_mean": 0.61,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          3.9055000000000155
+        ],
+        "mean_return": 3.9055000000000155,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.25,
+        "mean_kills": 0.0,
+        "mean_win_steps": 145.0,
+        "gun_rate_0": 0.81,
+        "gun_rate_1": 0.13,
+        "gun_rate_2plus": 0.06,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      }
+    },
+    "jepa_no_ema_s0": {
+      "target_21x21": {
+        "num_seeds": 1,
+        "total_episodes": 300,
+        "pooled_wins": 6,
+        "pooled_deaths": 255,
+        "pooled_timeouts": 39,
+        "success_rate": 0.02,
+        "success_ci95": [
+          0.009197631557703614,
+          0.04293962081786058
+        ],
+        "death_rate": 0.85,
+        "death_ci95": [
+          0.805182388854671,
+          0.8859675312881468
+        ],
+        "timeout_rate": 0.13,
+        "timeout_ci95": [
+          0.09657536941275233,
+          0.17278042929341172
+        ],
+        "per_seed_success": [
+          0.02
+        ],
+        "seed_sr_mean": 0.02,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.408699999999975
+        ],
+        "mean_return": -6.408699999999975,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.08,
+        "mean_kills": 0.0,
+        "mean_win_steps": 401.8333333333333,
+        "gun_rate_0": 0.9233333333333333,
+        "gun_rate_1": 0.07333333333333333,
+        "gun_rate_2plus": 0.0033333333333333335,
+        "death_cause_coll": 0.7433333333333333,
+        "death_cause_swap": 0.10666666666666667
+      },
+      "stage1_11x11_0e": {
+        "num_seeds": 1,
+        "total_episodes": 100,
+        "pooled_wins": 61,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 39,
+        "success_rate": 0.61,
+        "success_ci95": [
+          0.5120301704584073,
+          0.6998312599360558
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "timeout_rate": 0.39,
+        "timeout_ci95": [
+          0.3001687400639441,
+          0.4879698295415926
+        ],
+        "per_seed_success": [
+          0.61
+        ],
+        "seed_sr_mean": 0.61,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          3.821200000000016
+        ],
+        "mean_return": 3.821200000000016,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.28,
+        "mean_kills": 0.0,
+        "mean_win_steps": 163.7377049180328,
+        "gun_rate_0": 0.77,
+        "gun_rate_1": 0.18,
+        "gun_rate_2plus": 0.05,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      }
+    },
+    "jepa_no_mask_k16_s0": {
+      "target_21x21": {
+        "num_seeds": 1,
+        "total_episodes": 300,
+        "pooled_wins": 8,
+        "pooled_deaths": 244,
+        "pooled_timeouts": 48,
+        "success_rate": 0.02666666666666667,
+        "success_ci95": [
+          0.01357306980864708,
+          0.05172894295058982
+        ],
+        "death_rate": 0.8133333333333334,
+        "death_ci95": [
+          0.7653812201652491,
+          0.8533625178673686
+        ],
+        "timeout_rate": 0.16,
+        "timeout_ci95": [
+          0.1228535455840995,
+          0.20574367484859174
+        ],
+        "per_seed_success": [
+          0.02666666666666667
+        ],
+        "seed_sr_mean": 0.02666666666666667,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.374833333333303
+        ],
+        "mean_return": -6.374833333333303,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.07666666666666666,
+        "mean_kills": 0.0,
+        "mean_win_steps": 318.75,
+        "gun_rate_0": 0.93,
+        "gun_rate_1": 0.06333333333333334,
+        "gun_rate_2plus": 0.006666666666666667,
+        "death_cause_coll": 0.72,
+        "death_cause_swap": 0.09333333333333334
+      },
+      "stage1_11x11_0e": {
+        "num_seeds": 1,
+        "total_episodes": 100,
+        "pooled_wins": 55,
+        "pooled_deaths": 0,
+        "pooled_timeouts": 45,
+        "success_rate": 0.55,
+        "success_ci95": [
+          0.45244602997442135,
+          0.6438546202048803
+        ],
+        "death_rate": 0.0,
+        "death_ci95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ],
+        "timeout_rate": 0.45,
+        "timeout_ci95": [
+          0.3561453797951198,
+          0.5475539700255787
+        ],
+        "per_seed_success": [
+          0.55
+        ],
+        "seed_sr_mean": 0.55,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          3.1961000000000173
+        ],
+        "mean_return": 3.1961000000000173,
+        "seed_ret_std": 0.0,
+        "mean_guns": 0.2,
+        "mean_kills": 0.0,
+        "mean_win_steps": 127.98181818181818,
+        "gun_rate_0": 0.82,
+        "gun_rate_1": 0.16,
+        "gun_rate_2plus": 0.02,
+        "death_cause_coll": 0.0,
+        "death_cause_swap": 0.0
+      }
+    }
+  },
+  "stress": {
+    "maze_31x31": {
+      "bfs": {
+        "num_episodes": 64,
+        "success_rate": 0.9375,
+        "death_rate": 0.0625,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.0625,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.0,
+        "gun_pickup_rates": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 87.33333333333333,
+        "std_steps_to_exit": 23.274210811301185,
+        "mean_steps_all": 88.4375,
+        "mean_return": 8.178125,
+        "std_return": 3.6929488873222964,
+        "eval_wall_time_sec": 12.007
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 1,
+        "pooled_deaths": 173,
+        "pooled_timeouts": 146,
+        "success_rate": 0.003125,
+        "success_ci95": [
+          0.0005518523918175474,
+          0.017486167946796506
+        ],
+        "death_rate": 0.540625,
+        "death_ci95": [
+          0.4858642389038929,
+          0.5944219606910632
+        ],
+        "timeout_rate": 0.45625,
+        "timeout_ci95": [
+          0.4025185858213945,
+          0.511019353076345
+        ],
+        "per_seed_success": [
+          0.0,
+          0.015625,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.003125,
+        "seed_sr_std": 0.006987712429686844,
+        "per_seed_return": [
+          -9.5457812499999,
+          -9.290937499999899,
+          -10.46859374999988,
+          -10.498281249999867,
+          -10.697499999999845
+        ],
+        "mean_return": -10.100218749999879,
+        "seed_ret_std": 0.6350661125309159,
+        "mean_guns": 0.184375,
+        "mean_kills": 0.0,
+        "mean_win_steps": 754.0,
+        "gun_rate_0": 0.834375,
+        "gun_rate_1": 0.15,
+        "gun_rate_2plus": 0.015625,
+        "death_cause_coll": 0.45625,
+        "death_cause_swap": 0.084375
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 2,
+        "pooled_deaths": 213,
+        "pooled_timeouts": 105,
+        "success_rate": 0.00625,
+        "success_ci95": [
+          0.0017156520668368692,
+          0.022498229779081495
+        ],
+        "death_rate": 0.665625,
+        "death_ci95": [
+          0.6122404781530261,
+          0.7150801817341027
+        ],
+        "timeout_rate": 0.328125,
+        "timeout_ci95": [
+          0.2789849434899539,
+          0.3813426736083088
+        ],
+        "per_seed_success": [
+          0.015625,
+          0.0,
+          0.0,
+          0.015625,
+          0.0
+        ],
+        "seed_sr_mean": 0.00625,
+        "seed_sr_std": 0.008558164961018222,
+        "per_seed_return": [
+          -9.117968749999903,
+          -9.638281249999903,
+          -10.011406249999887,
+          -9.08999999999991,
+          -9.36312499999991
+        ],
+        "mean_return": -9.444156249999903,
+        "seed_ret_std": 0.3866031803321885,
+        "mean_guns": 0.19375,
+        "mean_kills": 0.0,
+        "mean_win_steps": 685.5,
+        "gun_rate_0": 0.846875,
+        "gun_rate_1": 0.11875,
+        "gun_rate_2plus": 0.034375,
+        "death_cause_coll": 0.55,
+        "death_cause_swap": 0.115625
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 2,
+        "pooled_deaths": 214,
+        "pooled_timeouts": 104,
+        "success_rate": 0.00625,
+        "success_ci95": [
+          0.0017156520668368692,
+          0.022498229779081495
+        ],
+        "death_rate": 0.66875,
+        "death_ci95": [
+          0.6154476450993601,
+          0.7180488762950729
+        ],
+        "timeout_rate": 0.325,
+        "timeout_ci95": [
+          0.2760212956089571,
+          0.3781304599820013
+        ],
+        "per_seed_success": [
+          0.015625,
+          0.0,
+          0.0,
+          0.0,
+          0.015625
+        ],
+        "seed_sr_mean": 0.00625,
+        "seed_sr_std": 0.008558164961018222,
+        "per_seed_return": [
+          -8.966249999999915,
+          -9.635312499999896,
+          -10.458281249999889,
+          -9.4142187499999,
+          -9.415468749999905
+        ],
+        "mean_return": -9.577906249999902,
+        "seed_ret_std": 0.5490124145660517,
+        "mean_guns": 0.15,
+        "mean_kills": 0.0,
+        "mean_win_steps": 740.5,
+        "gun_rate_0": 0.8625,
+        "gun_rate_1": 0.125,
+        "gun_rate_2plus": 0.0125,
+        "death_cause_coll": 0.596875,
+        "death_cause_swap": 0.071875
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 1,
+        "pooled_deaths": 214,
+        "pooled_timeouts": 105,
+        "success_rate": 0.003125,
+        "success_ci95": [
+          0.0005518523918175474,
+          0.017486167946796506
+        ],
+        "death_rate": 0.66875,
+        "death_ci95": [
+          0.6154476450993601,
+          0.7180488762950729
+        ],
+        "timeout_rate": 0.328125,
+        "timeout_ci95": [
+          0.2789849434899539,
+          0.3813426736083088
+        ],
+        "per_seed_success": [
+          0.0,
+          0.015625,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.003125,
+        "seed_sr_std": 0.006987712429686844,
+        "per_seed_return": [
+          -9.611249999999902,
+          -9.069687499999906,
+          -9.17234374999991,
+          -9.230781249999906,
+          -9.641874999999903
+        ],
+        "mean_return": -9.345187499999906,
+        "seed_ret_std": 0.26347520211379455,
+        "mean_guns": 0.15625,
+        "mean_kills": 0.0,
+        "mean_win_steps": 310.0,
+        "gun_rate_0": 0.846875,
+        "gun_rate_1": 0.15,
+        "gun_rate_2plus": 0.003125,
+        "death_cause_coll": 0.584375,
+        "death_cause_swap": 0.084375
+      }
+    },
+    "enemy_speed_2x": {
+      "bfs": {
+        "num_episodes": 64,
+        "success_rate": 0.59375,
+        "death_rate": 0.40625,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.40625,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.0625,
+        "std_enemies_killed": 0.29973947020704494,
+        "mean_guns_picked_up": 0.046875,
+        "gun_pickup_rates": {
+          "0": 0.953125,
+          "1": 0.046875,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 64.02631578947368,
+        "std_steps_to_exit": 22.852486726491875,
+        "mean_steps_all": 52.046875,
+        "mean_return": 3.5576562500000004,
+        "std_return": 7.30972890703451,
+        "eval_wall_time_sec": 3.776
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 266,
+        "pooled_timeouts": 54,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.83125,
+        "death_ci95": [
+          0.7863403535295449,
+          0.8683009662447124
+        ],
+        "timeout_rate": 0.16875,
+        "timeout_ci95": [
+          0.1316990337552876,
+          0.21365964647045513
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.832812499999971,
+          -6.665624999999978,
+          -7.341093749999963,
+          -7.265312499999959,
+          -7.344218749999953
+        ],
+        "mean_return": -7.089812499999965,
+        "seed_ret_std": 0.31806017190024444,
+        "mean_guns": 0.06875,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 0.9375,
+        "gun_rate_1": 0.05625,
+        "gun_rate_2plus": 0.00625,
+        "death_cause_coll": 0.7,
+        "death_cause_swap": 0.13125
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 280,
+        "pooled_timeouts": 40,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.875,
+        "death_ci95": [
+          0.8342582877301691,
+          0.9068450931463486
+        ],
+        "timeout_rate": 0.125,
+        "timeout_ci95": [
+          0.09315490685365135,
+          0.16574171226983098
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.6773437499999755,
+          -6.704843749999979,
+          -6.944531249999972,
+          -6.667031249999975,
+          -6.684999999999975
+        ],
+        "mean_return": -6.735749999999976,
+        "seed_ret_std": 0.11753076807930826,
+        "mean_guns": 0.0375,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 0.9625,
+        "gun_rate_1": 0.0375,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.73125,
+        "death_cause_swap": 0.14375
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 1,
+        "pooled_deaths": 277,
+        "pooled_timeouts": 42,
+        "success_rate": 0.003125,
+        "success_ci95": [
+          0.0005518523918175474,
+          0.017486167946796506
+        ],
+        "death_rate": 0.865625,
+        "death_ci95": [
+          0.82389007329237,
+          0.8986857230622347
+        ],
+        "timeout_rate": 0.13125,
+        "timeout_ci95": [
+          0.09858773632353854,
+          0.17266060581455242
+        ],
+        "per_seed_success": [
+          0.015625,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.003125,
+        "seed_sr_std": 0.006987712429686844,
+        "per_seed_return": [
+          -6.74796874999997,
+          -6.947499999999976,
+          -7.092343749999961,
+          -6.534062499999978,
+          -6.4089062499999825
+        ],
+        "mean_return": -6.7461562499999745,
+        "seed_ret_std": 0.2824489764831914,
+        "mean_guns": 0.053125,
+        "mean_kills": 0.0,
+        "mean_win_steps": 691.0,
+        "gun_rate_0": 0.95,
+        "gun_rate_1": 0.046875,
+        "gun_rate_2plus": 0.003125,
+        "death_cause_coll": 0.709375,
+        "death_cause_swap": 0.15625
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 275,
+        "pooled_timeouts": 45,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.859375,
+        "death_ci95": [
+          0.8170107228152117,
+          0.8932133505247843
+        ],
+        "timeout_rate": 0.140625,
+        "timeout_ci95": [
+          0.10678664947521566,
+          0.18298927718478825
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.591562499999975,
+          -6.754999999999974,
+          -6.637656249999974,
+          -6.534374999999974,
+          -6.8812499999999694
+        ],
+        "mean_return": -6.679968749999974,
+        "seed_ret_std": 0.13869695635854623,
+        "mean_guns": 0.05,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 0.953125,
+        "gun_rate_1": 0.04375,
+        "gun_rate_2plus": 0.003125,
+        "death_cause_coll": 0.69375,
+        "death_cause_swap": 0.165625
+      }
+    },
+    "enemies_4": {
+      "bfs": {
+        "num_episodes": 64,
+        "success_rate": 0.59375,
+        "death_rate": 0.40625,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.40625,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.09375,
+        "std_enemies_killed": 0.34089725358236606,
+        "mean_guns_picked_up": 0.09375,
+        "gun_pickup_rates": {
+          "0": 0.90625,
+          "1": 0.09375,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 69.07894736842105,
+        "std_steps_to_exit": 34.62230918972345,
+        "mean_steps_all": 64.015625,
+        "mean_return": 3.5473437500000005,
+        "std_return": 7.458085847376386,
+        "eval_wall_time_sec": 4.502
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 269,
+        "pooled_timeouts": 51,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.840625,
+        "death_ci95": [
+          0.7965150857603751,
+          0.876653818535795
+        ],
+        "timeout_rate": 0.159375,
+        "timeout_ci95": [
+          0.12334618146420491,
+          0.2034849142396249
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.652656249999978,
+          -6.38187499999998,
+          -7.079999999999964,
+          -7.049218749999965,
+          -7.1181249999999565
+        ],
+        "mean_return": -6.856374999999969,
+        "seed_ret_std": 0.32494672414897485,
+        "mean_guns": 0.034375,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 0.965625,
+        "gun_rate_1": 0.034375,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.746875,
+        "death_cause_swap": 0.09375
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 3,
+        "pooled_deaths": 272,
+        "pooled_timeouts": 45,
+        "success_rate": 0.009375,
+        "success_ci95": [
+          0.003193368736470109,
+          0.027196374616752568
+        ],
+        "death_rate": 0.85,
+        "death_ci95": [
+          0.8067373466249323,
+          0.8849591421931509
+        ],
+        "timeout_rate": 0.140625,
+        "timeout_ci95": [
+          0.10678664947521566,
+          0.18298927718478825
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.015625,
+          0.015625,
+          0.015625
+        ],
+        "seed_sr_mean": 0.009375,
+        "seed_sr_std": 0.008558164961018222,
+        "per_seed_return": [
+          -6.491093749999978,
+          -6.450156249999974,
+          -6.60374999999997,
+          -6.248749999999978,
+          -6.1076562499999785
+        ],
+        "mean_return": -6.380281249999976,
+        "seed_ret_std": 0.1992015740144706,
+        "mean_guns": 0.034375,
+        "mean_kills": 0.0,
+        "mean_win_steps": 582.3333333333334,
+        "gun_rate_0": 0.965625,
+        "gun_rate_1": 0.034375,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.74375,
+        "death_cause_swap": 0.10625
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 1,
+        "pooled_deaths": 275,
+        "pooled_timeouts": 44,
+        "success_rate": 0.003125,
+        "success_ci95": [
+          0.0005518523918175474,
+          0.017486167946796506
+        ],
+        "death_rate": 0.859375,
+        "death_ci95": [
+          0.8170107228152117,
+          0.8932133505247843
+        ],
+        "timeout_rate": 0.1375,
+        "timeout_ci95": [
+          0.10404730844870161,
+          0.17955275670399798
+        ],
+        "per_seed_success": [
+          0.015625,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.003125,
+        "seed_sr_std": 0.006987712429686844,
+        "per_seed_return": [
+          -6.209062499999979,
+          -6.6109374999999755,
+          -6.854531249999971,
+          -6.156718749999978,
+          -6.591249999999977
+        ],
+        "mean_return": -6.4844999999999775,
+        "seed_ret_std": 0.2947929333195668,
+        "mean_guns": 0.05625,
+        "mean_kills": 0.0,
+        "mean_win_steps": 468.0,
+        "gun_rate_0": 0.946875,
+        "gun_rate_1": 0.05,
+        "gun_rate_2plus": 0.003125,
+        "death_cause_coll": 0.740625,
+        "death_cause_swap": 0.11875
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 2,
+        "pooled_deaths": 272,
+        "pooled_timeouts": 46,
+        "success_rate": 0.00625,
+        "success_ci95": [
+          0.0017156520668368692,
+          0.022498229779081495
+        ],
+        "death_rate": 0.85,
+        "death_ci95": [
+          0.8067373466249323,
+          0.8849591421931509
+        ],
+        "timeout_rate": 0.14375,
+        "timeout_ci95": [
+          0.10953212838189272,
+          0.1864196597854155
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.015625,
+          0.015625
+        ],
+        "seed_sr_mean": 0.00625,
+        "seed_sr_std": 0.008558164961018222,
+        "per_seed_return": [
+          -6.29312499999998,
+          -6.229062499999979,
+          -6.451093749999975,
+          -6.032499999999976,
+          -6.166718749999977
+        ],
+        "mean_return": -6.2344999999999775,
+        "seed_ret_std": 0.15473978756437778,
+        "mean_guns": 0.034375,
+        "mean_kills": 0.0,
+        "mean_win_steps": 380.0,
+        "gun_rate_0": 0.965625,
+        "gun_rate_1": 0.034375,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.75625,
+        "death_cause_swap": 0.09375
+      }
+    },
+    "no_guns": {
+      "bfs": {
+        "num_episodes": 64,
+        "success_rate": 0.671875,
+        "death_rate": 0.328125,
+        "timeout_rate": 0.0,
+        "death_causes": {
+          "collision": 0.328125,
+          "swap": 0.0,
+          "timeout": 0.0
+        },
+        "mean_enemies_killed": 0.0,
+        "std_enemies_killed": 0.0,
+        "mean_guns_picked_up": 0.0,
+        "gun_pickup_rates": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0
+        },
+        "mean_steps_to_exit": 67.53488372093024,
+        "std_steps_to_exit": 25.385720979275767,
+        "mean_steps_all": 60.9375,
+        "mean_return": 4.46875,
+        "std_return": 6.95338125932269,
+        "eval_wall_time_sec": 4.032
+      },
+      "transformer": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 246,
+        "pooled_timeouts": 74,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.76875,
+        "death_ci95": [
+          0.7195301014499356,
+          0.8115939881782355
+        ],
+        "timeout_rate": 0.23125,
+        "timeout_ci95": [
+          0.1884060118217645,
+          0.28046989855006454
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.92390624999997,
+          -6.974531249999968,
+          -7.325156249999961,
+          -7.45812499999995,
+          -7.731406249999943
+        ],
+        "mean_return": -7.282624999999959,
+        "seed_ret_std": 0.33823611130714576,
+        "mean_guns": 0.0,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 1.0,
+        "gun_rate_1": 0.0,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.675,
+        "death_cause_swap": 0.09375
+      },
+      "transformer_vicreg": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 256,
+        "pooled_timeouts": 64,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.8,
+        "death_ci95": [
+          0.7527308343245978,
+          0.8401518703766164
+        ],
+        "timeout_rate": 0.2,
+        "timeout_ci95": [
+          0.1598481296233836,
+          0.24726916567540227
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -7.063906249999967,
+          -7.041249999999968,
+          -7.209843749999962,
+          -7.033281249999964,
+          -6.890624999999963
+        ],
+        "mean_return": -7.047781249999964,
+        "seed_ret_std": 0.1134408035848155,
+        "mean_guns": 0.0,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 1.0,
+        "gun_rate_1": 0.0,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.665625,
+        "death_cause_swap": 0.134375
+      },
+      "jepa_joint": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 2,
+        "pooled_deaths": 256,
+        "pooled_timeouts": 62,
+        "success_rate": 0.00625,
+        "success_ci95": [
+          0.0017156520668368692,
+          0.022498229779081495
+        ],
+        "death_rate": 0.8,
+        "death_ci95": [
+          0.7527308343245978,
+          0.8401518703766164
+        ],
+        "timeout_rate": 0.19375,
+        "timeout_ci95": [
+          0.15418329439777584,
+          0.2405822778864014
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.015625,
+          0.015625
+        ],
+        "seed_sr_mean": 0.00625,
+        "seed_sr_std": 0.008558164961018222,
+        "per_seed_return": [
+          -6.9760937499999685,
+          -6.911718749999967,
+          -7.20406249999996,
+          -6.669843749999968,
+          -6.900624999999966
+        ],
+        "mean_return": -6.932468749999967,
+        "seed_ret_std": 0.19110388745595996,
+        "mean_guns": 0.0,
+        "mean_kills": 0.0,
+        "mean_win_steps": 290.5,
+        "gun_rate_0": 1.0,
+        "gun_rate_1": 0.0,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.65625,
+        "death_cause_swap": 0.14375
+      },
+      "jepa_detached": {
+        "num_seeds": 5,
+        "total_episodes": 320,
+        "pooled_wins": 0,
+        "pooled_deaths": 261,
+        "pooled_timeouts": 59,
+        "success_rate": 0.0,
+        "success_ci95": [
+          0.0,
+          0.011862158831309737
+        ],
+        "death_rate": 0.815625,
+        "death_ci95": [
+          0.7694798371576581,
+          0.8542821750800778
+        ],
+        "timeout_rate": 0.184375,
+        "timeout_ci95": [
+          0.14571782491992238,
+          0.23052016284234192
+        ],
+        "per_seed_success": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_sr_mean": 0.0,
+        "seed_sr_std": 0.0,
+        "per_seed_return": [
+          -6.907343749999971,
+          -6.871249999999969,
+          -7.0606249999999635,
+          -6.837343749999961,
+          -6.830468749999968
+        ],
+        "mean_return": -6.901406249999965,
+        "seed_ret_std": 0.09411614697326709,
+        "mean_guns": 0.0,
+        "mean_kills": 0.0,
+        "mean_win_steps": NaN,
+        "gun_rate_0": 1.0,
+        "gun_rate_1": 0.0,
+        "gun_rate_2plus": 0.0,
+        "death_cause_coll": 0.728125,
+        "death_cause_swap": 0.0875
+      }
+    }
+  },
+  "probes_raw": {
+    "transformer": [
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/exp/transformer_seed0/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5284,
+        "train_samples": 3609,
+        "test_samples": 1675,
+        "latent_dim": 48,
+        "latent_std_mean": 0.3241921050499008,
+        "latent_std_min": 0.1622185382107864,
+        "latent_std_max": 0.7844941391644022,
+        "effective_rank": 4.816799124538429,
+        "probe_enemy_visible_acc": 0.8113432835820895,
+        "probe_enemy_visible_maj": 0.8244776119402986,
+        "probe_enemy_visible_f1": 0.17277486910994763,
+        "probe_enemy_visible_auroc": 0.6427438462713109,
+        "probe_enemy_rel_pos_r2": -0.13290356033754847,
+        "probe_enemy_rel_pos_mae": 4.650225918016806,
+        "probe_visible_enemy_pos_r2": -0.20559997533808616,
+        "probe_visible_enemy_pos_mae": 1.8770935137648543,
+        "probe_oov_enemy_pos_r2": -0.1294991601811788,
+        "probe_oov_enemy_pos_mae": 4.8539337725674985,
+        "probe_ammo_acc": 0.9892537313432835,
+        "probe_ammo_maj": 0.9892537313432835,
+        "probe_ammo_r2": -0.0019233513902401356,
+        "probe_exit_dist_r2": -0.0339379878025865,
+        "probe_exit_dist_mae": 9.334418289127044,
+        "probe_exit_dist_const_mae": 9.47482487810325,
+        "probe_guns_rem_r2": -0.11390470363997074,
+        "probe_guns_rem_mae": 0.05041340669075107
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/exp/transformer_seed1/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5466,
+        "train_samples": 3819,
+        "test_samples": 1647,
+        "latent_dim": 48,
+        "latent_std_mean": 0.24968411151676118,
+        "latent_std_min": 0.10399329587087063,
+        "latent_std_max": 0.5064177065228965,
+        "effective_rank": 5.273889539346052,
+        "probe_enemy_visible_acc": 0.7893139040680024,
+        "probe_enemy_visible_maj": 0.7947783849423193,
+        "probe_enemy_visible_f1": 0.29327902240325865,
+        "probe_enemy_visible_auroc": 0.5847433109876549,
+        "probe_enemy_rel_pos_r2": -0.10690254325328863,
+        "probe_enemy_rel_pos_mae": 4.241136339116078,
+        "probe_visible_enemy_pos_r2": -0.734993294434821,
+        "probe_visible_enemy_pos_mae": 2.327455096676432,
+        "probe_oov_enemy_pos_r2": -0.10307026651503015,
+        "probe_oov_enemy_pos_mae": 4.475798072320178,
+        "probe_ammo_acc": 0.9854280510018215,
+        "probe_ammo_maj": 0.9854280510018215,
+        "probe_ammo_r2": -0.08804046196396387,
+        "probe_exit_dist_r2": 0.08099226487133282,
+        "probe_exit_dist_mae": 11.658445192025042,
+        "probe_exit_dist_const_mae": 12.475086937090982,
+        "probe_guns_rem_r2": 0.0718511829885039,
+        "probe_guns_rem_mae": 0.15739568589765213
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/exp/transformer_seed2/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5934,
+        "train_samples": 4066,
+        "test_samples": 1868,
+        "latent_dim": 48,
+        "latent_std_mean": 0.162929692984523,
+        "latent_std_min": 0.0806590973737032,
+        "latent_std_max": 0.23746361091709142,
+        "effective_rank": 11.231644221173802,
+        "probe_enemy_visible_acc": 0.9057815845824411,
+        "probe_enemy_visible_maj": 0.9132762312633833,
+        "probe_enemy_visible_f1": 0.0,
+        "probe_enemy_visible_auroc": 0.5138074768789892,
+        "probe_enemy_rel_pos_r2": -0.3046573035469776,
+        "probe_enemy_rel_pos_mae": 5.029297781533325,
+        "probe_visible_enemy_pos_r2": -0.6926812212918246,
+        "probe_visible_enemy_pos_mae": 1.5691992019363195,
+        "probe_oov_enemy_pos_r2": -0.3386987697982964,
+        "probe_oov_enemy_pos_mae": 5.132078920138763,
+        "probe_ammo_acc": 0.9925053533190579,
+        "probe_ammo_maj": 0.9925053533190579,
+        "probe_ammo_r2": -0.014603751430201317,
+        "probe_exit_dist_r2": -0.3350786642135548,
+        "probe_exit_dist_mae": 10.970875731391573,
+        "probe_exit_dist_const_mae": 9.562419489557211,
+        "probe_guns_rem_r2": 0.02857630654861998,
+        "probe_guns_rem_mae": 0.040691790533863986
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/exp/transformer_seed3/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 6158,
+        "train_samples": 4318,
+        "test_samples": 1840,
+        "latent_dim": 48,
+        "latent_std_mean": 0.13573797264019047,
+        "latent_std_min": 0.08211681681693055,
+        "latent_std_max": 0.21405695608434716,
+        "effective_rank": 10.827110716295758,
+        "probe_enemy_visible_acc": 0.9005434782608696,
+        "probe_enemy_visible_maj": 0.9217391304347826,
+        "probe_enemy_visible_f1": 0.0213903743315508,
+        "probe_enemy_visible_auroc": 0.5172096108490566,
+        "probe_enemy_rel_pos_r2": -0.47213593571755796,
+        "probe_enemy_rel_pos_mae": 4.9102472950812395,
+        "probe_visible_enemy_pos_r2": -1.8734728259948643,
+        "probe_visible_enemy_pos_mae": 2.0839566563789225,
+        "probe_oov_enemy_pos_r2": -0.47077776498121215,
+        "probe_oov_enemy_pos_mae": 4.912875487129889,
+        "probe_ammo_acc": 0.9945652173913043,
+        "probe_ammo_maj": 0.9945652173913043,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.2747873447837852,
+        "probe_exit_dist_mae": 9.697036073043394,
+        "probe_exit_dist_const_mae": 9.112132730531446,
+        "probe_guns_rem_r2": -0.05504587155963314,
+        "probe_guns_rem_mae": 0.05217391304347826
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/exp/transformer_seed4/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5917,
+        "train_samples": 4066,
+        "test_samples": 1851,
+        "latent_dim": 48,
+        "latent_std_mean": 0.16084298945808698,
+        "latent_std_min": 0.08548779578078868,
+        "latent_std_max": 0.2717898401595598,
+        "effective_rank": 9.423583814269511,
+        "probe_enemy_visible_acc": 0.9038357644516477,
+        "probe_enemy_visible_maj": 0.9162614802809292,
+        "probe_enemy_visible_f1": 0.043010752688172046,
+        "probe_enemy_visible_auroc": 0.5349398965307365,
+        "probe_enemy_rel_pos_r2": -0.1965823612971146,
+        "probe_enemy_rel_pos_mae": 4.73425480284461,
+        "probe_visible_enemy_pos_r2": -0.9096551806501076,
+        "probe_visible_enemy_pos_mae": 1.5645911757624524,
+        "probe_oov_enemy_pos_r2": -0.17407497371221625,
+        "probe_oov_enemy_pos_mae": 4.690506416460274,
+        "probe_ammo_acc": 0.990815775256618,
+        "probe_ammo_maj": 0.990815775256618,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.31571379215752127,
+        "probe_exit_dist_mae": 10.75122160860658,
+        "probe_exit_dist_const_mae": 9.070664133637232,
+        "probe_guns_rem_r2": -0.03523489932885915,
+        "probe_guns_rem_mae": 0.03403565640194489
+      }
+    ],
+    "transformer_vicreg": [
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/rev/transformer_vicreg_seed0/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5194,
+        "train_samples": 3666,
+        "test_samples": 1528,
+        "latent_dim": 48,
+        "latent_std_mean": 0.41766802473904613,
+        "latent_std_min": 0.2718723118398892,
+        "latent_std_max": 0.5535658181313989,
+        "effective_rank": 9.882864331441322,
+        "probe_enemy_visible_acc": 0.7604712041884817,
+        "probe_enemy_visible_maj": 0.7722513089005235,
+        "probe_enemy_visible_f1": 0.2145922746781116,
+        "probe_enemy_visible_auroc": 0.6742694330800701,
+        "probe_enemy_rel_pos_r2": -0.21587528066096373,
+        "probe_enemy_rel_pos_mae": 4.4002424441331005,
+        "probe_visible_enemy_pos_r2": -0.7058845722666895,
+        "probe_visible_enemy_pos_mae": 2.080734187305755,
+        "probe_oov_enemy_pos_r2": -0.24468787442394913,
+        "probe_oov_enemy_pos_mae": 4.647995819469284,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": 0.0,
+        "probe_exit_dist_r2": -0.025145890056496478,
+        "probe_exit_dist_mae": 10.374176827615155,
+        "probe_exit_dist_const_mae": 10.380821501101103,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.043912675602249124
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/rev/transformer_vicreg_seed1/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5395,
+        "train_samples": 3763,
+        "test_samples": 1632,
+        "latent_dim": 48,
+        "latent_std_mean": 0.45042640081340624,
+        "latent_std_min": 0.3150041333692694,
+        "latent_std_max": 0.6179607433748915,
+        "effective_rank": 9.619893990282714,
+        "probe_enemy_visible_acc": 0.6966911764705882,
+        "probe_enemy_visible_maj": 0.7714460784313726,
+        "probe_enemy_visible_f1": 0.03508771929824561,
+        "probe_enemy_visible_auroc": 0.5484798991497146,
+        "probe_enemy_rel_pos_r2": -0.36863816390427484,
+        "probe_enemy_rel_pos_mae": 4.823799518635582,
+        "probe_visible_enemy_pos_r2": -0.73183591137941,
+        "probe_visible_enemy_pos_mae": 1.8851550553479133,
+        "probe_oov_enemy_pos_r2": -0.5233762275651276,
+        "probe_oov_enemy_pos_mae": 5.518392736547678,
+        "probe_ammo_acc": 0.9810049019607843,
+        "probe_ammo_maj": 0.9797794117647058,
+        "probe_ammo_r2": 0.007801701839369013,
+        "probe_exit_dist_r2": -0.4289846100793753,
+        "probe_exit_dist_mae": 11.676701589776963,
+        "probe_exit_dist_const_mae": 10.805119214175173,
+        "probe_guns_rem_r2": -0.07978008973983663,
+        "probe_guns_rem_mae": 0.12247341669515688
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/rev/transformer_vicreg_seed2/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5807,
+        "train_samples": 3973,
+        "test_samples": 1834,
+        "latent_dim": 48,
+        "latent_std_mean": 0.49761616540167286,
+        "latent_std_min": 0.3524767078978579,
+        "latent_std_max": 0.6242501288267885,
+        "effective_rank": 8.574461297484612,
+        "probe_enemy_visible_acc": 0.8871319520174482,
+        "probe_enemy_visible_maj": 0.8969465648854962,
+        "probe_enemy_visible_f1": 0.06334841628959276,
+        "probe_enemy_visible_auroc": 0.5263151123333494,
+        "probe_enemy_rel_pos_r2": -0.20589798635860257,
+        "probe_enemy_rel_pos_mae": 4.7818592311514685,
+        "probe_visible_enemy_pos_r2": -0.6240169862125093,
+        "probe_visible_enemy_pos_mae": 2.3127529392332127,
+        "probe_oov_enemy_pos_r2": -0.23298651470642961,
+        "probe_oov_enemy_pos_mae": 4.904518357819438,
+        "probe_ammo_acc": 0.9787350054525628,
+        "probe_ammo_maj": 0.9787350054525628,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.08764063817654488,
+        "probe_exit_dist_mae": 9.176487871516649,
+        "probe_exit_dist_const_mae": 8.246769977610594,
+        "probe_guns_rem_r2": -0.0409593296250812,
+        "probe_guns_rem_mae": 0.06870229007633588
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/rev/transformer_vicreg_seed3/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5443,
+        "train_samples": 3747,
+        "test_samples": 1696,
+        "latent_dim": 48,
+        "latent_std_mean": 0.49294387568200887,
+        "latent_std_min": 0.36125697172688753,
+        "latent_std_max": 0.5963091371861015,
+        "effective_rank": 9.099986074380128,
+        "probe_enemy_visible_acc": 0.8036556603773585,
+        "probe_enemy_visible_maj": 0.8113207547169812,
+        "probe_enemy_visible_f1": 0.26490066225165565,
+        "probe_enemy_visible_auroc": 0.6407907885174419,
+        "probe_enemy_rel_pos_r2": -0.1702130942871971,
+        "probe_enemy_rel_pos_mae": 4.662539547079056,
+        "probe_visible_enemy_pos_r2": -0.5726973779103625,
+        "probe_visible_enemy_pos_mae": 1.934169427917137,
+        "probe_oov_enemy_pos_r2": -0.17932404461839524,
+        "probe_oov_enemy_pos_mae": 4.877407515292753,
+        "probe_ammo_acc": 0.9428066037735849,
+        "probe_ammo_maj": 0.9410377358490566,
+        "probe_ammo_r2": 0.038487156536214706,
+        "probe_exit_dist_r2": -0.02230556236384662,
+        "probe_exit_dist_mae": 10.842764404475425,
+        "probe_exit_dist_const_mae": 11.199692930444984,
+        "probe_guns_rem_r2": -0.0037397888262160617,
+        "probe_guns_rem_mae": 0.19978425220131987
+      },
+      {
+        "agent_type": "transformer",
+        "ckpt_path": "checkpoints/rev/transformer_vicreg_seed4/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5296,
+        "train_samples": 3689,
+        "test_samples": 1607,
+        "latent_dim": 48,
+        "latent_std_mean": 0.4553451569533961,
+        "latent_std_min": 0.2713196039926722,
+        "latent_std_max": 0.7336561853961413,
+        "effective_rank": 7.960641858667723,
+        "probe_enemy_visible_acc": 0.822028624766646,
+        "probe_enemy_visible_maj": 0.805849408836341,
+        "probe_enemy_visible_f1": 0.30917874396135264,
+        "probe_enemy_visible_auroc": 0.6865112365112365,
+        "probe_enemy_rel_pos_r2": -0.16495027228132175,
+        "probe_enemy_rel_pos_mae": 4.626359705636135,
+        "probe_visible_enemy_pos_r2": -0.9407908694653304,
+        "probe_visible_enemy_pos_mae": 2.1038292429537444,
+        "probe_oov_enemy_pos_r2": -0.19040966510113722,
+        "probe_oov_enemy_pos_mae": 4.914061671605879,
+        "probe_ammo_acc": 0.9912881144990666,
+        "probe_ammo_maj": 0.9912881144990666,
+        "probe_ammo_r2": 0.00708614303267896,
+        "probe_exit_dist_r2": -0.09296047946585762,
+        "probe_exit_dist_mae": 10.275485197007397,
+        "probe_exit_dist_const_mae": 9.974081440593581,
+        "probe_guns_rem_r2": -0.015619585248662027,
+        "probe_guns_rem_mae": 0.0660658147078232
+      }
+    ],
+    "jepa_joint": [
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/exp/jepa_seed0/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5548,
+        "train_samples": 3874,
+        "test_samples": 1674,
+        "latent_dim": 48,
+        "latent_std_mean": 0.5070792371188451,
+        "latent_std_min": 0.27641338050220793,
+        "latent_std_max": 0.7469387737385964,
+        "effective_rank": 9.742853540111506,
+        "probe_enemy_visible_acc": 0.8034647550776584,
+        "probe_enemy_visible_maj": 0.7735961768219832,
+        "probe_enemy_visible_f1": 0.31315240083507306,
+        "probe_enemy_visible_auroc": 0.6570919204164587,
+        "probe_enemy_rel_pos_r2": -0.20912661029639124,
+        "probe_enemy_rel_pos_mae": 4.684182969865688,
+        "probe_visible_enemy_pos_r2": -1.3790985450420687,
+        "probe_visible_enemy_pos_mae": 2.6875253402178685,
+        "probe_oov_enemy_pos_r2": -0.22688713204666067,
+        "probe_oov_enemy_pos_mae": 4.970306141365071,
+        "probe_ammo_acc": 0.992831541218638,
+        "probe_ammo_maj": 0.992831541218638,
+        "probe_ammo_r2": -0.014859131540301274,
+        "probe_exit_dist_r2": -0.03812184036253008,
+        "probe_exit_dist_mae": 10.770049142949011,
+        "probe_exit_dist_const_mae": 10.988237917335123,
+        "probe_guns_rem_r2": -0.00551384783724429,
+        "probe_guns_rem_mae": 0.016244985419967932
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/exp/jepa_seed1/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5714,
+        "train_samples": 3977,
+        "test_samples": 1737,
+        "latent_dim": 48,
+        "latent_std_mean": 0.491963324093115,
+        "latent_std_min": 0.3205130841244662,
+        "latent_std_max": 0.6678725245562026,
+        "effective_rank": 10.959666382475852,
+        "probe_enemy_visible_acc": 0.8169257340241797,
+        "probe_enemy_visible_maj": 0.8019573978123201,
+        "probe_enemy_visible_f1": 0.39080459770114945,
+        "probe_enemy_visible_auroc": 0.6938575769211506,
+        "probe_enemy_rel_pos_r2": -0.16532331552792362,
+        "probe_enemy_rel_pos_mae": 4.593547449674192,
+        "probe_visible_enemy_pos_r2": -1.305529373972107,
+        "probe_visible_enemy_pos_mae": 2.383686961465483,
+        "probe_oov_enemy_pos_r2": -0.2093914175607866,
+        "probe_oov_enemy_pos_mae": 4.884165461818199,
+        "probe_ammo_acc": 0.9786989061600461,
+        "probe_ammo_maj": 0.9786989061600461,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.1482419376472035,
+        "probe_exit_dist_mae": 10.045330852389217,
+        "probe_exit_dist_const_mae": 9.552540521933183,
+        "probe_guns_rem_r2": -0.14426877470355737,
+        "probe_guns_rem_mae": 0.12607944732297063
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/exp/jepa_seed2/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 6063,
+        "train_samples": 4215,
+        "test_samples": 1848,
+        "latent_dim": 48,
+        "latent_std_mean": 0.47066360395804985,
+        "latent_std_min": 0.2768811633214199,
+        "latent_std_max": 0.6576317379197067,
+        "effective_rank": 10.277981135594327,
+        "probe_enemy_visible_acc": 0.9020562770562771,
+        "probe_enemy_visible_maj": 0.9090909090909091,
+        "probe_enemy_visible_f1": 0.0,
+        "probe_enemy_visible_auroc": 0.5999893707482993,
+        "probe_enemy_rel_pos_r2": -0.1798631210721484,
+        "probe_enemy_rel_pos_mae": 4.517743686331942,
+        "probe_visible_enemy_pos_r2": -1.0276429451104578,
+        "probe_visible_enemy_pos_mae": 1.9997864874233426,
+        "probe_oov_enemy_pos_r2": -0.16202724968415716,
+        "probe_oov_enemy_pos_mae": 4.519969586470536,
+        "probe_ammo_acc": 0.979978354978355,
+        "probe_ammo_maj": 0.979978354978355,
+        "probe_ammo_r2": 0.035057932524323876,
+        "probe_exit_dist_r2": -0.16472376216527262,
+        "probe_exit_dist_mae": 9.616913902117242,
+        "probe_exit_dist_const_mae": 9.261690622544714,
+        "probe_guns_rem_r2": -0.07489703340265086,
+        "probe_guns_rem_mae": 0.12412519038847207
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/exp/jepa_seed3/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5414,
+        "train_samples": 3755,
+        "test_samples": 1659,
+        "latent_dim": 48,
+        "latent_std_mean": 0.5068229914676002,
+        "latent_std_min": 0.39589478021827496,
+        "latent_std_max": 0.674627534437088,
+        "effective_rank": 11.341618012521442,
+        "probe_enemy_visible_acc": 0.7781796262808921,
+        "probe_enemy_visible_maj": 0.8185654008438819,
+        "probe_enemy_visible_f1": 0.2,
+        "probe_enemy_visible_auroc": 0.5308201918983849,
+        "probe_enemy_rel_pos_r2": -0.09776638571344154,
+        "probe_enemy_rel_pos_mae": 4.604281866565433,
+        "probe_visible_enemy_pos_r2": -1.9099584514046022,
+        "probe_visible_enemy_pos_mae": 2.599225631777587,
+        "probe_oov_enemy_pos_r2": -0.08109859475804676,
+        "probe_oov_enemy_pos_mae": 4.824755426481923,
+        "probe_ammo_acc": 0.9421338155515371,
+        "probe_ammo_maj": 0.9421338155515371,
+        "probe_ammo_r2": 0.008961474495927546,
+        "probe_exit_dist_r2": 0.1315394081042781,
+        "probe_exit_dist_mae": 10.436365439705737,
+        "probe_exit_dist_const_mae": 11.053461207841023,
+        "probe_guns_rem_r2": 0.07292025998694274,
+        "probe_guns_rem_mae": 0.23746669356573932
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/exp/jepa_seed4/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5582,
+        "train_samples": 3810,
+        "test_samples": 1772,
+        "latent_dim": 48,
+        "latent_std_mean": 0.47480263014959007,
+        "latent_std_min": 0.2769540796406802,
+        "latent_std_max": 0.7094663027023916,
+        "effective_rank": 8.786720701928239,
+        "probe_enemy_visible_acc": 0.8047404063205418,
+        "probe_enemy_visible_maj": 0.8295711060948081,
+        "probe_enemy_visible_f1": 0.2938775510204082,
+        "probe_enemy_visible_auroc": 0.694037482542686,
+        "probe_enemy_rel_pos_r2": -0.13518500733730598,
+        "probe_enemy_rel_pos_mae": 4.3382487822251985,
+        "probe_visible_enemy_pos_r2": -0.35863304668338336,
+        "probe_visible_enemy_pos_mae": 1.8664387865561638,
+        "probe_oov_enemy_pos_r2": -0.16255122951789946,
+        "probe_oov_enemy_pos_mae": 4.553001437726657,
+        "probe_ammo_acc": 0.968961625282167,
+        "probe_ammo_maj": 0.968961625282167,
+        "probe_ammo_r2": 0.026328612174780663,
+        "probe_exit_dist_r2": -0.061446310344309696,
+        "probe_exit_dist_mae": 9.711543188571705,
+        "probe_exit_dist_const_mae": 9.978103244995053,
+        "probe_guns_rem_r2": -0.06351308433806935,
+        "probe_guns_rem_mae": 0.17496260754199672
+      }
+    ],
+    "jepa_detached": [
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/rev/jepa_detached_seed0/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5221,
+        "train_samples": 3608,
+        "test_samples": 1613,
+        "latent_dim": 48,
+        "latent_std_mean": 0.5082123062054068,
+        "latent_std_min": 0.3828621624916129,
+        "latent_std_max": 0.5867901953204459,
+        "effective_rank": 14.064316890491693,
+        "probe_enemy_visible_acc": 0.8202107873527589,
+        "probe_enemy_visible_maj": 0.842529448233106,
+        "probe_enemy_visible_f1": 0.15204678362573099,
+        "probe_enemy_visible_auroc": 0.5825265219331027,
+        "probe_enemy_rel_pos_r2": -0.1290345011661439,
+        "probe_enemy_rel_pos_mae": 4.512608187978928,
+        "probe_visible_enemy_pos_r2": -0.7950731626667971,
+        "probe_visible_enemy_pos_mae": 2.194385145939868,
+        "probe_oov_enemy_pos_r2": -0.13726866311704666,
+        "probe_oov_enemy_pos_mae": 4.679974886366421,
+        "probe_ammo_acc": 0.9975201487910725,
+        "probe_ammo_maj": 0.9975201487910725,
+        "probe_ammo_r2": -0.10169972000039329,
+        "probe_exit_dist_r2": -0.09529775291570375,
+        "probe_exit_dist_mae": 10.349992085314007,
+        "probe_exit_dist_const_mae": 9.78969463051729,
+        "probe_guns_rem_r2": 0.0013566485907257064,
+        "probe_guns_rem_mae": 0.07512729184385136
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/rev/jepa_detached_seed1/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5148,
+        "train_samples": 3547,
+        "test_samples": 1601,
+        "latent_dim": 48,
+        "latent_std_mean": 0.4930253734932755,
+        "latent_std_min": 0.41977107600153674,
+        "latent_std_max": 0.5619231931842709,
+        "effective_rank": 13.36295311222686,
+        "probe_enemy_visible_acc": 0.7613991255465334,
+        "probe_enemy_visible_maj": 0.8057464084946908,
+        "probe_enemy_visible_f1": 0.1906779661016949,
+        "probe_enemy_visible_auroc": 0.5858421196939105,
+        "probe_enemy_rel_pos_r2": -0.16171045997813605,
+        "probe_enemy_rel_pos_mae": 4.474885531156147,
+        "probe_visible_enemy_pos_r2": -0.7796859034987417,
+        "probe_visible_enemy_pos_mae": 2.2369838382101435,
+        "probe_oov_enemy_pos_r2": -0.2254259441458325,
+        "probe_oov_enemy_pos_mae": 4.883717772712869,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": 0.0,
+        "probe_exit_dist_r2": 0.016357682575551147,
+        "probe_exit_dist_mae": 9.322900517696338,
+        "probe_exit_dist_const_mae": 9.067470517703992,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.0944928758209672
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/rev/jepa_detached_seed2/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5057,
+        "train_samples": 3546,
+        "test_samples": 1511,
+        "latent_dim": 48,
+        "latent_std_mean": 0.5021969409442569,
+        "latent_std_min": 0.4321411615528262,
+        "latent_std_max": 0.6265345507513936,
+        "effective_rank": 13.183111916520021,
+        "probe_enemy_visible_acc": 0.7657180675049636,
+        "probe_enemy_visible_maj": 0.7504963600264726,
+        "probe_enemy_visible_f1": 0.15714285714285714,
+        "probe_enemy_visible_auroc": 0.6809795143128476,
+        "probe_enemy_rel_pos_r2": -0.16739542156583997,
+        "probe_enemy_rel_pos_mae": 4.556274755558493,
+        "probe_visible_enemy_pos_r2": -1.115163834032714,
+        "probe_visible_enemy_pos_mae": 2.272456046551924,
+        "probe_oov_enemy_pos_r2": -0.2634634207024287,
+        "probe_oov_enemy_pos_mae": 5.154325632846085,
+        "probe_ammo_acc": 0.9966909331568498,
+        "probe_ammo_maj": 0.9966909331568498,
+        "probe_ammo_r2": -0.07549159313745091,
+        "probe_exit_dist_r2": 0.059578076132992486,
+        "probe_exit_dist_mae": 10.615145204017507,
+        "probe_exit_dist_const_mae": 11.604223847453698,
+        "probe_guns_rem_r2": -0.14017259817612193,
+        "probe_guns_rem_mae": 0.10851915236738777
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/rev/jepa_detached_seed3/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5225,
+        "train_samples": 3548,
+        "test_samples": 1677,
+        "latent_dim": 48,
+        "latent_std_mean": 0.48576037341540634,
+        "latent_std_min": 0.3820983827160185,
+        "latent_std_max": 0.5494273941150809,
+        "effective_rank": 13.721680728623848,
+        "probe_enemy_visible_acc": 0.738819320214669,
+        "probe_enemy_visible_maj": 0.8205128205128205,
+        "probe_enemy_visible_f1": 0.17358490566037735,
+        "probe_enemy_visible_auroc": 0.502795912848644,
+        "probe_enemy_rel_pos_r2": -0.12969305905854178,
+        "probe_enemy_rel_pos_mae": 4.5055203489459235,
+        "probe_visible_enemy_pos_r2": -0.7502848681976259,
+        "probe_visible_enemy_pos_mae": 2.1719272555741496,
+        "probe_oov_enemy_pos_r2": -0.15508633235778901,
+        "probe_oov_enemy_pos_mae": 4.873345749518968,
+        "probe_ammo_acc": 0.9904591532498509,
+        "probe_ammo_maj": 0.9928443649373881,
+        "probe_ammo_r2": 0.012680144392579362,
+        "probe_exit_dist_r2": -0.21193668223601891,
+        "probe_exit_dist_mae": 11.732713368287403,
+        "probe_exit_dist_const_mae": 10.707075433328022,
+        "probe_guns_rem_r2": -0.06568530106163983,
+        "probe_guns_rem_mae": 0.09351852112305396
+      },
+      {
+        "agent_type": "jepa",
+        "ckpt_path": "checkpoints/rev/jepa_detached_seed4/latest.pt",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5297,
+        "train_samples": 3728,
+        "test_samples": 1569,
+        "latent_dim": 48,
+        "latent_std_mean": 0.49266786894318376,
+        "latent_std_min": 0.3304927291054066,
+        "latent_std_max": 0.6015236139473112,
+        "effective_rank": 13.05337913461651,
+        "probe_enemy_visible_acc": 0.7826641172721479,
+        "probe_enemy_visible_maj": 0.7864882090503506,
+        "probe_enemy_visible_f1": 0.19002375296912113,
+        "probe_enemy_visible_auroc": 0.632151237330366,
+        "probe_enemy_rel_pos_r2": -0.1507960987454658,
+        "probe_enemy_rel_pos_mae": 4.627736785663697,
+        "probe_visible_enemy_pos_r2": -2.1639817594564654,
+        "probe_visible_enemy_pos_mae": 2.2924153509711642,
+        "probe_oov_enemy_pos_r2": -0.2023470301845275,
+        "probe_oov_enemy_pos_mae": 5.106641235422178,
+        "probe_ammo_acc": 0.9980879541108987,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": 0.0,
+        "probe_exit_dist_r2": -0.06109195035200665,
+        "probe_exit_dist_mae": 9.904169037914945,
+        "probe_exit_dist_const_mae": 9.89563706825101,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.06049168568557326
+      }
+    ],
+    "random_init_transformer": [
+      {
+        "agent_type": "random_init_transformer",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5811,
+        "train_samples": 4020,
+        "test_samples": 1791,
+        "latent_dim": 48,
+        "latent_std_mean": 0.3450760401638715,
+        "latent_std_min": 0.19492728519489957,
+        "latent_std_max": 0.5084650358756764,
+        "effective_rank": 8.190494881139797,
+        "probe_enemy_visible_acc": 0.8905639307649358,
+        "probe_enemy_visible_maj": 0.8955890563930765,
+        "probe_enemy_visible_f1": 0.010101010101010102,
+        "probe_enemy_visible_auroc": 0.5168029125048341,
+        "probe_enemy_rel_pos_r2": -0.215758979402225,
+        "probe_enemy_rel_pos_mae": 4.572630611430022,
+        "probe_visible_enemy_pos_r2": -0.7597128946892646,
+        "probe_visible_enemy_pos_mae": 1.7407831050903262,
+        "probe_oov_enemy_pos_r2": -0.2563267228241579,
+        "probe_oov_enemy_pos_mae": 4.669325287650801,
+        "probe_ammo_acc": 0.9704075935231714,
+        "probe_ammo_maj": 0.9704075935231714,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.1990179997845829,
+        "probe_exit_dist_mae": 10.239946345322318,
+        "probe_exit_dist_const_mae": 9.515973315999565,
+        "probe_guns_rem_r2": -0.062350564762140515,
+        "probe_guns_rem_mae": 0.09212730318257957
+      },
+      {
+        "agent_type": "random_init_transformer",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5952,
+        "train_samples": 4112,
+        "test_samples": 1840,
+        "latent_dim": 48,
+        "latent_std_mean": 0.34214067376492835,
+        "latent_std_min": 0.17735136041059804,
+        "latent_std_max": 0.5338338675092309,
+        "effective_rank": 8.155172079999554,
+        "probe_enemy_visible_acc": 0.8478260869565217,
+        "probe_enemy_visible_maj": 0.8597826086956522,
+        "probe_enemy_visible_f1": 0.027777777777777776,
+        "probe_enemy_visible_auroc": 0.5668396397455875,
+        "probe_enemy_rel_pos_r2": -0.20149959597628386,
+        "probe_enemy_rel_pos_mae": 4.475264721244249,
+        "probe_visible_enemy_pos_r2": -0.7430602574752649,
+        "probe_visible_enemy_pos_mae": 1.5593498424438885,
+        "probe_oov_enemy_pos_r2": -0.2689394807541643,
+        "probe_oov_enemy_pos_mae": 4.654208425088743,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.08523955583258713,
+        "probe_exit_dist_mae": 9.32110803157441,
+        "probe_exit_dist_const_mae": 9.340063018101844,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.0
+      },
+      {
+        "agent_type": "random_init_transformer",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5903,
+        "train_samples": 4129,
+        "test_samples": 1774,
+        "latent_dim": 48,
+        "latent_std_mean": 0.3050043202461872,
+        "latent_std_min": 0.1655406522609621,
+        "latent_std_max": 0.5856048397770192,
+        "effective_rank": 7.199658123398467,
+        "probe_enemy_visible_acc": 0.8337091319052987,
+        "probe_enemy_visible_maj": 0.8472378804960541,
+        "probe_enemy_visible_f1": 0.09230769230769231,
+        "probe_enemy_visible_auroc": 0.667322182203858,
+        "probe_enemy_rel_pos_r2": -0.2888391290879325,
+        "probe_enemy_rel_pos_mae": 4.775622873818515,
+        "probe_visible_enemy_pos_r2": -0.9804957923026972,
+        "probe_visible_enemy_pos_mae": 1.8530170928698255,
+        "probe_oov_enemy_pos_r2": -0.36314264176839917,
+        "probe_oov_enemy_pos_mae": 5.046590444663694,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.2936637815869316,
+        "probe_exit_dist_mae": 10.900692401048948,
+        "probe_exit_dist_const_mae": 9.840543132237864,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.0
+      }
+    ],
+    "random_init_jepa": [
+      {
+        "agent_type": "random_init_jepa",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5814,
+        "train_samples": 4020,
+        "test_samples": 1794,
+        "latent_dim": 48,
+        "latent_std_mean": 0.3707512101780082,
+        "latent_std_min": 0.18411311132719688,
+        "latent_std_max": 0.6949925116873529,
+        "effective_rank": 7.701099115207263,
+        "probe_enemy_visible_acc": 0.8662207357859532,
+        "probe_enemy_visible_maj": 0.8835005574136009,
+        "probe_enemy_visible_f1": 0.0,
+        "probe_enemy_visible_auroc": 0.5679833366036255,
+        "probe_enemy_rel_pos_r2": -0.20088747665201512,
+        "probe_enemy_rel_pos_mae": 4.672949041730149,
+        "probe_visible_enemy_pos_r2": -0.6418838199022895,
+        "probe_visible_enemy_pos_mae": 1.7949334684591787,
+        "probe_oov_enemy_pos_r2": -0.22959009053897206,
+        "probe_oov_enemy_pos_mae": 4.762486649028149,
+        "probe_ammo_acc": 0.9704570791527313,
+        "probe_ammo_maj": 0.9704570791527313,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.21492109075449983,
+        "probe_exit_dist_mae": 10.018405193323279,
+        "probe_exit_dist_const_mae": 9.161668247391804,
+        "probe_guns_rem_r2": -0.06290622763063691,
+        "probe_guns_rem_mae": 0.09420289855072464
+      },
+      {
+        "agent_type": "random_init_jepa",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5952,
+        "train_samples": 4112,
+        "test_samples": 1840,
+        "latent_dim": 48,
+        "latent_std_mean": 0.3500303445755771,
+        "latent_std_min": 0.18227671235645596,
+        "latent_std_max": 0.5481657860040196,
+        "effective_rank": 8.009200435526644,
+        "probe_enemy_visible_acc": 0.8472826086956522,
+        "probe_enemy_visible_maj": 0.8614130434782609,
+        "probe_enemy_visible_f1": 0.06020066889632107,
+        "probe_enemy_visible_auroc": 0.6364668769716088,
+        "probe_enemy_rel_pos_r2": -0.23055649130795652,
+        "probe_enemy_rel_pos_mae": 4.480946308216446,
+        "probe_visible_enemy_pos_r2": -1.2334008013107987,
+        "probe_visible_enemy_pos_mae": 1.7894805126920756,
+        "probe_oov_enemy_pos_r2": -0.3288842757919105,
+        "probe_oov_enemy_pos_mae": 4.713250331097736,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.08618901461915285,
+        "probe_exit_dist_mae": 9.39315795307782,
+        "probe_exit_dist_const_mae": 9.345416384706478,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.0
+      },
+      {
+        "agent_type": "random_init_jepa",
+        "ckpt_path": "random_init",
+        "num_episodes": 60,
+        "train_episodes": 42,
+        "test_episodes": 18,
+        "num_samples": 5952,
+        "train_samples": 4112,
+        "test_samples": 1840,
+        "latent_dim": 48,
+        "latent_std_mean": 0.32072079250703406,
+        "latent_std_min": 0.16240820842763906,
+        "latent_std_max": 0.5832760746780563,
+        "effective_rank": 7.1649918414164535,
+        "probe_enemy_visible_acc": 0.8440217391304348,
+        "probe_enemy_visible_maj": 0.8614130434782609,
+        "probe_enemy_visible_f1": 0.013745704467353952,
+        "probe_enemy_visible_auroc": 0.6649347436135337,
+        "probe_enemy_rel_pos_r2": -0.20357558754610539,
+        "probe_enemy_rel_pos_mae": 4.483930831596079,
+        "probe_visible_enemy_pos_r2": -1.1366868239645576,
+        "probe_visible_enemy_pos_mae": 1.8044673892110517,
+        "probe_oov_enemy_pos_r2": -0.26746898150139087,
+        "probe_oov_enemy_pos_mae": 4.662642010345303,
+        "probe_ammo_acc": 1.0,
+        "probe_ammo_maj": 1.0,
+        "probe_ammo_r2": NaN,
+        "probe_exit_dist_r2": -0.1723622542697283,
+        "probe_exit_dist_mae": 9.788518252662675,
+        "probe_exit_dist_const_mae": 9.317423024868889,
+        "probe_guns_rem_r2": NaN,
+        "probe_guns_rem_mae": 0.0
+      }
+    ]
+  },
+  "probes_agg": {
+    "transformer": {
+      "num_seeds": 5,
+      "effective_rank_mean": 8.314605483124712,
+      "effective_rank_std": 3.0631778130666856,
+      "latent_std_mean_mean": 0.2066773743298925,
+      "latent_std_mean_std": 0.07859125357096383,
+      "latent_std_min_mean": 0.10289510881061589,
+      "latent_std_min_std": 0.03445891561095647,
+      "enemy_vis_acc_mean": 0.8621636029890102,
+      "enemy_vis_acc_std": 0.05701292766259117,
+      "enemy_vis_maj_mean": 0.8741065677723426,
+      "enemy_vis_maj_std": 0.059866839862506134,
+      "enemy_vis_f1_mean": 0.10609100370658582,
+      "enemy_vis_f1_std": 0.12439323534789136,
+      "enemy_vis_auroc_mean": 0.5586888283035496,
+      "enemy_vis_auroc_std": 0.054870199243712316,
+      "enemy_pos_r2_mean": -0.2426363408304975,
+      "enemy_pos_r2_std": 0.14925027623082443,
+      "vis_enemy_pos_r2_mean": -0.8832804995419409,
+      "vis_enemy_pos_r2_std": 0.6121161123763547,
+      "oov_enemy_pos_r2_mean": -0.24322418703758678,
+      "oov_enemy_pos_r2_std": 0.15672758505056522,
+      "ammo_acc_mean": 0.9905136256624172,
+      "ammo_acc_std": 0.003461360725818959,
+      "ammo_maj_mean": 0.9905136256624172,
+      "ammo_maj_std": 0.003461360725818959,
+      "exit_dist_r2_mean": -0.17570510481722298,
+      "exit_dist_r2_std": 0.18762403185217616,
+      "exit_dist_mae_mean": 10.482399378838725,
+      "exit_dist_mae_std": 0.9524461136147218,
+      "exit_dist_const_mae_mean": 9.939025633784023,
+      "exit_dist_const_mae_std": 1.4341134048569555,
+      "guns_rem_r2_mean": -0.02075159699826783,
+      "guns_rem_r2_std": 0.07258078519949274
+    },
+    "transformer_vicreg": {
+      "num_seeds": 5,
+      "effective_rank_mean": 9.027569510451299,
+      "effective_rank_std": 0.7796254462479805,
+      "latent_std_mean_mean": 0.46279992471790604,
+      "latent_std_mean_std": 0.0330393494450785,
+      "latent_std_min_mean": 0.3143859457653152,
+      "latent_std_min_std": 0.042750146940289134,
+      "enemy_vis_acc_mean": 0.7939957235641045,
+      "enemy_vis_acc_std": 0.07096756876211446,
+      "enemy_vis_maj_mean": 0.8115628231541429,
+      "enemy_vis_maj_std": 0.05118064432089052,
+      "enemy_vis_f1_mean": 0.17742156329579167,
+      "enemy_vis_f1_std": 0.12213293496304599,
+      "enemy_vis_auroc_mean": 0.6152732939183625,
+      "enemy_vis_auroc_std": 0.07345312635807245,
+      "enemy_pos_r2_mean": -0.225114959498472,
+      "enemy_pos_r2_std": 0.0831979241270525,
+      "vis_enemy_pos_r2_mean": -0.7150451434468603,
+      "vis_enemy_pos_r2_std": 0.1413117038061899,
+      "oov_enemy_pos_r2_mean": -0.2741568652830078,
+      "oov_enemy_pos_r2_std": 0.14202162435582213,
+      "ammo_acc_mean": 0.9787669251371998,
+      "ammo_acc_std": 0.021827608222550567,
+      "ammo_maj_mean": 0.9781680535130783,
+      "ammo_maj_std": 0.022529693115041546,
+      "exit_dist_r2_mean": -0.13140743602842417,
+      "exit_dist_r2_std": 0.16966187739791952,
+      "exit_dist_mae_mean": 10.469123178078318,
+      "exit_dist_mae_std": 0.9103941316009005,
+      "exit_dist_const_mae_mean": 10.121297012785087,
+      "exit_dist_const_mae_std": 1.1438342918306559,
+      "guns_rem_r2_mean": -0.03502469835994898,
+      "guns_rem_r2_std": 0.03363316262865022
+    },
+    "jepa_joint": {
+      "num_seeds": 5,
+      "effective_rank_mean": 10.221767954526273,
+      "effective_rank_std": 1.0112415386063112,
+      "latent_std_mean_mean": 0.49026635735744006,
+      "latent_std_mean_std": 0.017197889078512465,
+      "latent_std_min_mean": 0.3093312975614098,
+      "latent_std_min_std": 0.051969110047275724,
+      "enemy_vis_acc_mean": 0.8210733597519099,
+      "enemy_vis_acc_std": 0.04741343794682931,
+      "enemy_vis_maj_mean": 0.8265561981327805,
+      "enemy_vis_maj_std": 0.05073161208437885,
+      "enemy_vis_f1_mean": 0.23956690991132615,
+      "enemy_vis_f1_std": 0.1501625395234884,
+      "enemy_vis_auroc_mean": 0.6351593085053959,
+      "enemy_vis_auroc_std": 0.06985116558509276,
+      "enemy_pos_r2_mean": -0.15745288798944215,
+      "enemy_pos_r2_std": 0.04269857379408651,
+      "vis_enemy_pos_r2_mean": -1.1961724724425238,
+      "vis_enemy_pos_r2_std": 0.5667419595802435,
+      "oov_enemy_pos_r2_mean": -0.16839112471351014,
+      "oov_enemy_pos_r2_std": 0.056562788020908326,
+      "ammo_acc_mean": 0.9725208486381487,
+      "ammo_acc_std": 0.01898912109183722,
+      "ammo_maj_mean": 0.9725208486381487,
+      "ammo_maj_std": 0.01898912109183722,
+      "exit_dist_r2_mean": -0.05619888848300756,
+      "exit_dist_r2_std": 0.1181625514044428,
+      "exit_dist_mae_mean": 10.116040505146582,
+      "exit_dist_mae_std": 0.4868471685194103,
+      "exit_dist_const_mae_mean": 10.16680670292982,
+      "exit_dist_const_mae_std": 0.8205291747103101,
+      "guns_rem_r2_mean": -0.04305449605891583,
+      "guns_rem_r2_std": 0.08144979362960031
+    },
+    "jepa_detached": {
+      "num_seeds": 5,
+      "effective_rank_mean": 13.477088356495784,
+      "effective_rank_std": 0.4134130155162354,
+      "latent_std_mean_mean": 0.4963725726003059,
+      "latent_std_mean_std": 0.008826804362777002,
+      "latent_std_min_mean": 0.3894731023734802,
+      "latent_std_min_std": 0.03973444955919136,
+      "enemy_vis_acc_mean": 0.7737622835782145,
+      "enemy_vis_acc_std": 0.030312018752401915,
+      "enemy_vis_maj_mean": 0.8011546492634881,
+      "enemy_vis_maj_std": 0.034960920231305315,
+      "enemy_vis_f1_mean": 0.17269525309995631,
+      "enemy_vis_f1_std": 0.017976948211050846,
+      "enemy_vis_auroc_mean": 0.5968590612237742,
+      "enemy_vis_auroc_std": 0.06613709036479178,
+      "enemy_pos_r2_mean": -0.1477259081028255,
+      "enemy_pos_r2_std": 0.017793509066044762,
+      "vis_enemy_pos_r2_mean": -1.1208379055704687,
+      "vis_enemy_pos_r2_std": 0.6016639852797464,
+      "oov_enemy_pos_r2_mean": -0.19671827810152487,
+      "oov_enemy_pos_r2_std": 0.05142519477053647,
+      "ammo_acc_mean": 0.9965516378617345,
+      "ammo_acc_std": 0.003616878986073347,
+      "ammo_maj_mean": 0.9974110893770621,
+      "ammo_maj_std": 0.0029491696913000625,
+      "exit_dist_r2_mean": -0.05847812535903714,
+      "exit_dist_r2_std": 0.10541550003820674,
+      "exit_dist_mae_mean": 10.38498404264604,
+      "exit_dist_mae_std": 0.898579074875948,
+      "exit_dist_const_mae_mean": 10.212820299450803,
+      "exit_dist_const_mae_std": 0.9710508003152143,
+      "guns_rem_r2_mean": -0.06816708354901202,
+      "guns_rem_r2_std": 0.07079725528460679
+    },
+    "random_init_transformer": {
+      "num_seeds": 3,
+      "effective_rank_mean": 7.848441694845939,
+      "effective_rank_std": 0.5621405669449603,
+      "latent_std_mean_mean": 0.3307403447249957,
+      "latent_std_mean_std": 0.02233632268199902,
+      "latent_std_min_mean": 0.17927309928881993,
+      "latent_std_min_std": 0.014787270168477576,
+      "enemy_vis_acc_mean": 0.8573663832089187,
+      "enemy_vis_acc_std": 0.02960371560767453,
+      "enemy_vis_maj_mean": 0.8675365151949276,
+      "enemy_vis_maj_std": 0.025090861925327116,
+      "enemy_vis_f1_mean": 0.043395493395493395,
+      "enemy_vis_f1_std": 0.04327146208177497,
+      "enemy_vis_auroc_mean": 0.5836549114847599,
+      "enemy_vis_auroc_std": 0.07665557814294095,
+      "enemy_pos_r2_mean": -0.23536590148881378,
+      "enemy_pos_r2_std": 0.046854797580635925,
+      "vis_enemy_pos_r2_mean": -0.827756314822409,
+      "vis_enemy_pos_r2_std": 0.13253806459752945,
+      "oov_enemy_pos_r2_mean": -0.29613628178224044,
+      "oov_enemy_pos_r2_std": 0.058370879936799416,
+      "ammo_acc_mean": 0.9901358645077237,
+      "ammo_acc_std": 0.017085183845365812,
+      "ammo_maj_mean": 0.9901358645077237,
+      "ammo_maj_std": 0.017085183845365812,
+      "exit_dist_r2_mean": -0.19264044573470054,
+      "exit_dist_r2_std": 0.10435836989465132,
+      "exit_dist_mae_mean": 10.15391559264856,
+      "exit_dist_mae_std": 0.7932985962903748,
+      "exit_dist_const_mae_mean": 9.565526488779758,
+      "exit_dist_const_mae_std": 0.25389313472569214,
+      "guns_rem_r2_mean": -0.062350564762140515,
+      "guns_rem_r2_std": 0.0
+    },
+    "random_init_jepa": {
+      "num_seeds": 3,
+      "effective_rank_mean": 7.625097130716786,
+      "effective_rank_std": 0.42720517766904936,
+      "latent_std_mean_mean": 0.3471674490868731,
+      "latent_std_mean_std": 0.025137776373765876,
+      "latent_std_min_mean": 0.17626601070376394,
+      "latent_std_min_std": 0.012036282783237687,
+      "enemy_vis_acc_mean": 0.8525083612040133,
+      "enemy_vis_acc_std": 0.011986668848638119,
+      "enemy_vis_maj_mean": 0.8687755481233742,
+      "enemy_vis_maj_std": 0.012752232116298176,
+      "enemy_vis_f1_mean": 0.024648791121225005,
+      "enemy_vis_f1_std": 0.031546602159780786,
+      "enemy_vis_auroc_mean": 0.6231283190629227,
+      "enemy_vis_auroc_std": 0.049833037993009664,
+      "enemy_pos_r2_mean": -0.21167318516869235,
+      "enemy_pos_r2_std": 0.01640856249360714,
+      "vis_enemy_pos_r2_mean": -1.003990481725882,
+      "vis_enemy_pos_r2_std": 0.3173000539809306,
+      "oov_enemy_pos_r2_mean": -0.2753144492774245,
+      "oov_enemy_pos_r2_std": 0.050109852621313906,
+      "ammo_acc_mean": 0.9901523597175771,
+      "ammo_acc_std": 0.017056613303818406,
+      "ammo_maj_mean": 0.9901523597175771,
+      "ammo_maj_std": 0.017056613303818406,
+      "exit_dist_r2_mean": -0.157824119881127,
+      "exit_dist_r2_std": 0.06558585876661956,
+      "exit_dist_mae_mean": 9.733360466354592,
+      "exit_dist_mae_std": 0.3162519784941224,
+      "exit_dist_const_mae_mean": 9.274835885655724,
+      "exit_dist_const_mae_std": 0.0990004687434574,
+      "guns_rem_r2_mean": -0.06290622763063691,
+      "guns_rem_r2_std": 0.0
+    }
+  },
+  "gradient_alignment": {
+    "at_49k_stage1": {
+      "per_seed": [
+        {
+          "grad_cosine_ppo_jepa": -0.0933197033221557,
+          "grad_norm_ppo": 9.3307523727417,
+          "grad_norm_jepa": 0.1135546863079071,
+          "grad_norm_ratio_ppo_over_jepa": 82.16968120048406
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.18712889858121087,
+          "grad_norm_ppo": 9.149360656738281,
+          "grad_norm_jepa": 0.129068523645401,
+          "grad_norm_ratio_ppo_over_jepa": 70.88762153873365
+        },
+        {
+          "grad_cosine_ppo_jepa": 0.12697970295285999,
+          "grad_norm_ppo": 12.431344985961914,
+          "grad_norm_jepa": 0.10111328214406967,
+          "grad_norm_ratio_ppo_over_jepa": 122.9447281540056
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.05923575575814386,
+          "grad_norm_ppo": 14.171794891357422,
+          "grad_norm_jepa": 0.09868139028549194,
+          "grad_norm_ratio_ppo_over_jepa": 143.61162576203537
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.5031587492764739,
+          "grad_norm_ppo": 13.486291885375977,
+          "grad_norm_jepa": 0.2660946249961853,
+          "grad_norm_ratio_ppo_over_jepa": 50.682316057941094
+        }
+      ],
+      "cosine_mean": -0.14317268079702486,
+      "cosine_std": 0.23131966830288064,
+      "norm_ratio_mean": 94.05919454263996
+    },
+    "at_164k_stage2": {
+      "per_seed": [
+        {
+          "grad_cosine_ppo_jepa": -0.20349762979949548,
+          "grad_norm_ppo": 11.32645034790039,
+          "grad_norm_jepa": 0.19837334752082825,
+          "grad_norm_ratio_ppo_over_jepa": 57.096633642839386
+        },
+        {
+          "grad_cosine_ppo_jepa": 0.28166300766782937,
+          "grad_norm_ppo": 10.194463729858398,
+          "grad_norm_jepa": 0.2065967172384262,
+          "grad_norm_ratio_ppo_over_jepa": 49.3447517759603
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.2970875725561305,
+          "grad_norm_ppo": 12.896198272705078,
+          "grad_norm_jepa": 0.16286082565784454,
+          "grad_norm_ratio_ppo_over_jepa": 79.18539170247602
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.28512543340419333,
+          "grad_norm_ppo": 10.99470043182373,
+          "grad_norm_jepa": 0.22841960191726685,
+          "grad_norm_ratio_ppo_over_jepa": 48.13378685339794
+        },
+        {
+          "grad_cosine_ppo_jepa": -0.06174429660813751,
+          "grad_norm_ppo": 7.644812107086182,
+          "grad_norm_jepa": 0.2833379805088043,
+          "grad_norm_ratio_ppo_over_jepa": 26.98124724880867
+        }
+      ],
+      "cosine_mean": -0.11315838494002547,
+      "cosine_std": 0.23983907704760193,
+      "norm_ratio_mean": 52.148362244696465
+    }
+  }
+}

@@ -1,0 +1,11 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796589005.939352   42736 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796589013.161026   42736 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[TRANSFORMER | seed=2] device=cpu | trainable_params=103,559 (total=103,559) | updates=6 (49,152 steps) | stage=stage0_7x7_no_enemies
+upd   1/6 | step    8192 |  71.8s (  114 sps) | st=0 | tr_sr=1.00 ret=+9.49 | ev_sr=0.00 ev_ret=-6.70
+upd   2/6 | step   16384 | 112.1s (  146 sps) | st=0 | tr_sr=0.58 ret=+4.84 | ev_sr=0.00 ev_ret=-6.70
+[TRANSFORMER | seed=2] Update 3: Advancing curriculum -> stage1_11x11_no_enemies (11x11, 0 enemies)
+upd   4/6 | step   32768 | 204.6s (  160 sps) | st=1 | tr_sr=1.00 ret=+9.24 | ev_sr=0.00 ev_ret=-6.70
+upd   6/6 | step   49152 | 343.7s (  143 sps) | st=1 | tr_sr=1.00 ret=+8.80 | ev_sr=0.00 ev_ret=-6.44
+Training complete. Latest checkpoint saved to: checkpoints\rev\transformer_49k_seed2\latest.pt

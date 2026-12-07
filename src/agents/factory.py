@@ -115,6 +115,10 @@ def build_agent(
             n_layers=n_layers,
             ffn_mult=ffn_mult,
             dropout=dropout,
+            use_vicreg_aux=bool(acfg.get("use_vicreg_aux", False)),
+            vicreg_var_weight=float(acfg.get("vicreg_var_weight", 0.1)),
+            vicreg_cov_weight=float(acfg.get("vicreg_cov_weight", 0.01)),
+            vicreg_std_target=float(acfg.get("vicreg_std_target", 0.5)),
         )
 
     if atype == "jepa":
@@ -145,6 +149,8 @@ def build_agent(
             vicreg_cov_weight=float(acfg.get("vicreg_cov_weight", 0.01)),
             vicreg_std_target=float(acfg.get("vicreg_std_target", 0.5)),
             stop_rl_grad_to_encoder=bool(acfg.get("stop_rl_grad_to_encoder", False)),
+            use_imagination=bool(acfg.get("use_imagination", True)),
+            use_ema=bool(acfg.get("use_ema", True)),
         )
 
     raise ValueError(f"Unknown agent type '{atype}'. Expected 'transformer' or 'jepa'.")

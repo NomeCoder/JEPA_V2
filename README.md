@@ -142,24 +142,28 @@ tensorboard --logdir checkpoints/
 
 Full tables, plots, stress tests, ablations, and diagnostic probes are in [results/summary.md](results/summary.md) (regenerable in one command via `python -m src.eval.run_suite --regenerate_only`).
 
-### Headline Findings (3 Seeds, Matched Trainable Parameters Within 5.5%, Exact 163,840-Step Parity, 6 Guns / 800 Max Steps)
+### Headline Findings (5 Seeds `0..4`, Exact `163,840`-Step Parity, Matched Parameters Within 5.5%, `6` Guns / `800` Max Steps)
 
-| Benchmark | Random | Pure Transformer (163k steps) | JEPA (163k steps) | BFS Oracle |
-|---|---:|---:|---:|---:|
-| **`11x11` Unseen (0 Enemies, 3g / 400s) — Success** | 10.0% | **60.3% +/- 5.7%** | 55.7% +/- 0.5% | 100.0% |
-| **`11x11` Unseen (1 Enemy, 4g / 450s) — Success** | 1.0% | **11.3% +/- 0.5%** | 9.0% +/- 2.2% | 73.0% |
-| **`21x21` Unseen (3 Enemies, 6g / 800s, 500 seeds) — Success** | 0.0% | **1.9% +/- 0.2%** | 1.5% +/- 0.4% | 76.2% |
-| **`21x21` Unseen (3 Enemies, 6g / 800s, 500 seeds) — Return** | -7.22 | **-6.49 +/- 0.04** | -6.59 +/- 0.02 | +5.95 |
-| **`21x21` Ablation: JEPA Frozen Encoder (49k steps)** | — | — | **3.5% (`-6.25` return)** | — |
-| **Linear Probes: Ammo Acc / Enemy Visible Acc** | — | 99.7% / 83.3% | **100.0% / 85.2%** | — |
-| **Latent Effective Rank (Collapse Check)** | — | 5.9 +/- 1.2 | **9.6 +/- 0.8** (std min 0.328) | — |
+Full 5-seed paired statistics (Wilson 95% CIs, exact McNemar's test, paired bootstrap CIs, exact permutation tests), upgraded linear probes (majority baselines, F1/AUROC, BFS exit distance, random-encoder floor), and PPO-vs-JEPA gradient cosine measurements are saved in [results/revision_results.json](results/revision_results.json). A ready-to-run Google Colab GPU scaling notebook (`d_model=128`, `1M` steps) is provided in [notebooks/gpu_1m_scaling.ipynb](notebooks/gpu_1m_scaling.ipynb).
+
+| Benchmark (Pooled across 5 Seeds) | Random | Pure Transformer | Transf. + VICReg | JEPA (Joint) | JEPA (PPO-Detached) | BFS Oracle |
+|---|---:|---:|---:|---:|---:|---:|
+| **`11x11` Unseen (0e, 500 eps)** | 10.0% | 32.0% `[28.1, 36.2]` | **58.4%** `[54.0, 62.6]` | 57.6% `[53.2, 61.9]` | 57.8% `[53.4, 62.1]` | 100.0% |
+| **`11x11` Unseen (1e, 500 eps)** | 1.0% | 5.8% `[4.1, 8.2]` | **9.6%** `[7.3, 12.5]` | 7.4% `[5.4, 10.0]` | 9.4% `[7.1, 12.3]` | 73.0% |
+| **`15x15` Unseen (1e, 500 eps)** | 2.0% | 5.8% `[4.1, 8.2]` | 12.0% `[9.4, 15.1]` | **13.2%** `[10.5, 16.5]` | 12.6% `[10.0, 15.8]` | 90.0% |
+| **`21x21` Unseen (3e, 1,500 eps, 164k)** | 0.0% | 1.13% `[0.71, 1.81]` | 2.20% `[1.57, 3.07]` | 2.20% `[1.57, 3.07]` | **2.27%** `[1.63, 3.15]` | 77.3% |
+| **`21x21` Matched 49k (1,500 eps)** | 0.0% | 2.20% `[1.57, 3.07]` | 1.87% `[1.29, 2.68]` | **2.47%** `[1.79, 3.38]` | 2.00% `[1.40, 2.84]` | 77.3% |
+| **Enemy Visible Probe (F1 / AUROC)** | — | 0.106 / 0.559 | 0.177 / 0.615 | **0.240 / 0.635** | 0.173 / 0.597 | — |
+| **Latent Effective Rank (of d=48)** | — | 8.3 +/- 3.1 | 9.0 +/- 0.8 | 10.2 +/- 1.0 | **13.5 +/- 0.4** | — |
+
+Key takeaway: Unregularized Pure Transformer degrades between 49k and 164k steps on 3/5 seeds during Stage 2 (`2.20% -> 1.13%`, McNemar $p=0.009$). Adding **VICReg regularization alone** (`Transf. + VICReg`) prevents this degradation and matches both JEPA variants across every benchmark ($p \ge 0.44$), while JEPA achieves higher effective latent rank (`10.2–13.5`) and higher enemy-visibility F1 (`0.240`) at `1.65–1.75x` higher CPU training cost.
 
 Key plots and replays saved in `results/`:
-- [results/summary.md](results/summary.md)
-- [results/learning_curves.png](results/learning_curves.png)
-- [results/eval_comparison.png](results/eval_comparison.png)
-- [results/stress_tests.png](results/stress_tests.png)
-- [results/ablations.png](results/ablations.png)
-- [results/jepa_diagnostics.png](results/jepa_diagnostics.png)
+- [results/revision_results.json](results/revision_results.json)
+- [results/rev_learning_curves.png](results/rev_learning_curves.png)
+- [results/rev_benchmark_comparison.png](results/rev_benchmark_comparison.png)
+- [results/rev_matched_step_ablation.png](results/rev_matched_step_ablation.png)
+- [results/rev_stress_tests.png](results/rev_stress_tests.png)
+- [results/rev_representation_probes.png](results/rev_representation_probes.png)
 - [results/side_by_side_replay.gif](results/side_by_side_replay.gif)
-- [results/jepa_win_21x21.gif](results/jepa_win_21x21.gif) (seed `100054`, `policy_seed=4`: JEPA wins in 759 steps / `+2.41` vs Transformer death at 130 steps / `-6.30`)
+- [results/jepa_win_21x21.gif](results/jepa_win_21x21.gif)

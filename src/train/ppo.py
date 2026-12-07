@@ -599,7 +599,14 @@ def train_ppo(
                     ret_t = torch.from_numpy(all_c_ret[mb]).to(device)
                     mask_t = torch.from_numpy(all_c_mask[mb]).to(device)
 
-                    new_lp, entropy, new_val = model.evaluate_chunk(cg_t, cs_t, ce_t, act_t, eval_start=eval_start)
+                    use_vicreg_aux = (not is_jepa) and getattr(model, "use_vicreg_aux", False)
+                    if use_vicreg_aux:
+                        new_lp, entropy, new_val, z_eval_chunk = model.evaluate_chunk(
+                            cg_t, cs_t, ce_t, act_t, eval_start=eval_start, return_latents=True
+                        )
+                    else:
+                        new_lp, entropy, new_val = model.evaluate_chunk(cg_t, cs_t, ce_t, act_t, eval_start=eval_start)
+                        z_eval_chunk = None
 
                     # Flatten valid transitions in this minibatch
                     m_flat = mask_t.reshape(-1)
@@ -624,6 +631,8 @@ def train_ppo(
                     ppo_loss = pg_loss - ent_coef * ent_loss + vf_coef * v_loss
 
                     total_loss = ppo_loss
+                    if use_vicreg_aux and z_eval_chunk is not None:
+                        total_loss = total_loss + model.compute_vicreg_loss(z_eval_chunk)
 
                     # Agent B: add JEPA latent-prediction objective
                     if is_jepa and jepa_pool_n > 0:
@@ -702,6 +711,9 @@ def train_ppo(
                 if last_eval["eval_success_rate"] >= best_eval_sr:
                     best_eval_sr = last_eval["eval_success_rate"]
                     _save_ckpt("best.pt", update)
+
+            if update == 6 and num_updates > 6:
+                _save_ckpt("ckpt_49k.pt", update)
 
             if (update % ckpt_interval == 0) or update == num_updates:
                 _save_ckpt("latest.pt", update)

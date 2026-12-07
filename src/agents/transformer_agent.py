@@ -6,6 +6,7 @@ from typing import Dict, Optional, Tuple
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.distributions import Categorical
 
 from src.agents.heads import ActorCriticHeads
@@ -30,11 +31,19 @@ class PureTransformerAgent(nn.Module):
         n_layers: int = 4,
         ffn_mult: int = 4,
         dropout: float = 0.0,
+        use_vicreg_aux: bool = False,
+        vicreg_var_weight: float = 0.1,
+        vicreg_cov_weight: float = 0.01,
+        vicreg_std_target: float = 0.5,
     ) -> None:
         super().__init__()
         self.context_len = context_len
         self.d_model = d_model
         self.num_actions = num_actions
+        self.use_vicreg_aux = use_vicreg_aux
+        self.vicreg_var_weight = vicreg_var_weight
+        self.vicreg_cov_weight = vicreg_cov_weight
+        self.vicreg_std_target = vicreg_std_target
 
         self.tokenizer = PatchTokenizer(
             obs_channels=obs_channels,
@@ -131,6 +140,20 @@ class PureTransformerAgent(nn.Module):
         dist = Categorical(logits=logits)
         return dist.log_prob(actions), dist.entropy(), value
 
+    def compute_vicreg_loss(self, z: torch.Tensor) -> torch.Tensor:
+        """Auxiliary VICReg variance + covariance regularizer (control isolating VICReg from JEPA)."""
+        z_flat = z.reshape(-1, self.d_model)
+        eps = 1e-4
+        std = torch.sqrt(z_flat.var(dim=0, unbiased=False) + eps)
+        var_loss = F.relu(self.vicreg_std_target - std).mean()
+        cov_loss = z_flat.new_tensor(0.0)
+        if self.vicreg_cov_weight > 0.0 and z_flat.shape[0] > 1:
+            zc = z_flat - z_flat.mean(dim=0, keepdim=True)
+            cov = (zc.T @ zc) / float(z_flat.shape[0] - 1)
+            off_diag = cov - torch.diag(torch.diag(cov))
+            cov_loss = (off_diag**2).sum() / float(self.d_model)
+        return self.vicreg_var_weight * var_loss + self.vicreg_cov_weight * cov_loss
+
     def evaluate_chunk(
         self,
         grids: torch.Tensor,
@@ -138,23 +161,15 @@ class PureTransformerAgent(nn.Module):
         episode_ids: torch.Tensor,
         actions: torch.Tensor,
         eval_start: int,
-    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Causal chunk evaluation: encode (B, T, ...) once and evaluate steps [eval_start : T].
-
-        Args:
-            grids: (B, T, C, 9, 9) chunk observations.
-            scalars: (B, T, 12) chunk scalars.
-            episode_ids: (B, T) int64 episode IDs preventing cross-episode attention.
-            actions: (B, T - eval_start) long actions for evaluated suffix.
-            eval_start: index where PPO loss evaluation begins (preceded by causal warm-up).
-
-        Returns:
-            log_prob, entropy, value — each of shape (B, T - eval_start).
-        """
+        return_latents: bool = False,
+    ) -> Tuple[torch.Tensor, ...]:
+        """Causal chunk evaluation: encode (B, T, ...) once and evaluate steps [eval_start : T]."""
         seq_latents = self.encode_sequence(grids, scalars, episode_ids=episode_ids)  # (B, T, D)
         z_eval = seq_latents[:, eval_start:, :]  # (B, S, D)
         logits, value = self.heads(z_eval)  # (B, S, 6), (B, S)
         dist = Categorical(logits=logits)
+        if return_latents:
+            return dist.log_prob(actions), dist.entropy(), value, z_eval
         return dist.log_prob(actions), dist.entropy(), value
 
     def parameter_counts(self) -> Dict[str, int]:

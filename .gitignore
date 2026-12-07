@@ -1,8 +1,9 @@
-# Exclude IEEE research paper, reference PDFs, and local prompt notes from GitHub
+# Exclude IEEE research paper, reference PDFs, and local prompt/review notes from GitHub
 ieee_paper/
 papers/
 *.pdf
 antigravity_prompt_*.md
+paper_revision_plan.md
 
 # Python caches and environments
 __pycache__/
