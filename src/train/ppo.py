@@ -19,7 +19,24 @@ import gymnasium as gym
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.tensorboard import SummaryWriter
+
+
+class _NoOpWriter:
+    def add_scalar(self, *args: Any, **kwargs: Any) -> None:
+        return None
+
+    def close(self) -> None:
+        return None
+
+
+def _make_writer(tb_dir: Path) -> Any:
+    if os.environ.get("MAZE_JEPA_DISABLE_TB", "0") == "1":
+        return _NoOpWriter()
+    os.environ.setdefault("TF_FORCE_GPU_ALLOW_GROWTH", "true")
+    os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+    from torch.utils.tensorboard import SummaryWriter
+
+    return SummaryWriter(log_dir=str(tb_dir))
 
 from src.agents.factory import ObsHistoryBuffer, build_agent
 from src.agents.jepa_agent import JEPAAgent
@@ -271,7 +288,7 @@ def train_ppo(
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tb_dir = out_dir / "tb"
-    writer = SummaryWriter(log_dir=str(tb_dir))
+    writer = _make_writer(tb_dir)
     csv_path = out_dir / "metrics.csv"
 
     ppo_cfg = cfg["ppo"]
