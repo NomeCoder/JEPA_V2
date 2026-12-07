@@ -167,3 +167,18 @@ Key plots and replays saved in `results/`:
 - [results/rev_representation_probes.png](results/rev_representation_probes.png)
 - [results/side_by_side_replay.gif](results/side_by_side_replay.gif)
 - [results/jepa_win_21x21.gif](results/jepa_win_21x21.gif)
+
+---
+
+## Pre-Registered `11x11 / 1 Enemy` 10-Seed Study (Deviation 2)
+
+Because all four arms remained at the performance floor (`1.1%–2.3%`, `0.00` enemy kills) on `21x21` in the earlier 5-seed study (`74e109b`)—none clearing Stage 2's 35% promotion threshold—we introduced a second documented post-hoc environment decision (see [docs/DEVIATIONS.md](docs/DEVIATIONS.md)) and pre-registered a dedicated `n = 10` seed, `1.016M`-step study targeting `11x11 / 1 enemy` directly while keeping `15x15` and `21x21` as zero-shot transfer benchmarks:
+
+- **Config:** [configs/target_11x11_1e.yaml](configs/target_11x11_1e.yaml) (3-stage curriculum ending at `11x11 / 1e / 4g / 450s`, plus Option B fair observability/enemy upgrades applied identically across all 4 arms: 7th egocentric `visited` channel, `enemy_detection_range = 5`, `gun_visible_radius = 4`, sparse rewards unchanged; `103,991` vs `109,992` params, `+5.46%` parity).
+- **Pre-registration & map:** [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md), [docs/CODEBASE_MAP.md](docs/CODEBASE_MAP.md), [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
+- **Turnkey Colab GPU notebook:** [notebooks/target_11x11_1e_colab.ipynb](notebooks/target_11x11_1e_colab.ipynb) (runs Phase 2 `40 runs x 124 updates` with Google Drive auto-resume + Phase 3 seed-level evaluation and plots).
+- **Local/GPU CLI:**
+  ```bash
+  python -m src.train.launch_target_11x11 --mode full --workers 2 --device cuda
+  python -m src.eval.eval_target_11x11 --ckpt-root checkpoints/target_11x11_1e --out-dir results/target_11x11_1e --device cuda
+  ```
